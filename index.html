@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tokyo Drive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F8; --ink:#0F172A; --muted:#5B6678; --card:#FFFFFF; --line:#CBD5E1;
+  --red:#0E7C72; --on-red:#FFFFFF; --err:#B3142F;
+  --lbg:#EEF3F6; --lfg:#0B1220; --lsoft:#475569; --lcard:rgba(255,255,255,.9); --lline:rgba(11,18,32,.18); --lfield:rgba(11,18,32,.04);
+  --acc:#14B8A6; --acc-strong:#0E7C72; --acc-ink:#04201C; --acc2:#3B82F6; --lerr:#B3142F; --shade:rgba(15,23,42,.16); --tshadow:rgba(255,255,255,.95);
+  --lbl:#0B1220; --halo:#FFFFFF; --lblg:#166534; --lblh:#B91C1C; --tagbg:#FFFFFF; --tagfg:#0B1220;
+  --chip:#0E5E57; --chip-ink:#FFFFFF; --tint:#E3F6F3; --btn-a:#0F766E; --btn-b:#0B4F49; --btn-ink:#FFFFFF; --tabbg:#FFFFFF; --cardsh:rgba(15,23,42,.08);
+  --mapbg:#E4EBF2; --mapblk:#F6F8FB; --maprd:#B7C7D8; --mappark:#CFE7D3;
+  --sky1:#D3E9EC; --sky2:#E6EEF3; --bld:#AFBFCE; --ground:#D9E3EC; --car:#5F6F86; --carglass:#9AAABF; --road:rgba(11,18,32,.3);
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html.dark{
+  --bg:#0B1220; --ink:#F1F5F9; --muted:#9AA8BA; --card:#152033; --line:#2A3A52;
+  --red:#2DD4BF; --on-red:#05201C; --err:#FF8FA3;
+  --lbg:#0B1220; --lfg:#FFFFFF; --lsoft:#CBD5E1; --lcard:rgba(13,21,34,.86); --lline:rgba(255,255,255,.28); --lfield:rgba(255,255,255,.05);
+  --acc:#2DD4BF; --acc-strong:#2DD4BF; --acc-ink:#05201C; --acc2:#3B82F6; --lerr:#FF97A9; --shade:rgba(0,0,0,.5); --tshadow:rgba(0,0,0,.85);
+  --lbl:#FFFFFF; --halo:#0C0718; --lblg:#8EE6A8; --lblh:#FF97A9; --tagbg:#0B1220; --tagfg:#FFFFFF;
+  --chip:#2DD4BF; --chip-ink:#05201C; --tint:rgba(45,212,191,.12); --btn-a:#3EE3CC; --btn-b:#14B8A6; --btn-ink:#05201C; --tabbg:#0F1828; --cardsh:rgba(0,0,0,.35);
+  --mapbg:#0F1929; --mapblk:#172338; --maprd:#2A3B56; --mappark:#15372D;
+  --sky1:#132B3E; --sky2:#0A1220; --bld:#0E1A2A; --ground:#070D18; --car:#1E2B3F; --carglass:#3F5675; --road:rgba(255,255,255,.35);
+  color-scheme:dark;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;height:100%;background:var(--bg);color:var(--ink);
+  font-family:Poppins,"Segoe UI",system-ui,sans-serif;
+  font-weight:500;display:flex;align-items:center;justify-content:center;
+}
+main{width:100%;max-width:400px;padding:24px 22px}
+.mark{width:84px;height:84px;margin-bottom:22px}
+h1{font-weight:900;font-size:2.6rem;line-height:1;margin:0 0 10px;letter-spacing:-.02em}
+.sub{margin:0 0 30px;color:var(--muted);font-size:1.05rem;line-height:1.45}
+label.f{display:block;font-size:.95rem;margin-bottom:8px}
+.phone{
+  display:flex;align-items:stretch;background:var(--card);
+  border:2px solid var(--line);border-radius:14px;overflow:hidden;
+}
+.phone:focus-within{border-color:var(--red)}
+.phone.bad{border-color:var(--err)}
+.cc{padding:0 14px;display:flex;align-items:center;font-weight:900;border-right:2px solid var(--line);font-size:1.1rem}
+input[type=tel]{
+  flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+  font:inherit;font-size:1.25rem;padding:16px 14px;outline:none;letter-spacing:.02em
+}
+input::placeholder{color:var(--muted);opacity:.6}
+.err{min-height:1.3em;margin:8px 0 14px;color:var(--err);font-size:.92rem}
+.terms{display:flex;gap:12px;align-items:flex-start;margin-bottom:22px;font-size:.95rem;line-height:1.4}
+.terms input{width:24px;height:24px;margin:0;accent-color:var(--red);flex:none}
+.terms button{all:unset;color:var(--red);text-decoration:underline;cursor:pointer}
+.terms button:focus-visible,.go:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{
+  width:100%;border:0;border-radius:14px;padding:17px;font:inherit;font-weight:900;font-size:1.15rem;
+  background:var(--red);color:var(--on-red);cursor:pointer
+}
+.go:disabled{opacity:.35;cursor:not-allowed}
+.done{display:none}
+.done h2{font-weight:900;font-size:1.8rem;margin:0 0 8px}
+.done p{color:var(--muted);line-height:1.5;margin:0 0 20px}
+.done .num{color:var(--ink);font-weight:900}
+.role{display:block;width:100%;text-align:left;margin-bottom:12px;padding:16px 18px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.role strong{display:block;font-weight:900;font-size:1.2rem}
+.role span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
+.role:hover,.role:focus-visible{border-color:var(--red);outline:none}
+.out{all:unset;color:var(--red);text-decoration:underline;cursor:pointer}
+.out:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+body.inapp{align-items:flex-start}
+body.inapp main{padding-bottom:96px}
+body.inapp .mark,body.inapp h1,body.inapp .sub{display:none}
+.txt{width:100%;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:1.1rem;padding:15px 14px;margin-bottom:14px}
+.txt:focus{border-color:var(--red)}
+.map{height:150px;border-radius:14px;background:var(--card);border:2px solid var(--line);margin-bottom:20px;overflow:hidden}
+.map svg{width:100%;height:100%;display:block}
+.fare{display:flex;gap:10px;margin-bottom:14px}
+.fare .txt{margin-bottom:0;text-align:center;font-weight:900}
+.fare button{flex:none;width:54px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:1.5rem;font-weight:900;cursor:pointer}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{flex:1;max-width:200px;border:0;background:none;color:var(--muted);font:inherit;font-weight:900;padding:15px 0;cursor:pointer}
+.tabs button[aria-current=true]{color:var(--red)}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.card{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:16px 18px;margin-bottom:14px;line-height:1.5}
+.big{font-size:1.6rem;font-weight:900;color:var(--red)}
+.stats{display:flex;gap:12px;margin-bottom:22px}
+.stats .card{flex:1;margin:0}
+.stats strong{display:block;font-size:1.5rem;font-weight:900}
+.stats span{color:var(--muted);font-size:.9rem}
+.btns{display:flex;gap:10px;margin-bottom:12px}
+.go.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.demo{color:var(--muted);font-size:.85rem;margin:0 0 12px!important}
+h3{font-weight:900;font-size:1.15rem;margin:22px 0 10px}
+.map.tall{height:190px}
+.pulse{fill:none;stroke:var(--red);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+#world{transition:transform 1s ease}
+@keyframes ping{0%{transform:scale(.2);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .radar .pulse{animation:ping 2.4s ease-out infinite}
+  .radar .pulse:nth-child(2){animation-delay:.8s}
+  .radar .pulse:nth-child(3){animation-delay:1.6s}
+}
+@media (prefers-reduced-motion:reduce){#world{transition:none}.radar .pulse{opacity:.5;transform:scale(2)}}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.thumbs:empty{display:none}
+.th{position:relative;width:72px;height:72px;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .x{position:absolute;top:3px;right:3px;width:26px;height:26px;border:0;padding:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font:700 17px/26px Poppins,sans-serif;text-align:center;cursor:pointer}
+.vrow strong{display:block}
+.vrow .n{color:var(--muted);font-size:.9rem}
+.vrow .go{padding:10px;margin-top:10px;font-size:1rem}
+#vdlg{max-height:88vh;overflow-y:auto}
+.pf{position:relative}
+.pf .txt{padding-right:76px}
+.mapbtn{position:absolute;right:8px;top:8px;height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--red);color:var(--on-red);font:inherit;font-weight:900;cursor:pointer}
+.sugg{list-style:none;margin:-8px 0 14px;padding:0;border:2px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.sugg:empty{display:none}
+.sugg li button.pl{display:block;width:100%;text-align:left;padding:13px 14px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;cursor:pointer}
+.sugg li:last-child button.pl{border-bottom:0}
+.sugg .none{padding:13px 14px;color:var(--muted);font-size:.95rem;line-height:1.4}
+.mini{display:block;margin-top:8px;border:0;background:none;padding:0;color:var(--red);text-decoration:underline;font:inherit;font-weight:900;cursor:pointer}
+.tog{display:flex;gap:8px;margin-bottom:10px}
+.tog button{flex:1;padding:9px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
+.tog button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.pick{border:2px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px}
+.pick svg{width:100%;height:auto;display:block;touch-action:manipulation;cursor:crosshair}
+#pbg{fill:var(--bg)}
+.rd{fill:none;stroke:var(--line)}
+#mdlg.sat #pbg{fill:#34452e}
+#mdlg.sat .rd{stroke:#8f866f}
+#pmap #pworld{transform-origin:180px 75px;transition:transform 8s ease-in-out}
+#pmap.zoom #pworld{transform:scale(.3)}
+@media (prefers-reduced-motion:reduce){#pmap #pworld{transition:none}}
+dialog{
+  border:0;border-radius:18px;padding:22px;max-width:360px;width:calc(100% - 40px);
+  background:var(--card);color:var(--ink);font:inherit
+}
+dialog::backdrop{background:rgba(10,8,30,.6)}
+dialog h3{margin:0 0 10px;font-weight:900}
+dialog ul{margin:0 0 18px;padding-left:20px;line-height:1.5}
+dialog .go{padding:13px}
+@media (prefers-reduced-motion:no-preference){.mark{animation:roll .8s ease-out}}
+@keyframes roll{from{transform:translateX(-30px) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
+
+/* Sign-in screens (phone number, choose a role): Mutoko map on top, glass panels, teal accent.
+   Pin positions are traced from Google Maps. Light and dark come from html.dark. */
+#hero{display:none}
+body.login{display:block;background:var(--lbg);color:var(--lfg)}
+body.login main{max-width:none;padding:0;position:relative;z-index:1}
+body.login main>.mark,body.login main>h1,body.login main>.sub{display:none}
+body.login #hero{display:block;position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.lmap{position:absolute;top:72px;left:50%;transform:translateX(-50%);width:100%;max-width:560px;height:auto}
+@media (min-width:561px){.lmap{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}}
+.lb{font:500 8.3px Poppins,sans-serif;fill:var(--lbl);stroke:var(--halo);stroke-width:2.6px;stroke-opacity:.9;paint-order:stroke;stroke-linejoin:round}
+.lb.g{fill:var(--lblg)}.lb.h{fill:var(--lblh)}
+.tn{font:700 9.5px Poppins,sans-serif;fill:var(--tagfg)}
+.tagbg{fill:var(--tagbg)}
+.sh{font:700 7.5px Poppins,sans-serif;fill:#F2F7B0}
+.sky{position:absolute;left:0;bottom:0;width:100%;height:150px}
+.s-bld{fill:var(--bld)}.s-bldl{stroke:var(--bld)}.s-ground{fill:var(--ground)}.s-road{stroke:var(--road)}.s-car{fill:var(--car)}.s-glass{fill:var(--carglass)}
+.lwrap,.rwrap{display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:14px 16px calc(96px + env(safe-area-inset-bottom,0px));
+  min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.lhead{position:relative}
+.brand{display:flex;align-items:center;gap:12px}
+.lmark{width:58px;height:58px;flex:none;filter:drop-shadow(0 4px 14px rgba(45,212,191,.4))}
+.bar{width:2px;align-self:stretch;margin:6px 0;background:var(--lfg);opacity:.7}
+.wm{margin:0;font-weight:800;font-size:30px;line-height:.98;letter-spacing:-.01em;text-shadow:0 2px 10px var(--tshadow)}
+body.login .wm{margin:0;line-height:.98}
+.wm span{display:block}.wm span+span{color:var(--acc-strong)}
+.tag{margin:10px 0 0;font-style:italic;font-weight:500;font-size:14.5px;line-height:1.35;text-shadow:0 1px 8px var(--tshadow)}
+.swoosh{display:block;width:150px;height:10px;margin-top:3px}
+.swoosh path{stroke:var(--acc)}
+/* light/dark switch (top right) */
+.mode{position:absolute;top:6px;right:0;display:flex;gap:2px;padding:4px;border-radius:999px;border:1.5px solid var(--lline);
+  background:var(--lcard);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 6px 18px var(--shade)}
+.mode span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--lsoft);transition:background .25s,color .25s}
+.mode svg{width:19px;height:19px}
+html:not(.dark) .mode .sun,html.dark .mode .moon{background:var(--acc);color:var(--acc-ink)}
+.mode:focus-visible{outline:3px solid var(--acc-strong);outline-offset:2px}
+.lcard{margin-top:auto;background:var(--lcard);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1.5px solid rgba(45,212,191,.6);border-radius:24px;padding:16px;box-shadow:0 -8px 32px rgba(45,212,191,.2),0 20px 40px var(--shade)}
+@keyframes breathe{0%,100%{transform:scale(1);box-shadow:0 -6px 26px rgba(45,212,191,.14),0 18px 36px var(--shade)}
+  50%{transform:scale(1.035);box-shadow:0 -10px 44px rgba(45,212,191,.32),0 28px 50px var(--shade)}}
+@media (prefers-reduced-motion:no-preference){.lcard{animation:breathe 4.5s ease-in-out infinite}.lcard:focus-within{animation-play-state:paused}}
+.wel{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--acc);display:grid;place-items:center;flex:none}
+.av svg{width:23px;height:23px}
+.av svg *{fill:var(--acc-ink)}
+.lcard h2{margin:0;font-size:20px;font-weight:700;line-height:1.15}
+.lsub{margin:0 0 12px;color:var(--lsoft);font-size:13px;line-height:1.45}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.login .phone{background:var(--lfield);border:1.5px solid var(--lline);border-radius:16px}
+body.login .phone:focus-within{border-color:var(--acc)}
+body.login .phone.bad{border-color:var(--lerr)}
+body.login .cc{border-right:1.5px solid var(--lline);font-weight:600;font-size:17px;color:var(--lfg);padding:0 16px}
+body.login input[type=tel]{color:var(--lfg);font-size:17px;padding:13px 12px}
+body.login input[type=tel]::placeholder{color:var(--lfg);opacity:.4}
+.ph{width:22px;height:22px;margin:auto 14px auto 0;flex:none;color:var(--lfg);opacity:.85}
+.namebox{margin-bottom:10px}.ph-l{margin:auto 0 auto 16px}
+body.login #lname{flex:1;min-width:0;border:0;background:transparent;color:var(--lfg);font:inherit;font-size:17px;padding:13px 12px;outline:none}
+body.login #lname::placeholder{color:var(--lfg);opacity:.4}
+body.login .err{color:var(--lerr);margin:4px 0 6px;min-height:1.1em;font-size:12.5px}
+body.login .terms{align-items:center;font-size:12.5px;color:var(--lfg);margin-bottom:14px;gap:10px}
+body.login .terms input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.5px solid var(--lline);border-radius:6px;display:grid;place-items:center;cursor:pointer;background:var(--lfield)}
+body.login .terms input:checked{background:var(--acc);border-color:var(--acc)}
+body.login .terms input:checked::after{content:"";width:6px;height:11px;border:solid var(--acc-ink);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+body.login .terms button{color:var(--acc-strong);font-weight:600}
+body.login .go{border-radius:999px;background:linear-gradient(180deg,#3EE3CC,#14B8A6);color:var(--acc-ink);font-weight:700;font-size:18px;
+  display:flex;align-items:center;justify-content:center;gap:12px;padding:11px;box-shadow:0 8px 24px rgba(45,212,191,.4)}
+body.login .go:disabled{opacity:.5;box-shadow:none}
+.arr{width:30px;height:30px;border-radius:50%;background:#0B1220;display:grid;place-items:center}
+.arr svg{width:18px;height:18px}
+body.login .terms button:focus-visible,body.login .go:focus-visible,body.login input:focus-visible{outline-color:var(--acc-strong)}
+body.login input[type=tel]:focus-visible{outline:none}
+body.login dialog{background:var(--card);color:var(--ink)}
+body.login dialog .go{background:var(--acc);color:var(--acc-ink)}
+body.login .demo{color:var(--lsoft)}
+/* choose-a-role screen */
+.rgap{height:clamp(150px,calc(100dvh - 530px),340px)}
+.rbody{margin:0 -16px;padding:30px 16px 0;background:linear-gradient(180deg,transparent,var(--lbg) 64px)}
+.steps{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.steps span{height:5px;width:44px;border-radius:9px;background:var(--acc)}.steps span+span{width:26px;background:var(--acc2)}
+body.login .rt{margin:0;text-align:center;font-size:30px;font-weight:800;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+.rt span{display:block;font-size:36px;color:var(--acc-strong)}
+body.login .rsub{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px 0 20px;color:var(--lsoft);font-size:14.5px}
+.rsub svg{width:18px;height:18px;flex:none;color:var(--acc-strong)}
+body.login .rc{display:flex;align-items:center;gap:14px;margin-bottom:12px;padding:14px 14px 14px 16px;border-radius:20px;
+  background:var(--lcard);border:1.5px solid rgba(45,212,191,.32);color:var(--lfg);box-shadow:0 10px 26px var(--shade);transition:border-color .2s,transform .2s}
+body.login .rc:hover,body.login .rc:focus-visible{border-color:var(--acc);transform:translateY(-2px);outline:none}
+body.login .rc .ri{width:50px;height:50px;border-radius:50%;background:var(--acc);display:grid;place-items:center;flex:none;margin:0;box-shadow:0 0 0 5px rgba(45,212,191,.15)}
+.rc .ri svg{width:26px;height:26px;color:var(--acc-ink)}
+body.login .rc .rtx{flex:1;display:block;margin:0;color:inherit}
+body.login .rc strong{font-size:17.5px;font-weight:700}
+body.login .rc .rtx span{display:block;margin-top:2px;color:var(--lsoft);font-size:13.5px}
+.rc .chev{width:20px;height:20px;flex:none;color:var(--lsoft)}
+body.login .rfoot{margin:10px 0 0;text-align:center;color:var(--lsoft);font-size:13.5px}
+body.login .rfoot .num{color:var(--lfg);font-weight:600}
+body.login .rfoot .out{color:var(--acc-strong);font-weight:600}
+
+/* App screens (passenger, driver, fleet manager, profile, setup): dark header bar with the
+   light/dark switch, map card, icon section labels, large rounded inputs, skyline, tab bar. */
+.apphead{display:none}
+body.inapp{display:block}
+body.inapp main{max-width:520px;margin:0 auto;padding:6px 18px 104px}
+body.inapp .apphead{display:block;position:sticky;top:0;z-index:5;height:96px;color:#fff}
+.apphead>svg{position:absolute;inset:0;width:100%;height:100%}
+.ahin{position:relative;max-width:520px;margin:0 auto;height:74px;display:flex;align-items:center;gap:14px;padding:0 16px 0 112px}
+.ahin .bar{height:38px;align-self:center;background:#fff;opacity:.8;margin:0}
+.ahin .wm{margin:0;font-size:24px;font-weight:700;line-height:1;text-shadow:none}
+.ahin .wm span{display:inline}.ahin .wm span+span{color:#2DD4BF}
+.ahin .mode{top:15px;right:16px;padding:3px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);box-shadow:none}
+.ahin .mode span{width:34px;height:34px;color:#CBD5E1}
+.ahin .mode svg{width:17px;height:17px}
+@media (max-width:370px){.ahin{padding-left:86px}.ahin .wm{font-size:21px}}
+body.inapp .sl{display:flex;align-items:center;gap:12px;margin:20px 0 10px;font-size:17px;font-weight:700;color:var(--ink)}
+.chip{width:34px;height:34px;border-radius:50%;background:var(--chip);color:var(--chip-ink);display:grid;place-items:center;flex:none}
+.chip svg{width:18px;height:18px}
+body.inapp .stats .chip,body.inapp .acc .chip{color:var(--chip-ink)}
+body.inapp .map{height:178px;border-radius:22px;border:2px solid var(--chip);background:var(--mapbg);margin:12px 0 4px;box-shadow:0 10px 24px var(--cardsh)}
+body.inapp .map.tall{height:200px}
+.mb{fill:var(--mapblk)}.mp{fill:var(--mappark)}.mr{stroke:var(--maprd);fill:none;stroke-linecap:round}
+body.inapp .txt{border-radius:18px;border:1.5px solid var(--line);background:var(--card);font-size:17px;font-weight:600;padding:17px 14px;box-shadow:0 6px 16px var(--cardsh);margin-bottom:6px}
+body.inapp .txt::placeholder{color:var(--muted);opacity:.75;font-weight:500}
+body.inapp .txt:focus{border-color:var(--red);outline:none}
+.pf .lead{position:absolute;left:16px;top:50%;width:22px;height:22px;transform:translateY(-50%);margin-top:-3px;color:var(--ink);pointer-events:none}
+body.inapp .pf .txt{padding-left:50px;padding-right:112px}
+body.inapp .mapbtn{top:7px;right:7px;height:46px;padding:0 16px;border-radius:14px;background:var(--chip);color:var(--chip-ink);display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
+.mapbtn svg{width:20px;height:20px}
+body.inapp .sugg{margin:4px 0 10px}
+#payTog{gap:12px;margin-bottom:4px}
+body.inapp #payTog button{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:60px;border-radius:18px;font-size:17px;font-weight:700;
+  background:var(--card);border:1.5px solid var(--line);box-shadow:0 6px 16px var(--cardsh);color:var(--ink)}
+#payTog svg{width:26px;height:26px}
+body.inapp #payTog button[aria-pressed=true]{background:var(--tint);border:2px solid var(--red);color:var(--ink)}
+.ck{display:none;width:24px;height:24px;border-radius:50%;background:var(--red);position:relative}
+#payTog button[aria-pressed=true] .ck{display:block}
+.ck::after{content:"";position:absolute;left:8.5px;top:5px;width:5px;height:10px;border:solid var(--on-red);border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+body.inapp .go{display:flex;align-items:center;justify-content:center;gap:12px;border-radius:20px;padding:16px 18px;font-weight:700;font-size:18px;
+  background:linear-gradient(180deg,var(--btn-a),var(--btn-b));color:var(--btn-ink);box-shadow:0 10px 22px rgba(15,118,110,.3)}
+body.inapp .go.big{font-size:21px;padding:19px 18px}
+.go .gi{width:30px;height:30px;flex:none}
+.go .gchev{width:24px;height:24px;margin-left:auto;flex:none}
+.go.big span{flex:1;text-align:center}
+body.inapp .go.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:0 6px 16px var(--cardsh)}
+body.inapp .card{border:1.5px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 8px 20px var(--cardsh)}
+body.inapp .panel{border:1.5px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 8px 20px var(--cardsh);padding:18px;margin:16px 0}
+body.inapp .panel h2{font-size:20px;font-weight:700;margin:0 0 6px}
+body.inapp .panel p{color:var(--muted);line-height:1.5;margin:0 0 14px}
+body.inapp .panel .card{background:var(--tint);box-shadow:none;border-color:transparent}
+body.inapp .big{font-weight:800}
+body.inapp .stats{gap:12px;margin:16px 0 4px}
+body.inapp .stats .card{display:flex;align-items:center;gap:12px;padding:14px}
+body.inapp .stats strong{font-size:22px;font-weight:800;line-height:1.1}
+body.inapp .stats .card div span{display:block;color:var(--muted);font-size:13px}
+.fcard strong{display:block;font-size:20px;font-weight:700}
+.fcard .k{display:block;color:var(--muted);font-size:13px;margin-top:10px}
+body.inapp #switches .role,body.inapp .rolecard{position:relative;display:block;border-radius:20px;border:1.5px solid var(--line);background:var(--card);box-shadow:0 6px 16px var(--cardsh);padding:16px 48px 16px 18px}
+body.inapp #switches .role::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border:solid var(--muted);border-width:2.5px 2.5px 0 0;transform:translateY(-50%) rotate(45deg)}
+body.inapp #switches .role strong{font-size:17px;font-weight:700}
+.acc{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.acc .chip{width:48px;height:48px}.acc .chip svg{width:26px;height:26px}
+.acc strong{display:block;font-size:19px;font-weight:700}
+.acc span.r{display:block;color:var(--muted);font-size:14px}
+
+.appsky{display:block;width:calc(100% + 36px);margin:22px -18px -10px;height:auto}
+body.inapp .tabs{background:var(--tabbg);border-top:1.5px solid var(--line);border-radius:24px 24px 0 0;box-shadow:0 -8px 24px var(--cardsh);max-width:520px;margin:0 auto}
+body.inapp .tabs button{padding:9px 0 11px!important;font-size:14px!important}
+body.inapp .tabs button+button{border-left:1.5px solid var(--line)}
+.tabs button svg{width:24px!important;height:24px!important}
+body.inapp .tabs button[aria-current=true]{color:var(--red)}
+body.inapp .tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 0 14px;font-size:15px;font-weight:700;position:relative}
+.tabs button svg{width:26px;height:26px}
+body.inapp .tabs button[aria-current=true]::after{content:"";position:absolute;bottom:0;left:22%;right:22%;height:4px;border-radius:4px 4px 0 0;background:var(--red)}
+#setup .sub{text-align:left}
+.hint{margin:-2px 0 8px;color:var(--muted);font-size:13.5px}
+/* top tabs + compact home so the main button is on the first screen */
+body.inapp .apphead{height:84px}
+body.inapp .ahin{height:64px}
+body.inapp .ahin .mode{top:10px}
+body.inapp main{padding-bottom:92px}
+body.inapp .map{height:128px;margin:0 0 2px}
+body.inapp .map.tall{height:150px}
+body.inapp .sl{margin:12px 0 7px;font-size:16px}
+body.inapp .chip{width:30px;height:30px}
+body.inapp .chip svg{width:16px;height:16px}
+body.inapp .txt{padding:14px;margin-bottom:2px}
+body.inapp .pf .txt{padding-left:48px}
+body.inapp .mapbtn{top:6px;height:42px}
+body.inapp #payTog button{height:52px}
+body.inapp #rerr{min-height:1.1em;margin:4px 0 6px}
+body.inapp .go.big{padding:16px 18px;font-size:20px}
+body.inapp .stats{margin:10px 0 0}
+/* advert strip at the bottom of every home page */
+.ad{display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:12px 14px;border-radius:16px;border:1.5px dashed var(--line);background:var(--card);box-shadow:0 6px 16px var(--cardsh)}
+.ad .tagad{flex:none;font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;background:var(--tint);color:var(--red)}
+.ad strong{display:block;font-size:14.5px;font-weight:700;line-height:1.25}
+.ad span.t{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+.ad .adimg{flex:none;width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--chip),#3B82F6);display:grid;place-items:center;color:#fff}
+.ad .adimg svg{width:26px;height:26px}
+
+[hidden]{display:none!important}
+/* profile tab */
+.phead{display:flex;align-items:center;gap:18px;margin:6px 0 4px}
+.pav{position:relative;width:96px;height:96px;flex:none;border-radius:50%;border:3px solid var(--red);background:var(--card);display:grid;place-items:center;box-shadow:0 8px 22px var(--cardsh)}
+.pav>svg{width:52px;height:52px;color:var(--muted)}
+.pav img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.pedit{position:absolute;right:-2px;bottom:2px;width:34px;height:34px;border-radius:50%;border:3px solid var(--bg);background:var(--red);color:var(--on-red);display:grid;place-items:center;cursor:pointer;padding:0}
+.pedit svg{width:16px;height:16px}
+.pinfo strong{display:block;font-size:21px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.pinfo>span{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.pinfo .pbadge{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:5px 12px 5px 6px;border-radius:999px;background:var(--tint);color:var(--ink);font-size:13px;font-weight:600}
+.pbadge::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.pbadge.warn::before{background:#E8A23A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v7M12 17v.5' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
+body.inapp .act{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 6px}
+.act>div{text-align:center;padding:0 4px}.act>div+div{border-left:1.5px solid var(--line)}
+.act svg{width:24px;height:24px;color:var(--red)}
+.act strong{display:block;font-size:21px;font-weight:800;margin-top:2px}
+.act span{display:block;color:var(--muted);font-size:13px}
+body.inapp .menu{padding:4px 0;margin-top:16px}
+.mi{display:flex;align-items:center;gap:16px;width:100%;padding:13px 16px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.mi+.mi{border-top:1px solid var(--line)}
+.mi>svg{width:26px;height:26px;flex:none;color:var(--red)}
+.mi>span{flex:1}.mi strong{display:block;font-size:16px;font-weight:600}.mi>span>span{display:block;color:var(--muted);font-size:13.5px}
+.mi .mchev{width:20px;height:20px;color:var(--muted)}
+.mi:focus-visible{outline:3px solid var(--red);outline-offset:-3px;border-radius:14px}
+.logout{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:22px 0 0;padding:15px;border-radius:20px;border:2px solid var(--red);background:transparent;color:var(--red);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.logout svg{width:22px;height:22px}
+/* sheets opened from the profile menu */
+.sheet h3{display:flex;align-items:center;justify-content:space-between}
+.sheet .x2{border:0;background:var(--tint);color:var(--ink);width:36px;height:36px;border-radius:50%;font:700 20px/1 Poppins,sans-serif;cursor:pointer}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row span{font-size:15px}.row small{display:block;color:var(--muted);font-size:12.5px}
+.sw{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw:checked{background:var(--red)}.sw:checked::after{transform:translateX(20px)}
+.sw:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.faq{margin:0;padding:0;list-style:none}.faq li{padding:10px 0;border-top:1px solid var(--line);line-height:1.45;font-size:14.5px}.faq li:first-child{border-top:0}.faq b{display:block}
+dialog .txt{margin-bottom:10px}
+/* trip payment + rating */
+.paybox{margin:12px 0;padding:14px;border-radius:16px;background:var(--tint)}
+.paybox p{margin:0 0 10px!important;color:var(--ink)!important}
+.claim{margin:0 0 12px;padding:12px 14px;border-radius:14px;border:2px solid var(--red);background:var(--card)}
+.claim p{margin:0 0 10px!important;font-weight:600;color:var(--ink)!important}
+.ok{color:var(--red)!important;font-weight:700}
+.stars{display:flex;gap:6px;margin:8px 0 6px}
+.stars button{width:44px;height:44px;border:0;background:none;padding:6px;cursor:pointer;color:var(--line)}
+.stars button.on{color:#F5B400}
+.stars svg{width:100%;height:100%}
+.rate strong{display:block;font-size:16px}
+
+/* photo cropper (profile photo only) */
+.cropbox{position:relative;width:100%;max-width:300px;aspect-ratio:1;margin:6px auto 14px;overflow:hidden;border-radius:18px;background:#000;touch-action:none;cursor:grab;user-select:none}
+.cropbox img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none}
+.cropbox::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 400px rgba(0,0,0,.55);border:2px solid #fff;pointer-events:none}
+.zoomrow{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.zoomrow span{font-size:20px;font-weight:700;width:20px;text-align:center;color:var(--muted)}
+.zoomrow input{flex:1;accent-color:var(--red);height:28px}
+/* driver card that passengers see */
+.dcard{display:flex;align-items:center;gap:14px;padding:12px;margin:0 0 12px;border-radius:18px;background:var(--tint)}
+.dpic{flex:none;width:60px;height:60px;border-radius:50%;border:2.5px solid var(--red);padding:0;overflow:hidden;background:var(--card);cursor:pointer;display:grid;place-items:center;font:700 20px Poppins,sans-serif;color:var(--ink)}
+.dpic img{width:100%;height:100%;object-fit:cover}
+.dinfo{flex:1;min-width:0}.dinfo strong{display:block;font-size:17px;font-weight:700}
+.dinfo .dl{display:block;color:var(--muted);font-size:13.5px;line-height:1.35}
+.drate{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ink)}.drate svg{width:15px;height:15px;color:#F5B400}
+.vs{display:inline-block;margin:4px 0 2px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.vs.ok{background:var(--red);color:var(--on-red)}.vs.wait{background:#F6C453;color:#3A2600}
+.dhint{display:block;color:var(--red);font-size:12px;font-weight:600;margin-top:2px}
+.bigpic{width:120px;height:120px;border-radius:50%;margin:0 auto 10px;border:3px solid var(--red);overflow:hidden;display:grid;place-items:center;background:var(--tint);font:700 40px Poppins,sans-serif}
+.bigpic img{width:100%;height:100%;object-fit:cover}
+.carpics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.carpics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:6px 0 4px;font-size:15px}.kv b{color:var(--muted);font-weight:500}
+
+/* connected app: toast, offer list, fleet driver rows, admin rows */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);max-width:min(92vw,420px);padding:12px 16px;border-radius:14px;background:#0B1220;color:#fff;font-size:14.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}.toast.bad{background:#B3142F}
+.ocard{padding:14px;margin-bottom:12px}.ocard .dcard{background:none;padding:0}.ocard .big{display:block;font-size:26px;color:var(--red)}
+.onote{margin:2px 0 10px!important;color:var(--muted)!important}
+.cbox{margin:4px 0 10px}.cbox .go{margin-top:10px}
+.fd{padding:12px 16px;margin-bottom:10px}.fd strong{display:block}.fd span{display:block;color:var(--muted);font-size:13.5px}
+.adr{padding:12px;margin:10px 0}.adtop{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ad .adimg img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+</style>
+<script>try{if((localStorage.getItem('td-mode')||'dark')==='dark')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('dark')}</script>
+</head>
+<body class="login">
+<div id="hero" aria-hidden="true">
+  <svg class="lmap" viewBox="0 0 390 622.9" aria-hidden="true">
+<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lbg)"/><stop offset="1" style="stop-color:var(--lbg);stop-opacity:0"/></linearGradient>
+<linearGradient id="dim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lbg);stop-opacity:.05"/><stop offset=".55" style="stop-color:var(--lbg);stop-opacity:.12"/><stop offset="1" style="stop-color:var(--lbg)"/></linearGradient></defs>
+<image href="mutoko-map.jpg" x="0" y="57.8" width="390" height="565.1" preserveAspectRatio="none"/>
+<rect y="57.8" width="390" height="565.1" fill="url(#dim)"/>
+<rect y="56.8" width="390" height="44" fill="url(#fade)"/>
+<path d="M-14.4 162.5 Q54.2 148.1 86.7 139.1 Q119.2 130.0 140.8 120.0 Q162.5 110.1 184.2 99.3 Q205.8 88.5 232.9 84.0 Q260.0 79.4 287.1 88.5 Q314.2 97.5 355.7 111.0 Q397.2 124.6 397.2 150.8 Q397.2 176.9 366.5 186.9 Q335.8 196.8 323.2 211.2 Q310.6 225.7 322.3 257.3 Q334.0 288.9 331.3 295.2 Q328.6 301.5 299.7 325.9 Q270.8 350.3 247.4 365.6 Q223.9 381.0 196.8 373.8 Q169.7 366.5 155.2 347.6 Q140.8 328.6 108.3 328.6 Q75.8 328.6 30.7 311.5 L-14.4 294.3 Z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.1" stroke-dasharray="3 2.5" stroke-linejoin="round"/>
+<path d="M260.0 -93.9 Q252.8 -36.1 251.9 -12.7 Q251.0 10.8 253.2 42.0 Q255.3 73.3 245.0 85.4 Q234.7 97.5 218.4 113.8 Q202.2 130.0 193.2 144.4 Q184.2 158.9 180.6 173.4 Q176.9 187.8 173.3 202.2 Q169.7 216.7 165.2 231.1 Q160.7 245.6 157.1 255.5 Q153.5 265.4 156.2 277.1 Q158.9 288.9 169.8 297.0 Q180.6 305.1 187.8 313.2 Q195.0 321.4 196.4 335.9 Q197.9 350.3 202.8 361.1 Q207.6 371.9 219.3 382.8 Q231.1 393.6 252.8 409.9 Q274.4 426.1 292.5 442.4 Q310.6 458.6 328.6 476.6 Q346.7 494.7 361.1 512.8 Q375.6 530.8 393.6 554.3 L411.7 577.8" fill="none" stroke="#E2B13C" stroke-opacity=".8" stroke-width="1.8" stroke-linecap="round"/>
+<g transform="translate(362.2 506.6)"><rect x="-8" y="-6.5" width="16" height="13" rx="2.5" fill="#1E7A2E" stroke="#C9E86A" stroke-width="1"/><text y="3" text-anchor="middle" class="sh">A2</text></g>
+<g transform="translate(328.6 11.6)"><circle r="7.4" fill="#7E57C2" stroke="#fff" stroke-width="1.4"/><path d="M-3.6 -2.2h7.2M-2.4 -2.2v4.4M0 -2.2v4.4M2.4 -2.2v4.4M-3.8 2.6h7.6M0 -4.2l3.6 2h-7.2Z" stroke="#fff" stroke-width="1.1" fill="#fff"/></g>
+<text x="317.6" y="14.6" text-anchor="end" class="lb">Mutoko Ruins</text>
+<g transform="translate(255.3 73.3)"><circle r="7.4" fill="#1F9D57" stroke="#fff" stroke-width="1.4"/><path d="M0 -4.2 L3.8 1.8 H-3.8Z" fill="#fff"/><path d="M0 1.8v2.4" stroke="#fff" stroke-width="1.4"/></g>
+<text x="266.3" y="76.3" text-anchor="start" class="lb g">Mitambo Adventure Park</text>
+<g transform="translate(191.4 151.7)"><circle r="7.4" fill="#D9487F" stroke="#fff" stroke-width="1.4"/><path d="M-4 3V-2.6M-4 1h8v2M-1 1V-1.2h3.4q1.6 0 1.6 1.6V1" fill="none" stroke="#fff" stroke-width="1.3"/><circle cx="-2.4" cy="-.4" r="1" fill="#fff"/></g>
+<text x="180.4" y="151.7" text-anchor="end" class="lb">Nyamakwere Lodges</text>
+<g transform="translate(141.2 173.3)"><circle r="7.4" fill="#6F8199" stroke="#fff" stroke-width="1.4"/><path d="M-4.2 -1 L0 -3.4 L4.2 -1 L0 1.4Z M-2.6 0 v1.9 q2.6 1.6 5.2 0 v-1.9" fill="#fff"/></g>
+<text x="130.2" y="170.3" text-anchor="end" class="lb">Mutoko Central</text>
+<text x="130.2" y="180.3" text-anchor="end" class="lb">High School</text>
+<g transform="translate(178.0 196.8)"><circle r="7.4" fill="#8A5BD6" stroke="#fff" stroke-width="1.4"/><circle r="3.2" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M0 -3.2V3.2M-3.2 0H3.2" stroke="#fff" stroke-width=".9"/></g>
+<text x="167.0" y="198.8" text-anchor="end" class="lb g">EMASEM</text>
+<text x="167.0" y="208.8" text-anchor="end" class="lb g">AMUSEMENT PARK</text>
+<g transform="translate(328.6 163.2)"><circle r="7.4" fill="#E5413A" stroke="#fff" stroke-width="1.4"/><path d="M-2.6 -3.2v6.4M2.6 -3.2v6.4M-2.6 0h5.2" stroke="#fff" stroke-width="1.6"/></g>
+<text x="317.6" y="161.2" text-anchor="end" class="lb h">Mutoko District</text>
+<text x="317.6" y="171.2" text-anchor="end" class="lb h">Hospital</text>
+<g transform="translate(344.9 266.5)"><circle r="7.4" fill="#D9487F" stroke="#fff" stroke-width="1.4"/><path d="M-4 3V-2.6M-4 1h8v2M-1 1V-1.2h3.4q1.6 0 1.6 1.6V1" fill="none" stroke="#fff" stroke-width="1.3"/><circle cx="-2.4" cy="-.4" r="1" fill="#fff"/></g>
+<text x="333.9" y="269.5" text-anchor="end" class="lb">Suskwe Resort</text>
+<g transform="translate(266.1 314.9)"><circle r="7.4" fill="#6F8199" stroke="#fff" stroke-width="1.4"/><path d="M-4.2 -1 L0 -3.4 L4.2 -1 L0 1.4Z M-2.6 0 v1.9 q2.6 1.6 5.2 0 v-1.9" fill="#fff"/></g>
+<text x="255.10000000000002" y="317.9" text-anchor="end" class="lb">Greatfish Academy</text>
+<g transform="translate(365.8 455.0)"><circle r="7.4" fill="#D9487F" stroke="#fff" stroke-width="1.4"/><path d="M-4 3V-2.6M-4 1h8v2M-1 1V-1.2h3.4q1.6 0 1.6 1.6V1" fill="none" stroke="#fff" stroke-width="1.3"/><circle cx="-2.4" cy="-.4" r="1" fill="#fff"/></g>
+<text x="354.8" y="458.0" text-anchor="end" class="lb">Ruchera resort</text>
+<g transform="translate(303.3 576.0)"><circle r="7.4" fill="#1A73E8" stroke="#fff" stroke-width="1.4"/><path d="M0 -4.4 L.9 -1.2 L4.2 .8 V1.7 L.9 .9 L.7 3 L1.8 3.9 V4.5 L0 4 L-1.8 4.5 V3.9 L-.7 3 L-.9 .9 L-4.2 1.7 V.8 L-.9 -1.2Z" fill="#fff"/></g>
+<text x="292.3" y="579.0" text-anchor="end" class="lb">Mutoko Airport</text>
+<g transform="translate(30.7 296.3)"><circle r="7.4" fill="#5B6B82" stroke="#fff" stroke-width="1.4"/><circle r="2.6" fill="#fff"/></g>
+<text x="41.7" y="299.3" text-anchor="start" class="lb">Gohori</text>
+<g transform="translate(196.1 232.9)">
+<ellipse rx="6" ry="2.6" fill="#000" opacity=".45"/>
+<path d="M0 -2 C-3 -8 -11 -12 -11 -21 a11 11 0 0 1 22 0 C11 -12 3 -8 0 -2Z" fill="#2DD4BF" stroke="#fff" stroke-width="1.6"/>
+<path d="M-5.6 -18.6 l1.6 -4.2 q.6 -1.4 2 -1.4 h4 q1.4 0 2 1.4 l1.6 4.2 v4.6 h-2.2 v-1.4 h-6.8 v1.4 h-2.2Z" fill="#0B1220"/>
+<circle cx="-3.3" cy="-16.6" r="1" fill="#2DD4BF"/><circle cx="3.3" cy="-16.6" r="1" fill="#2DD4BF"/>
+<rect class="tagbg" x="9" y="-9" width="44" height="16" rx="5" fill-opacity=".94" stroke="#64748B" stroke-opacity=".5"/>
+<text x="31" y="2.6" text-anchor="middle" class="tn">Mutoko</text></g>
+</svg>
+  <svg class="sky" viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2DD4BF"/><stop offset=".6" stop-color="#14B8A6"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lbg);stop-opacity:0"/><stop offset=".45" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+    <rect y="20" width="390" height="130" fill="url(#dusk)"/>
+    <g class="s-bld">
+      <circle cx="150" cy="104" r="9"/><circle cx="166" cy="98" r="12"/><circle cx="186" cy="104" r="8"/><circle cx="214" cy="100" r="11"/>
+      <circle cx="236" cy="96" r="13"/><circle cx="258" cy="102" r="9"/><circle cx="282" cy="98" r="12"/><circle cx="318" cy="102" r="10"/><circle cx="374" cy="98" r="13"/>
+      <path d="M299 34 L303 62 H295Z"/><rect x="294" y="62" width="10" height="50"/>
+      <rect x="331" y="52" width="30" height="16" rx="3"/><path d="M329 52 L346 43 L363 52Z"/>
+    </g>
+    <g class="s-bldl" stroke-width="2" fill="none"><path d="M335 68 L330 112 M357 68 L362 112 M346 68 V112 M333 84 L360 98 M359 84 L332 98"/></g>
+    <path d="M0 96 C110 66 210 132 390 86 L390 102 C210 146 110 84 0 112Z" fill="url(#wave)"/>
+    <path class="s-ground" d="M0 112 C110 84 210 146 390 102 V150 H0Z"/>
+    <path class="s-road" d="M0 132 C90 118 170 140 260 150" stroke-width="1.2" stroke-dasharray="6 6" fill="none"/>
+    <g transform="translate(22 108)">
+      <path class="s-car" d="M2 24 C2 18 6 16 14 15 L30 8 C36 5 52 5 60 8 L74 15 C84 16 90 18 90 22 L90 25 C90 27 88 28 86 28 H4 C2 28 2 26 2 24Z"/>
+      <path class="s-glass" d="M33 10 C38 8 50 8 56 10 L66 15 H24Z" opacity=".8"/>
+      <circle cx="20" cy="28" r="6.5" fill="#070D18" stroke="#64748B" stroke-width="2"/><circle cx="72" cy="28" r="6.5" fill="#070D18" stroke="#64748B" stroke-width="2"/>
+      <rect x="1" y="18" width="7" height="2.4" rx="1.2" fill="#FF2442"/><rect x="84" y="18" width="6" height="2" rx="1" fill="#E6FFFB" opacity=".9"/>
+    </g>
+  </svg>
+</div>
+<header class="apphead">
+  <svg viewBox="0 0 390 96" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H390V72C300 80 170 88 0 96Z" fill="#0B1220"/>
+    <path d="M0 95C170 87 300 79 390 71" stroke="#2DD4BF" stroke-width="3" fill="none"/>
+    <path d="M6 86C12 52 40 22 96 12" stroke="#2DD4BF" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M30 92C34 62 58 36 104 26" stroke="#14B8A6" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>
+    <path d="M18 88C24 58 50 30 99 19" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 5" fill="none"/>
+  </svg>
+  <div class="ahin">
+    <span class="bar"></span>
+    <p class="wm" aria-label="Tokyo Drive"><span>Tokyo </span><span>Drive</span></p>
+    <button type="button" class="mode" aria-label="Switch between light and dark mode">
+        <span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z" fill="currentColor"/></svg></span>
+      </button>
+  </div>
+</header>
+<main>
+  <svg class="mark" viewBox="0 0 60 60" aria-hidden="true">
+    <circle cx="30" cy="30" r="29" fill="#2DD4BF"/>
+    <path d="M5 50 Q24 33 59 27" stroke="#12091F" stroke-width="10" fill="none"/>
+    <path d="M8 47 Q27 33 55 28" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+    <path d="M27 7a11 11 0 0 1 11 11c0 8-11 18-11 18s-11-10-11-18a11 11 0 0 1 11-11z" fill="#0B1220"/>
+    <circle cx="27" cy="18" r="4" fill="#2DD4BF"/>
+  </svg>
+  <h1>Tokyo Drive</h1>
+  <p class="sub">Rides around Mutoko. Enter your number to start.</p>
+
+  <form id="form" novalidate>
+   <div class="lwrap">
+    <div class="lhead">
+      <div class="brand">
+        <svg class="lmark" viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="29" fill="#2DD4BF"/>
+    <path d="M5 50 Q24 33 59 27" stroke="#12091F" stroke-width="10" fill="none"/>
+    <path d="M8 47 Q27 33 55 28" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+    <path d="M27 7a11 11 0 0 1 11 11c0 8-11 18-11 18s-11-10-11-18a11 11 0 0 1 11-11z" fill="#0B1220"/>
+    <circle cx="27" cy="18" r="4" fill="#2DD4BF"/>
+        </svg>
+        <span class="bar"></span>
+        <p class="wm" aria-label="Tokyo Drive"><span>Tokyo</span><span>Drive</span></p>
+      </div>
+      <p class="tag">Rides around Mutoko.<br>Anywhere. Anytime.</p>
+      <svg class="swoosh" viewBox="0 0 150 10" aria-hidden="true"><path d="M2 8 Q70 0 148 3" stroke="#2DD4BF" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <button type="button" class="mode" aria-label="Switch between light and dark mode">
+        <span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z" fill="currentColor"/></svg></span>
+      </button>
+    </div>
+
+    <div class="lcard">
+      <div class="wel">
+        <span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="#fff"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="#fff"/></svg></span>
+        <h2>Welcome to Tokyo Drive</h2>
+      </div>
+      <p class="lsub">Rides around Mutoko. Enter your name and number to get started.</p>
+      <label class="f vh" for="lname">Full name</label>
+      <div class="phone namebox" id="nbox"><svg class="ph ph-l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><input id="lname" type="text" autocomplete="name" placeholder="Full name" maxlength="40" autocapitalize="words"></div>
+      <label class="f vh" for="tel">Phone number</label>
+      <div class="phone" id="box">
+        <span class="cc">+263</span>
+        <input id="tel" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="tel-national" placeholder="0771234567" maxlength="10">
+        <svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+
+      <div class="terms">
+        <input type="checkbox" id="agree">
+        <label for="agree">I agree to the <button type="button" id="open">Terms and Conditions</button> and <button type="button" id="openp">Privacy Policy</button></label>
+      </div>
+      <button class="go" id="go" type="submit" disabled><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" stroke="#5EEAD4" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Continue</button>
+    </div>
+   </div>
+  </form>
+
+  <section class="done" id="done">
+   <div class="rwrap" id="roles">
+    <div class="lhead">
+      <div class="brand">
+        <svg class="lmark" viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="29" fill="#2DD4BF"/>
+    <path d="M5 50 Q24 33 59 27" stroke="#12091F" stroke-width="10" fill="none"/>
+    <path d="M8 47 Q27 33 55 28" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+    <path d="M27 7a11 11 0 0 1 11 11c0 8-11 18-11 18s-11-10-11-18a11 11 0 0 1 11-11z" fill="#0B1220"/>
+    <circle cx="27" cy="18" r="4" fill="#2DD4BF"/>
+        </svg>
+        <span class="bar"></span>
+        <p class="wm" aria-label="Tokyo Drive"><span>Tokyo</span><span>Drive</span></p>
+      </div>
+      <button type="button" class="mode" aria-label="Switch between light and dark mode">
+        <span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z" fill="currentColor"/></svg></span>
+      </button>
+    </div>
+    <div class="rgap"></div>
+    <div class="rbody">
+      <div class="steps" aria-hidden="true"><span></span><span></span></div>
+      <h2 class="rt">How will you use <span>Tokyo Drive?</span></h2>
+      <p class="rsub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z" fill="currentColor"/></svg>Select an option below to get started</p>
+      <button class="role rc" type="button" data-role="passenger">
+        <span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg></span>
+        <span class="rtx"><strong>Passenger</strong><span>Get a ride around Mutoko</span></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="role rc" type="button" data-role="driver">
+        <span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M3.8 11.2c2.8-1.2 5.5-1.8 8.2-1.8s5.4.6 8.2 1.8M10.2 13.6 8.6 20M13.8 13.6l1.6 6.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
+        <span class="rtx"><strong>Driver</strong><span>Accept ride requests and earn</span></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="role rc" type="button" data-role="fleet manager">
+        <span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.6-4.3A2 2 0 0 1 8.5 5.4h7a2 2 0 0 1 1.9 1.3L19 11a2 2 0 0 1 1.5 1.9V17a1 1 0 0 1-1 1h-1v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18H8.5v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18h-1a1 1 0 0 1-1-1v-4.1A2 2 0 0 1 5 11zm2.2 0h9.6l-1.1-3.2a.6.6 0 0 0-.6-.4H8.9a.6.6 0 0 0-.6.4zM7 15.6a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zm10 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z" fill="currentColor"/></svg></span>
+        <span class="rtx"><strong>Fleet manager</strong><span>Manage several drivers and vehicles</span></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="rfoot">Not <span class="num" id="who"></span>? <button class="out" id="out" type="button">Use a different number</button></p>
+    </div>
+   </div>
+  </section>
+
+  <section id="setup" style="display:none">
+    <h2 id="setupTitle"></h2>
+    <p class="sub" style="display:block">First time here. Tell us a bit about you.</p>
+    <label class="f" for="sname">Full name</label>
+    <input class="txt" id="sname" type="text" autocomplete="name">
+    <label class="f" id="sxl" for="sextra"></label>
+    <p class="hint" id="shint"></p>
+    <input class="txt" id="sextra" type="text" autocomplete="off">
+    <div id="carRow">
+      <label class="f" for="scar">Car</label>
+      <input class="txt" id="scar" type="text" placeholder="Toyota Wish" maxlength="30" autocomplete="off">
+      <label class="f" for="scol">Colour</label>
+      <input class="txt" id="scol" type="text" placeholder="Silver" maxlength="20" autocomplete="off">
+    </div>
+    <div class="err" id="serr" role="alert"></div>
+    <button class="go" id="sgo" type="button">Continue</button>
+    <p><button class="out" id="sback" type="button">Back</button></p>
+  </section>
+
+  <section id="app" style="display:none">
+    <div id="tab-home">
+      <div id="home-passenger">
+        <div class="map" aria-hidden="true">
+          <svg id="pmap" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice">
+            <g id="pworld">
+              <rect x="-700" y="-400" width="1800" height="1000" fill="var(--mapbg)"/>
+              <rect class="mb" x="-415" y="-220" width="44" height="22" rx="3"/><rect class="mb" x="-331" y="-220" width="44" height="22" rx="3"/><rect class="mb" x="-280" y="-220" width="38" height="22" rx="3"/><rect class="mb" x="-235" y="-220" width="26" height="22" rx="3"/><rect class="mb" x="-202" y="-220" width="38" height="22" rx="3"/><rect class="mb" x="-157" y="-220" width="32" height="22" rx="3"/><rect class="mb" x="-118" y="-220" width="38" height="22" rx="3"/><rect class="mb" x="-73" y="-220" width="26" height="22" rx="3"/><rect class="mb" x="-40" y="-220" width="38" height="22" rx="3"/><rect class="mb" x="5" y="-220" width="32" height="22" rx="3"/><rect class="mb" x="44" y="-220" width="38" height="22" rx="3"/><rect class="mb" x="134" y="-220" width="38" height="22" rx="3"/><rect class="mb" x="179" y="-220" width="32" height="22" rx="3"/><rect class="mb" x="218" y="-220" width="44" height="22" rx="3"/><rect class="mb" x="314" y="-220" width="38" height="22" rx="3"/><rect class="mb" x="359" y="-220" width="38" height="22" rx="3"/><rect class="mb" x="404" y="-220" width="32" height="22" rx="3"/><rect class="mb" x="443" y="-220" width="38" height="22" rx="3"/><rect class="mb" x="488" y="-220" width="32" height="22" rx="3"/><rect class="mb" x="527" y="-220" width="38" height="22" rx="3"/><rect class="mb" x="605" y="-220" width="44" height="22" rx="3"/><rect class="mb" x="656" y="-220" width="38" height="22" rx="3"/><rect class="mb" x="701" y="-220" width="44" height="22" rx="3"/><rect class="mp" x="752" y="-220" width="32" height="22" rx="3"/><rect class="mb" x="-460" y="-191" width="44" height="22" rx="3"/><rect class="mb" x="-409" y="-191" width="38" height="22" rx="3"/><rect class="mb" x="-364" y="-191" width="38" height="22" rx="3"/><rect class="mb" x="-319" y="-191" width="32" height="22" rx="3"/><rect class="mb" x="-280" y="-191" width="26" height="22" rx="3"/><rect class="mb" x="-247" y="-191" width="32" height="22" rx="3"/><rect class="mb" x="-208" y="-191" width="32" height="22" rx="3"/><rect class="mb" x="-169" y="-191" width="32" height="22" rx="3"/><rect class="mb" x="-97" y="-191" width="26" height="22" rx="3"/><rect class="mb" x="-64" y="-191" width="38" height="22" rx="3"/><rect class="mb" x="26" y="-191" width="38" height="22" rx="3"/><rect class="mb" x="71" y="-191" width="32" height="22" rx="3"/><rect class="mb" x="110" y="-191" width="44" height="22" rx="3"/><rect class="mb" x="161" y="-191" width="26" height="22" rx="3"/><rect class="mb" x="194" y="-191" width="32" height="22" rx="3"/><rect class="mb" x="233" y="-191" width="38" height="22" rx="3"/><rect class="mb" x="278" y="-191" width="44" height="22" rx="3"/><rect class="mb" x="329" y="-191" width="32" height="22" rx="3"/><rect class="mb" x="368" y="-191" width="26" height="22" rx="3"/><rect class="mb" x="401" y="-191" width="44" height="22" rx="3"/><rect class="mp" x="452" y="-191" width="38" height="22" rx="3"/><rect class="mb" x="497" y="-191" width="26" height="22" rx="3"/><rect class="mb" x="530" y="-191" width="32" height="22" rx="3"/><rect class="mb" x="641" y="-191" width="32" height="22" rx="3"/><rect class="mb" x="680" y="-191" width="32" height="22" rx="3"/><rect class="mb" x="719" y="-191" width="44" height="22" rx="3"/><rect class="mp" x="770" y="-191" width="38" height="22" rx="3"/><rect class="mb" x="815" y="-191" width="26" height="22" rx="3"/><rect class="mb" x="-460" y="-162" width="44" height="26" rx="3"/><rect class="mb" x="-409" y="-162" width="32" height="26" rx="3"/><rect class="mb" x="-370" y="-162" width="32" height="26" rx="3"/><rect class="mb" x="-280" y="-162" width="44" height="26" rx="3"/><rect class="mb" x="-229" y="-162" width="44" height="26" rx="3"/><rect class="mb" x="-178" y="-162" width="44" height="26" rx="3"/><rect class="mb" x="-127" y="-162" width="26" height="26" rx="3"/><rect class="mb" x="-94" y="-162" width="32" height="26" rx="3"/><rect class="mb" x="-55" y="-162" width="32" height="26" rx="3"/><rect class="mb" x="-16" y="-162" width="38" height="26" rx="3"/><rect class="mb" x="29" y="-162" width="26" height="26" rx="3"/><rect class="mb" x="62" y="-162" width="38" height="26" rx="3"/><rect class="mp" x="107" y="-162" width="44" height="26" rx="3"/><rect class="mb" x="158" y="-162" width="26" height="26" rx="3"/><rect class="mb" x="191" y="-162" width="26" height="26" rx="3"/><rect class="mb" x="224" y="-162" width="32" height="26" rx="3"/><rect class="mb" x="263" y="-162" width="44" height="26" rx="3"/><rect class="mb" x="314" y="-162" width="38" height="26" rx="3"/><rect class="mb" x="359" y="-162" width="32" height="26" rx="3"/><rect class="mb" x="398" y="-162" width="38" height="26" rx="3"/><rect class="mp" x="443" y="-162" width="44" height="26" rx="3"/><rect class="mb" x="494" y="-162" width="26" height="26" rx="3"/><rect class="mp" x="527" y="-162" width="38" height="26" rx="3"/><rect class="mb" x="611" y="-162" width="32" height="26" rx="3"/><rect class="mb" x="650" y="-162" width="38" height="26" rx="3"/><rect class="mb" x="695" y="-162" width="26" height="26" rx="3"/><rect class="mb" x="728" y="-162" width="44" height="26" rx="3"/><rect class="mb" x="779" y="-162" width="44" height="26" rx="3"/><rect class="mb" x="-460" y="-129" width="26" height="22" rx="3"/><rect class="mb" x="-343" y="-129" width="44" height="22" rx="3"/><rect class="mb" x="-292" y="-129" width="26" height="22" rx="3"/><rect class="mb" x="-259" y="-129" width="32" height="22" rx="3"/><rect class="mb" x="-220" y="-129" width="38" height="22" rx="3"/><rect class="mb" x="-175" y="-129" width="44" height="22" rx="3"/><rect class="mb" x="-73" y="-129" width="26" height="22" rx="3"/><rect class="mb" x="-40" y="-129" width="26" height="22" rx="3"/><rect class="mb" x="-7" y="-129" width="38" height="22" rx="3"/><rect class="mb" x="77" y="-129" width="26" height="22" rx="3"/><rect class="mb" x="110" y="-129" width="26" height="22" rx="3"/><rect class="mb" x="143" y="-129" width="38" height="22" rx="3"/><rect class="mp" x="188" y="-129" width="26" height="22" rx="3"/><rect class="mb" x="221" y="-129" width="44" height="22" rx="3"/><rect class="mb" x="272" y="-129" width="38" height="22" rx="3"/><rect class="mb" x="317" y="-129" width="44" height="22" rx="3"/><rect class="mb" x="419" y="-129" width="26" height="22" rx="3"/><rect class="mb" x="452" y="-129" width="38" height="22" rx="3"/><rect class="mb" x="497" y="-129" width="44" height="22" rx="3"/><rect class="mb" x="599" y="-129" width="32" height="22" rx="3"/><rect class="mb" x="638" y="-129" width="44" height="22" rx="3"/><rect class="mb" x="689" y="-129" width="32" height="22" rx="3"/><rect class="mb" x="728" y="-129" width="32" height="22" rx="3"/><rect class="mb" x="767" y="-129" width="32" height="22" rx="3"/><rect class="mb" x="806" y="-129" width="38" height="22" rx="3"/><rect class="mb" x="-421" y="-100" width="38" height="22" rx="3"/><rect class="mb" x="-376" y="-100" width="26" height="22" rx="3"/><rect class="mb" x="-343" y="-100" width="44" height="22" rx="3"/><rect class="mb" x="-292" y="-100" width="32" height="22" rx="3"/><rect class="mb" x="-253" y="-100" width="38" height="22" rx="3"/><rect class="mp" x="-208" y="-100" width="32" height="22" rx="3"/><rect class="mb" x="-169" y="-100" width="26" height="22" rx="3"/><rect class="mb" x="-136" y="-100" width="38" height="22" rx="3"/><rect class="mb" x="-91" y="-100" width="44" height="22" rx="3"/><rect class="mp" x="-40" y="-100" width="38" height="22" rx="3"/><rect class="mb" x="5" y="-100" width="44" height="22" rx="3"/><rect class="mb" x="56" y="-100" width="44" height="22" rx="3"/><rect class="mb" x="107" y="-100" width="38" height="22" rx="3"/><rect class="mp" x="152" y="-100" width="38" height="22" rx="3"/><rect class="mb" x="197" y="-100" width="38" height="22" rx="3"/><rect class="mb" x="242" y="-100" width="26" height="22" rx="3"/><rect class="mb" x="275" y="-100" width="32" height="22" rx="3"/><rect class="mb" x="314" y="-100" width="38" height="22" rx="3"/><rect class="mb" x="359" y="-100" width="38" height="22" rx="3"/><rect class="mb" x="437" y="-100" width="32" height="22" rx="3"/><rect class="mb" x="476" y="-100" width="38" height="22" rx="3"/><rect class="mb" x="521" y="-100" width="38" height="22" rx="3"/><rect class="mb" x="566" y="-100" width="26" height="22" rx="3"/><rect class="mb" x="599" y="-100" width="26" height="22" rx="3"/><rect class="mb" x="632" y="-100" width="26" height="22" rx="3"/><rect class="mb" x="665" y="-100" width="44" height="22" rx="3"/><rect class="mb" x="716" y="-100" width="26" height="22" rx="3"/><rect class="mb" x="749" y="-100" width="26" height="22" rx="3"/><rect class="mb" x="782" y="-100" width="44" height="22" rx="3"/><rect class="mb" x="-460" y="-71" width="32" height="30" rx="3"/><rect class="mb" x="-421" y="-71" width="38" height="30" rx="3"/><rect class="mb" x="-376" y="-71" width="44" height="30" rx="3"/><rect class="mb" x="-325" y="-71" width="32" height="30" rx="3"/><rect class="mb" x="-286" y="-71" width="32" height="30" rx="3"/><rect class="mb" x="-247" y="-71" width="32" height="30" rx="3"/><rect class="mb" x="-208" y="-71" width="44" height="30" rx="3"/><rect class="mb" x="-157" y="-71" width="44" height="30" rx="3"/><rect class="mb" x="-106" y="-71" width="38" height="30" rx="3"/><rect class="mb" x="-61" y="-71" width="44" height="30" rx="3"/><rect class="mb" x="-10" y="-71" width="38" height="30" rx="3"/><rect class="mb" x="35" y="-71" width="44" height="30" rx="3"/><rect class="mb" x="86" y="-71" width="38" height="30" rx="3"/><rect class="mb" x="131" y="-71" width="44" height="30" rx="3"/><rect class="mb" x="182" y="-71" width="32" height="30" rx="3"/><rect class="mp" x="221" y="-71" width="44" height="30" rx="3"/><rect class="mb" x="272" y="-71" width="38" height="30" rx="3"/><rect class="mb" x="317" y="-71" width="38" height="30" rx="3"/><rect class="mb" x="362" y="-71" width="38" height="30" rx="3"/><rect class="mb" x="407" y="-71" width="44" height="30" rx="3"/><rect class="mb" x="458" y="-71" width="26" height="30" rx="3"/><rect class="mp" x="530" y="-71" width="32" height="30" rx="3"/><rect class="mb" x="569" y="-71" width="32" height="30" rx="3"/><rect class="mb" x="653" y="-71" width="32" height="30" rx="3"/><rect class="mb" x="692" y="-71" width="26" height="30" rx="3"/><rect class="mb" x="815" y="-71" width="38" height="30" rx="3"/><rect class="mb" x="-460" y="-34" width="32" height="30" rx="3"/><rect class="mp" x="-421" y="-34" width="44" height="30" rx="3"/><rect class="mb" x="-370" y="-34" width="26" height="30" rx="3"/><rect class="mb" x="-337" y="-34" width="26" height="30" rx="3"/><rect class="mb" x="-304" y="-34" width="32" height="30" rx="3"/><rect class="mb" x="-265" y="-34" width="32" height="30" rx="3"/><rect class="mb" x="-226" y="-34" width="38" height="30" rx="3"/><rect class="mb" x="-181" y="-34" width="26" height="30" rx="3"/><rect class="mb" x="-148" y="-34" width="32" height="30" rx="3"/><rect class="mb" x="-109" y="-34" width="38" height="30" rx="3"/><rect class="mb" x="-64" y="-34" width="38" height="30" rx="3"/><rect class="mb" x="-19" y="-34" width="38" height="30" rx="3"/><rect class="mb" x="26" y="-34" width="26" height="30" rx="3"/><rect class="mb" x="59" y="-34" width="26" height="30" rx="3"/><rect class="mb" x="92" y="-34" width="26" height="30" rx="3"/><rect class="mb" x="164" y="-34" width="26" height="30" rx="3"/><rect class="mb" x="197" y="-34" width="26" height="30" rx="3"/><rect class="mb" x="230" y="-34" width="26" height="30" rx="3"/><rect class="mb" x="263" y="-34" width="32" height="30" rx="3"/><rect class="mp" x="302" y="-34" width="44" height="30" rx="3"/><rect class="mb" x="353" y="-34" width="44" height="30" rx="3"/><rect class="mb" x="404" y="-34" width="32" height="30" rx="3"/><rect class="mb" x="482" y="-34" width="38" height="30" rx="3"/><rect class="mb" x="527" y="-34" width="44" height="30" rx="3"/><rect class="mb" x="578" y="-34" width="26" height="30" rx="3"/><rect class="mb" x="611" y="-34" width="32" height="30" rx="3"/><rect class="mb" x="650" y="-34" width="38" height="30" rx="3"/><rect class="mb" x="695" y="-34" width="44" height="30" rx="3"/><rect class="mb" x="746" y="-34" width="38" height="30" rx="3"/><rect class="mb" x="791" y="-34" width="26" height="30" rx="3"/><rect class="mb" x="-460" y="3" width="26" height="26" rx="3"/><rect class="mb" x="-427" y="3" width="26" height="26" rx="3"/><rect class="mp" x="-394" y="3" width="44" height="26" rx="3"/><rect class="mb" x="-343" y="3" width="38" height="26" rx="3"/><rect class="mb" x="-298" y="3" width="32" height="26" rx="3"/><rect class="mb" x="-259" y="3" width="44" height="26" rx="3"/><rect class="mb" x="-169" y="3" width="26" height="26" rx="3"/><rect class="mb" x="-136" y="3" width="32" height="26" rx="3"/><rect class="mb" x="-97" y="3" width="26" height="26" rx="3"/><rect class="mb" x="-31" y="3" width="32" height="26" rx="3"/><rect class="mb" x="8" y="3" width="26" height="26" rx="3"/><rect class="mb" x="74" y="3" width="32" height="26" rx="3"/><rect class="mb" x="113" y="3" width="32" height="26" rx="3"/><rect class="mb" x="152" y="3" width="38" height="26" rx="3"/><rect class="mb" x="197" y="3" width="38" height="26" rx="3"/><rect class="mb" x="293" y="3" width="44" height="26" rx="3"/><rect class="mb" x="344" y="3" width="26" height="26" rx="3"/><rect class="mb" x="377" y="3" width="38" height="26" rx="3"/><rect class="mb" x="422" y="3" width="38" height="26" rx="3"/><rect class="mb" x="467" y="3" width="44" height="26" rx="3"/><rect class="mp" x="557" y="3" width="44" height="26" rx="3"/><rect class="mb" x="608" y="3" width="38" height="26" rx="3"/><rect class="mp" x="653" y="3" width="44" height="26" rx="3"/><rect class="mb" x="704" y="3" width="44" height="26" rx="3"/><rect class="mb" x="755" y="3" width="32" height="26" rx="3"/><rect class="mb" x="-460" y="36" width="38" height="26" rx="3"/><rect class="mb" x="-415" y="36" width="32" height="26" rx="3"/><rect class="mb" x="-331" y="36" width="32" height="26" rx="3"/><rect class="mp" x="-292" y="36" width="32" height="26" rx="3"/><rect class="mb" x="-253" y="36" width="38" height="26" rx="3"/><rect class="mb" x="-208" y="36" width="44" height="26" rx="3"/><rect class="mb" x="-112" y="36" width="32" height="26" rx="3"/><rect class="mb" x="-73" y="36" width="32" height="26" rx="3"/><rect class="mb" x="-1" y="36" width="38" height="26" rx="3"/><rect class="mb" x="44" y="36" width="32" height="26" rx="3"/><rect class="mb" x="83" y="36" width="26" height="26" rx="3"/><rect class="mb" x="116" y="36" width="32" height="26" rx="3"/><rect class="mb" x="155" y="36" width="26" height="26" rx="3"/><rect class="mb" x="188" y="36" width="32" height="26" rx="3"/><rect class="mb" x="272" y="36" width="38" height="26" rx="3"/><rect class="mp" x="317" y="36" width="38" height="26" rx="3"/><rect class="mb" x="362" y="36" width="32" height="26" rx="3"/><rect class="mp" x="440" y="36" width="26" height="26" rx="3"/><rect class="mb" x="473" y="36" width="26" height="26" rx="3"/><rect class="mb" x="506" y="36" width="38" height="26" rx="3"/><rect class="mb" x="602" y="36" width="32" height="26" rx="3"/><rect class="mb" x="641" y="36" width="44" height="26" rx="3"/><rect class="mb" x="692" y="36" width="44" height="26" rx="3"/><rect class="mb" x="743" y="36" width="38" height="26" rx="3"/><rect class="mb" x="788" y="36" width="44" height="26" rx="3"/><rect class="mb" x="-460" y="69" width="32" height="22" rx="3"/><rect class="mb" x="-421" y="69" width="32" height="22" rx="3"/><rect class="mb" x="-382" y="69" width="38" height="22" rx="3"/><rect class="mp" x="-337" y="69" width="32" height="22" rx="3"/><rect class="mb" x="-298" y="69" width="38" height="22" rx="3"/><rect class="mp" x="-253" y="69" width="26" height="22" rx="3"/><rect class="mp" x="-220" y="69" width="32" height="22" rx="3"/><rect class="mp" x="-181" y="69" width="32" height="22" rx="3"/><rect class="mb" x="-103" y="69" width="26" height="22" rx="3"/><rect class="mp" x="-70" y="69" width="38" height="22" rx="3"/><rect class="mp" x="-25" y="69" width="44" height="22" rx="3"/><rect class="mb" x="26" y="69" width="38" height="22" rx="3"/><rect class="mb" x="71" y="69" width="44" height="22" rx="3"/><rect class="mb" x="122" y="69" width="44" height="22" rx="3"/><rect class="mb" x="173" y="69" width="38" height="22" rx="3"/><rect class="mb" x="218" y="69" width="44" height="22" rx="3"/><rect class="mb" x="320" y="69" width="44" height="22" rx="3"/><rect class="mb" x="371" y="69" width="38" height="22" rx="3"/><rect class="mb" x="416" y="69" width="26" height="22" rx="3"/><rect class="mb" x="449" y="69" width="44" height="22" rx="3"/><rect class="mb" x="500" y="69" width="26" height="22" rx="3"/><rect class="mb" x="533" y="69" width="32" height="22" rx="3"/><rect class="mb" x="572" y="69" width="26" height="22" rx="3"/><rect class="mb" x="605" y="69" width="26" height="22" rx="3"/><rect class="mb" x="638" y="69" width="32" height="22" rx="3"/><rect class="mb" x="677" y="69" width="32" height="22" rx="3"/><rect class="mb" x="716" y="69" width="32" height="22" rx="3"/><rect class="mb" x="755" y="69" width="38" height="22" rx="3"/><rect class="mb" x="800" y="69" width="38" height="22" rx="3"/><rect class="mb" x="-460" y="98" width="32" height="26" rx="3"/><rect class="mb" x="-421" y="98" width="38" height="26" rx="3"/><rect class="mp" x="-376" y="98" width="38" height="26" rx="3"/><rect class="mb" x="-331" y="98" width="26" height="26" rx="3"/><rect class="mb" x="-298" y="98" width="38" height="26" rx="3"/><rect class="mb" x="-253" y="98" width="32" height="26" rx="3"/><rect class="mp" x="-181" y="98" width="32" height="26" rx="3"/><rect class="mb" x="-142" y="98" width="32" height="26" rx="3"/><rect class="mb" x="-103" y="98" width="32" height="26" rx="3"/><rect class="mb" x="-64" y="98" width="26" height="26" rx="3"/><rect class="mb" x="-31" y="98" width="38" height="26" rx="3"/><rect class="mb" x="14" y="98" width="26" height="26" rx="3"/><rect class="mb" x="47" y="98" width="26" height="26" rx="3"/><rect class="mb" x="80" y="98" width="32" height="26" rx="3"/><rect class="mb" x="119" y="98" width="38" height="26" rx="3"/><rect class="mb" x="164" y="98" width="38" height="26" rx="3"/><rect class="mb" x="209" y="98" width="38" height="26" rx="3"/><rect class="mb" x="254" y="98" width="44" height="26" rx="3"/><rect class="mb" x="305" y="98" width="26" height="26" rx="3"/><rect class="mb" x="338" y="98" width="38" height="26" rx="3"/><rect class="mb" x="461" y="98" width="44" height="26" rx="3"/><rect class="mb" x="512" y="98" width="44" height="26" rx="3"/><rect class="mb" x="563" y="98" width="26" height="26" rx="3"/><rect class="mb" x="596" y="98" width="32" height="26" rx="3"/><rect class="mb" x="635" y="98" width="32" height="26" rx="3"/><rect class="mp" x="674" y="98" width="26" height="26" rx="3"/><rect class="mb" x="707" y="98" width="26" height="26" rx="3"/><rect class="mb" x="740" y="98" width="38" height="26" rx="3"/><rect class="mb" x="-460" y="131" width="38" height="30" rx="3"/><rect class="mb" x="-415" y="131" width="32" height="30" rx="3"/><rect class="mb" x="-376" y="131" width="26" height="30" rx="3"/><rect class="mb" x="-343" y="131" width="26" height="30" rx="3"/><rect class="mb" x="-310" y="131" width="32" height="30" rx="3"/><rect class="mb" x="-271" y="131" width="38" height="30" rx="3"/><rect class="mb" x="-226" y="131" width="38" height="30" rx="3"/><rect class="mb" x="-181" y="131" width="26" height="30" rx="3"/><rect class="mb" x="-148" y="131" width="26" height="30" rx="3"/><rect class="mb" x="-115" y="131" width="26" height="30" rx="3"/><rect class="mb" x="-82" y="131" width="38" height="30" rx="3"/><rect class="mb" x="-37" y="131" width="44" height="30" rx="3"/><rect class="mp" x="14" y="131" width="38" height="30" rx="3"/><rect class="mb" x="59" y="131" width="32" height="30" rx="3"/><rect class="mb" x="98" y="131" width="44" height="30" rx="3"/><rect class="mb" x="149" y="131" width="44" height="30" rx="3"/><rect class="mp" x="200" y="131" width="44" height="30" rx="3"/><rect class="mb" x="251" y="131" width="26" height="30" rx="3"/><rect class="mb" x="284" y="131" width="32" height="30" rx="3"/><rect class="mp" x="323" y="131" width="44" height="30" rx="3"/><rect class="mb" x="374" y="131" width="32" height="30" rx="3"/><rect class="mp" x="413" y="131" width="38" height="30" rx="3"/><rect class="mb" x="458" y="131" width="38" height="30" rx="3"/><rect class="mb" x="503" y="131" width="44" height="30" rx="3"/><rect class="mb" x="554" y="131" width="38" height="30" rx="3"/><rect class="mb" x="599" y="131" width="32" height="30" rx="3"/><rect class="mb" x="638" y="131" width="32" height="30" rx="3"/><rect class="mb" x="677" y="131" width="38" height="30" rx="3"/><rect class="mb" x="722" y="131" width="32" height="30" rx="3"/><rect class="mp" x="761" y="131" width="26" height="30" rx="3"/><rect class="mb" x="-460" y="168" width="26" height="22" rx="3"/><rect class="mb" x="-427" y="168" width="26" height="22" rx="3"/><rect class="mb" x="-394" y="168" width="32" height="22" rx="3"/><rect class="mb" x="-355" y="168" width="32" height="22" rx="3"/><rect class="mb" x="-316" y="168" width="44" height="22" rx="3"/><rect class="mp" x="-265" y="168" width="44" height="22" rx="3"/><rect class="mb" x="-214" y="168" width="44" height="22" rx="3"/><rect class="mb" x="-163" y="168" width="26" height="22" rx="3"/><rect class="mb" x="-97" y="168" width="26" height="22" rx="3"/><rect class="mp" x="-64" y="168" width="44" height="22" rx="3"/><rect class="mb" x="-13" y="168" width="44" height="22" rx="3"/><rect class="mb" x="38" y="168" width="26" height="22" rx="3"/><rect class="mb" x="71" y="168" width="38" height="22" rx="3"/><rect class="mb" x="116" y="168" width="38" height="22" rx="3"/><rect class="mb" x="245" y="168" width="44" height="22" rx="3"/><rect class="mb" x="296" y="168" width="44" height="22" rx="3"/><rect class="mb" x="347" y="168" width="44" height="22" rx="3"/><rect class="mb" x="398" y="168" width="26" height="22" rx="3"/><rect class="mb" x="431" y="168" width="26" height="22" rx="3"/><rect class="mb" x="464" y="168" width="32" height="22" rx="3"/><rect class="mb" x="503" y="168" width="26" height="22" rx="3"/><rect class="mb" x="536" y="168" width="32" height="22" rx="3"/><rect class="mb" x="575" y="168" width="44" height="22" rx="3"/><rect class="mb" x="626" y="168" width="44" height="22" rx="3"/><rect class="mb" x="677" y="168" width="38" height="22" rx="3"/><rect class="mb" x="722" y="168" width="44" height="22" rx="3"/><rect class="mb" x="773" y="168" width="26" height="22" rx="3"/><rect class="mb" x="806" y="168" width="38" height="22" rx="3"/><rect class="mb" x="-460" y="197" width="26" height="30" rx="3"/><rect class="mp" x="-427" y="197" width="44" height="30" rx="3"/><rect class="mb" x="-376" y="197" width="38" height="30" rx="3"/><rect class="mb" x="-331" y="197" width="32" height="30" rx="3"/><rect class="mb" x="-292" y="197" width="38" height="30" rx="3"/><rect class="mb" x="-247" y="197" width="26" height="30" rx="3"/><rect class="mb" x="-214" y="197" width="32" height="30" rx="3"/><rect class="mb" x="-175" y="197" width="44" height="30" rx="3"/><rect class="mb" x="-124" y="197" width="38" height="30" rx="3"/><rect class="mb" x="-79" y="197" width="44" height="30" rx="3"/><rect class="mb" x="-28" y="197" width="26" height="30" rx="3"/><rect class="mb" x="5" y="197" width="26" height="30" rx="3"/><rect class="mb" x="38" y="197" width="44" height="30" rx="3"/><rect class="mb" x="89" y="197" width="44" height="30" rx="3"/><rect class="mb" x="140" y="197" width="38" height="30" rx="3"/><rect class="mb" x="185" y="197" width="38" height="30" rx="3"/><rect class="mb" x="230" y="197" width="38" height="30" rx="3"/><rect class="mb" x="275" y="197" width="44" height="30" rx="3"/><rect class="mp" x="326" y="197" width="32" height="30" rx="3"/><rect class="mb" x="365" y="197" width="44" height="30" rx="3"/><rect class="mb" x="416" y="197" width="38" height="30" rx="3"/><rect class="mb" x="461" y="197" width="26" height="30" rx="3"/><rect class="mb" x="494" y="197" width="44" height="30" rx="3"/><rect class="mb" x="545" y="197" width="32" height="30" rx="3"/><rect class="mb" x="584" y="197" width="32" height="30" rx="3"/><rect class="mp" x="623" y="197" width="44" height="30" rx="3"/><rect class="mb" x="674" y="197" width="38" height="30" rx="3"/><rect class="mb" x="719" y="197" width="26" height="30" rx="3"/><rect class="mb" x="752" y="197" width="38" height="30" rx="3"/><rect class="mb" x="797" y="197" width="38" height="30" rx="3"/><rect class="mb" x="-460" y="234" width="32" height="30" rx="3"/><rect class="mb" x="-421" y="234" width="26" height="30" rx="3"/><rect class="mb" x="-388" y="234" width="26" height="30" rx="3"/><rect class="mb" x="-355" y="234" width="32" height="30" rx="3"/><rect class="mb" x="-316" y="234" width="26" height="30" rx="3"/><rect class="mb" x="-283" y="234" width="32" height="30" rx="3"/><rect class="mb" x="-244" y="234" width="26" height="30" rx="3"/><rect class="mb" x="-211" y="234" width="32" height="30" rx="3"/><rect class="mb" x="-172" y="234" width="26" height="30" rx="3"/><rect class="mb" x="-139" y="234" width="38" height="30" rx="3"/><rect class="mb" x="-94" y="234" width="44" height="30" rx="3"/><rect class="mb" x="-43" y="234" width="38" height="30" rx="3"/><rect class="mb" x="2" y="234" width="26" height="30" rx="3"/><rect class="mb" x="80" y="234" width="38" height="30" rx="3"/><rect class="mb" x="125" y="234" width="26" height="30" rx="3"/><rect class="mb" x="248" y="234" width="44" height="30" rx="3"/><rect class="mb" x="299" y="234" width="26" height="30" rx="3"/><rect class="mb" x="332" y="234" width="44" height="30" rx="3"/><rect class="mb" x="383" y="234" width="44" height="30" rx="3"/><rect class="mb" x="434" y="234" width="44" height="30" rx="3"/><rect class="mb" x="485" y="234" width="26" height="30" rx="3"/><rect class="mb" x="518" y="234" width="26" height="30" rx="3"/><rect class="mb" x="551" y="234" width="44" height="30" rx="3"/><rect class="mb" x="602" y="234" width="44" height="30" rx="3"/><rect class="mp" x="653" y="234" width="38" height="30" rx="3"/><rect class="mb" x="698" y="234" width="44" height="30" rx="3"/><rect class="mb" x="749" y="234" width="38" height="30" rx="3"/><rect class="mb" x="794" y="234" width="26" height="30" rx="3"/><rect class="mb" x="-460" y="271" width="38" height="30" rx="3"/><rect class="mb" x="-415" y="271" width="38" height="30" rx="3"/><rect class="mb" x="-370" y="271" width="26" height="30" rx="3"/><rect class="mp" x="-337" y="271" width="32" height="30" rx="3"/><rect class="mb" x="-298" y="271" width="32" height="30" rx="3"/><rect class="mb" x="-259" y="271" width="44" height="30" rx="3"/><rect class="mb" x="-208" y="271" width="32" height="30" rx="3"/><rect class="mb" x="-169" y="271" width="32" height="30" rx="3"/><rect class="mb" x="-130" y="271" width="26" height="30" rx="3"/><rect class="mb" x="-97" y="271" width="26" height="30" rx="3"/><rect class="mb" x="-31" y="271" width="44" height="30" rx="3"/><rect class="mb" x="20" y="271" width="26" height="30" rx="3"/><rect class="mb" x="53" y="271" width="32" height="30" rx="3"/><rect class="mb" x="131" y="271" width="38" height="30" rx="3"/><rect class="mb" x="176" y="271" width="38" height="30" rx="3"/><rect class="mb" x="266" y="271" width="44" height="30" rx="3"/><rect class="mb" x="317" y="271" width="32" height="30" rx="3"/><rect class="mp" x="356" y="271" width="38" height="30" rx="3"/><rect class="mb" x="401" y="271" width="32" height="30" rx="3"/><rect class="mp" x="440" y="271" width="44" height="30" rx="3"/><rect class="mp" x="491" y="271" width="32" height="30" rx="3"/><rect class="mb" x="530" y="271" width="32" height="30" rx="3"/><rect class="mp" x="569" y="271" width="26" height="30" rx="3"/><rect class="mb" x="602" y="271" width="32" height="30" rx="3"/><rect class="mp" x="641" y="271" width="44" height="30" rx="3"/><rect class="mb" x="692" y="271" width="38" height="30" rx="3"/><rect class="mb" x="737" y="271" width="32" height="30" rx="3"/><rect class="mb" x="776" y="271" width="44" height="30" rx="3"/><rect class="mb" x="-460" y="308" width="38" height="26" rx="3"/><rect class="mb" x="-415" y="308" width="26" height="26" rx="3"/><rect class="mb" x="-382" y="308" width="44" height="26" rx="3"/><rect class="mb" x="-292" y="308" width="38" height="26" rx="3"/><rect class="mb" x="-247" y="308" width="44" height="26" rx="3"/><rect class="mb" x="-145" y="308" width="38" height="26" rx="3"/><rect class="mb" x="-100" y="308" width="26" height="26" rx="3"/><rect class="mb" x="-67" y="308" width="26" height="26" rx="3"/><rect class="mb" x="-34" y="308" width="32" height="26" rx="3"/><rect class="mb" x="5" y="308" width="44" height="26" rx="3"/><rect class="mb" x="56" y="308" width="38" height="26" rx="3"/><rect class="mb" x="101" y="308" width="32" height="26" rx="3"/><rect class="mb" x="140" y="308" width="32" height="26" rx="3"/><rect class="mb" x="179" y="308" width="44" height="26" rx="3"/><rect class="mb" x="230" y="308" width="38" height="26" rx="3"/><rect class="mb" x="275" y="308" width="32" height="26" rx="3"/><rect class="mb" x="314" y="308" width="26" height="26" rx="3"/><rect class="mb" x="347" y="308" width="26" height="26" rx="3"/><rect class="mb" x="380" y="308" width="32" height="26" rx="3"/><rect class="mb" x="419" y="308" width="26" height="26" rx="3"/><rect class="mb" x="452" y="308" width="38" height="26" rx="3"/><rect class="mb" x="497" y="308" width="26" height="26" rx="3"/><rect class="mb" x="530" y="308" width="26" height="26" rx="3"/><rect class="mb" x="563" y="308" width="44" height="26" rx="3"/><rect class="mb" x="614" y="308" width="38" height="26" rx="3"/><rect class="mb" x="659" y="308" width="44" height="26" rx="3"/><rect class="mb" x="710" y="308" width="26" height="26" rx="3"/><rect class="mb" x="743" y="308" width="32" height="26" rx="3"/><rect class="mp" x="782" y="308" width="44" height="26" rx="3"/><rect class="mb" x="-460" y="341" width="44" height="22" rx="3"/><rect class="mb" x="-409" y="341" width="38" height="22" rx="3"/><rect class="mb" x="-364" y="341" width="26" height="22" rx="3"/><rect class="mb" x="-331" y="341" width="32" height="22" rx="3"/><rect class="mb" x="-253" y="341" width="26" height="22" rx="3"/><rect class="mb" x="-220" y="341" width="38" height="22" rx="3"/><rect class="mp" x="-175" y="341" width="32" height="22" rx="3"/><rect class="mb" x="-136" y="341" width="26" height="22" rx="3"/><rect class="mb" x="-103" y="341" width="38" height="22" rx="3"/><rect class="mp" x="-25" y="341" width="44" height="22" rx="3"/><rect class="mb" x="26" y="341" width="38" height="22" rx="3"/><rect class="mb" x="71" y="341" width="26" height="22" rx="3"/><rect class="mb" x="104" y="341" width="38" height="22" rx="3"/><rect class="mb" x="149" y="341" width="44" height="22" rx="3"/><rect class="mb" x="200" y="341" width="26" height="22" rx="3"/><rect class="mb" x="233" y="341" width="38" height="22" rx="3"/><rect class="mb" x="278" y="341" width="44" height="22" rx="3"/><rect class="mb" x="329" y="341" width="32" height="22" rx="3"/><rect class="mb" x="368" y="341" width="38" height="22" rx="3"/><rect class="mb" x="413" y="341" width="32" height="22" rx="3"/><rect class="mb" x="452" y="341" width="26" height="22" rx="3"/><rect class="mb" x="485" y="341" width="38" height="22" rx="3"/><rect class="mp" x="530" y="341" width="26" height="22" rx="3"/><rect class="mb" x="563" y="341" width="44" height="22" rx="3"/><rect class="mb" x="614" y="341" width="44" height="22" rx="3"/><rect class="mb" x="665" y="341" width="32" height="22" rx="3"/><rect class="mb" x="704" y="341" width="44" height="22" rx="3"/><rect class="mb" x="755" y="341" width="38" height="22" rx="3"/><rect class="mb" x="800" y="341" width="38" height="22" rx="3"/>
+              <path class="mr" d="M-300 110 Q120 40 200 90 T700 20" stroke-width="14"/>
+              <path class="mr" d="M150 -200 Q200 70 140 400" stroke-width="10"/>
+              <path class="mr" d="M330 -200 Q290 60 380 400" stroke-width="10"/>
+              <path class="mr" d="M-100 -100 Q60 60 20 400" stroke-width="10"/>
+              <path class="mr" d="M-460 230 H820" stroke-width="8"/>
+              <g>
+                <circle class="pulse" cx="180" cy="75" r="30"/>
+                <circle class="pulse" cx="180" cy="75" r="30"/>
+                <circle class="pulse" cx="180" cy="75" r="30"/>
+              </g>
+              <circle cx="180" cy="75" r="18" fill="var(--red)" opacity=".22"/>
+              <circle cx="180" cy="75" r="9" fill="var(--red)" stroke="#fff" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+        <div id="req">
+          <label class="sl" for="from"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z" fill="currentColor"/></svg></span>Pickup</label>
+          <div class="pf"><svg class="lead" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7.6 2.9L13.5 21z" fill="currentColor"/></svg><input class="txt" id="from" type="text" value="My current location" autocomplete="off"><button class="mapbtn" id="mFrom" type="button" aria-label="Choose pickup on the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg>Map</button></div>
+          <ul class="sugg" id="sgFrom"></ul>
+          <label class="sl" for="to"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21V3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6.5 4h12l-2.5 4 2.5 4h-12z" fill="currentColor"/><path d="M9.5 4v4h3V4zM12.5 8v4h3V8zM6.5 8v4h3V8z" fill="var(--chip)" opacity=".55"/></svg></span>Where to?</label>
+          <div class="pf"><svg class="lead" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z" fill="currentColor"/></svg><input class="txt" id="to" type="text" placeholder="Destination" autocomplete="off"><button class="mapbtn" id="mTo" type="button" aria-label="Choose destination on the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg>Map</button></div>
+          <ul class="sugg" id="sgTo"></ul>
+          <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M3 10h18M6.5 15h4" stroke="currentColor" stroke-width="2.1"/></svg></span>How will you pay?</div>
+          <div class="tog" id="payTog">
+            <button type="button" data-pay="Cash" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="2.1"/></svg>Cash<span class="ck"></span></button>
+            <button type="button" data-pay="EcoCash" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M3 10h18M6.5 15h4" stroke="currentColor" stroke-width="2.1"/></svg>EcoCash<span class="ck"></span></button>
+          </div>
+          <div class="err" id="rerr" role="alert"></div>
+          <button class="go big" id="find" type="button"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.6-4.3A2 2 0 0 1 8.5 5.4h7a2 2 0 0 1 1.9 1.3L19 11a2 2 0 0 1 1.5 1.9V17a1 1 0 0 1-1 1h-1v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18H8.5v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18h-1a1 1 0 0 1-1-1v-4.1A2 2 0 0 1 5 11zm2.2 0h9.6l-1.1-3.2a.6.6 0 0 0-.6-.4H8.9a.6.6 0 0 0-.6.4zM7 15.6a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zm10 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z" fill="currentColor"/></svg><span>Find a driver</span><svg class="gchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div id="wait" class="panel" style="display:none">
+          <h2>Looking for drivers</h2>
+          <p id="waitText"></p>
+          <button class="out" id="cancel" type="button">Cancel request</button>
+        </div>
+        <div id="offer" class="panel" style="display:none">
+          <h2>Drivers’ prices</h2>
+          <p>Accept a price, or send a driver your counter offer.</p>
+          <div id="offerList"></div>
+          <button class="out" id="oCancel" type="button">Cancel request</button>
+        </div>
+        <div id="psent" class="panel" style="display:none">
+          <h2>Counter sent</h2>
+          <p>You offered <span class="num" id="pSentFare"></span>. Waiting for the driver to answer.</p>
+        </div>
+        <div id="ptrip" class="panel" style="display:none">
+          <h2 id="pStage">Your driver is coming</h2>
+          <p id="pStageNote"></p>
+          <div id="pdSlot"></div>
+          <div class="card"><strong id="pFrom"></strong> to <strong id="pTo"></strong><br><span class="big" id="pFare"></span><br><span id="pPay"></span></div>
+          <div class="paybox">
+            <p id="pPayNote"></p>
+            <button class="go" id="pPaid" type="button">I’ve paid</button>
+          </div>
+          <div class="rate" id="pRate" hidden><strong>Rate your driver</strong><div class="stars" id="pStars"><button type="button" data-v="1" aria-label="1 star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" data-v="2" aria-label="2 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" data-v="3" aria-label="3 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" data-v="4" aria-label="4 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" data-v="5" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button></div><p class="demo" id="pRateNote"></p></div>
+          <button class="go ghost" id="pDone" type="button" hidden>Back to home</button>
+          <button class="out" id="pCancelTrip" type="button" hidden>Cancel ride</button>
+        </div>
+      </div>
+      <div id="home-driver" style="display:none">
+        <div id="vBanner" class="panel" style="display:none">
+          <strong>Add your photos to start accepting requests</strong>
+          <p class="demo">You need a profile photo, at least one car photo and your ID photo.</p>
+          <button class="go" id="vOpen" type="button">Finish profile</button>
+        </div>
+        <div class="map tall" aria-hidden="true">
+          <svg id="dmap" viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice">
+            <g id="world">
+              <rect x="-400" y="-300" width="1200" height="800" fill="var(--mapbg)"/>
+              <rect class="mb" x="-200" y="-120" width="38" height="26" rx="3"/><rect class="mb" x="-155" y="-120" width="32" height="26" rx="3"/><rect class="mb" x="-116" y="-120" width="26" height="26" rx="3"/><rect class="mb" x="-83" y="-120" width="44" height="26" rx="3"/><rect class="mb" x="-32" y="-120" width="26" height="26" rx="3"/><rect class="mb" x="1" y="-120" width="26" height="26" rx="3"/><rect class="mb" x="34" y="-120" width="32" height="26" rx="3"/><rect class="mp" x="73" y="-120" width="44" height="26" rx="3"/><rect class="mb" x="124" y="-120" width="44" height="26" rx="3"/><rect class="mb" x="214" y="-120" width="32" height="26" rx="3"/><rect class="mb" x="253" y="-120" width="26" height="26" rx="3"/><rect class="mb" x="286" y="-120" width="44" height="26" rx="3"/><rect class="mb" x="337" y="-120" width="26" height="26" rx="3"/><rect class="mb" x="370" y="-120" width="32" height="26" rx="3"/><rect class="mb" x="409" y="-120" width="44" height="26" rx="3"/><rect class="mb" x="460" y="-120" width="38" height="26" rx="3"/><rect class="mb" x="505" y="-120" width="44" height="26" rx="3"/><rect class="mb" x="556" y="-120" width="26" height="26" rx="3"/><rect class="mb" x="-149" y="-87" width="44" height="22" rx="3"/><rect class="mb" x="-59" y="-87" width="44" height="22" rx="3"/><rect class="mp" x="-8" y="-87" width="26" height="22" rx="3"/><rect class="mb" x="25" y="-87" width="26" height="22" rx="3"/><rect class="mb" x="58" y="-87" width="32" height="22" rx="3"/><rect class="mb" x="97" y="-87" width="32" height="22" rx="3"/><rect class="mb" x="136" y="-87" width="26" height="22" rx="3"/><rect class="mb" x="169" y="-87" width="26" height="22" rx="3"/><rect class="mb" x="202" y="-87" width="44" height="22" rx="3"/><rect class="mb" x="253" y="-87" width="32" height="22" rx="3"/><rect class="mb" x="292" y="-87" width="44" height="22" rx="3"/><rect class="mb" x="343" y="-87" width="26" height="22" rx="3"/><rect class="mb" x="376" y="-87" width="32" height="22" rx="3"/><rect class="mb" x="448" y="-87" width="32" height="22" rx="3"/><rect class="mb" x="487" y="-87" width="26" height="22" rx="3"/><rect class="mp" x="520" y="-87" width="44" height="22" rx="3"/><rect class="mb" x="-200" y="-58" width="32" height="22" rx="3"/><rect class="mb" x="-161" y="-58" width="26" height="22" rx="3"/><rect class="mb" x="-128" y="-58" width="26" height="22" rx="3"/><rect class="mb" x="-95" y="-58" width="26" height="22" rx="3"/><rect class="mb" x="-62" y="-58" width="38" height="22" rx="3"/><rect class="mb" x="-17" y="-58" width="44" height="22" rx="3"/><rect class="mb" x="34" y="-58" width="26" height="22" rx="3"/><rect class="mb" x="112" y="-58" width="26" height="22" rx="3"/><rect class="mb" x="145" y="-58" width="44" height="22" rx="3"/><rect class="mb" x="196" y="-58" width="26" height="22" rx="3"/><rect class="mb" x="307" y="-58" width="44" height="22" rx="3"/><rect class="mb" x="358" y="-58" width="32" height="22" rx="3"/><rect class="mb" x="397" y="-58" width="26" height="22" rx="3"/><rect class="mb" x="469" y="-58" width="44" height="22" rx="3"/><rect class="mb" x="520" y="-58" width="38" height="22" rx="3"/><rect class="mb" x="-200" y="-29" width="32" height="26" rx="3"/><rect class="mb" x="-116" y="-29" width="32" height="26" rx="3"/><rect class="mp" x="-77" y="-29" width="32" height="26" rx="3"/><rect class="mb" x="1" y="-29" width="26" height="26" rx="3"/><rect class="mb" x="34" y="-29" width="44" height="26" rx="3"/><rect class="mp" x="85" y="-29" width="26" height="26" rx="3"/><rect class="mb" x="118" y="-29" width="38" height="26" rx="3"/><rect class="mb" x="163" y="-29" width="44" height="26" rx="3"/><rect class="mp" x="214" y="-29" width="32" height="26" rx="3"/><rect class="mb" x="253" y="-29" width="38" height="26" rx="3"/><rect class="mb" x="298" y="-29" width="26" height="26" rx="3"/><rect class="mb" x="331" y="-29" width="32" height="26" rx="3"/><rect class="mb" x="370" y="-29" width="44" height="26" rx="3"/><rect class="mb" x="421" y="-29" width="32" height="26" rx="3"/><rect class="mb" x="460" y="-29" width="38" height="26" rx="3"/><rect class="mb" x="505" y="-29" width="44" height="26" rx="3"/><rect class="mb" x="556" y="-29" width="26" height="26" rx="3"/><rect class="mb" x="-200" y="4" width="32" height="22" rx="3"/><rect class="mb" x="-161" y="4" width="26" height="22" rx="3"/><rect class="mb" x="-128" y="4" width="32" height="22" rx="3"/><rect class="mb" x="-89" y="4" width="32" height="22" rx="3"/><rect class="mb" x="-50" y="4" width="44" height="22" rx="3"/><rect class="mb" x="52" y="4" width="44" height="22" rx="3"/><rect class="mb" x="103" y="4" width="38" height="22" rx="3"/><rect class="mb" x="148" y="4" width="26" height="22" rx="3"/><rect class="mb" x="181" y="4" width="44" height="22" rx="3"/><rect class="mb" x="232" y="4" width="26" height="22" rx="3"/><rect class="mb" x="310" y="4" width="32" height="22" rx="3"/><rect class="mb" x="382" y="4" width="44" height="22" rx="3"/><rect class="mb" x="433" y="4" width="44" height="22" rx="3"/><rect class="mb" x="484" y="4" width="26" height="22" rx="3"/><rect class="mb" x="517" y="4" width="26" height="22" rx="3"/><rect class="mb" x="550" y="4" width="44" height="22" rx="3"/><rect class="mb" x="-200" y="33" width="44" height="30" rx="3"/><rect class="mb" x="-149" y="33" width="26" height="30" rx="3"/><rect class="mb" x="-116" y="33" width="26" height="30" rx="3"/><rect class="mb" x="-83" y="33" width="44" height="30" rx="3"/><rect class="mb" x="1" y="33" width="26" height="30" rx="3"/><rect class="mb" x="73" y="33" width="26" height="30" rx="3"/><rect class="mb" x="106" y="33" width="44" height="30" rx="3"/><rect class="mb" x="208" y="33" width="26" height="30" rx="3"/><rect class="mb" x="286" y="33" width="44" height="30" rx="3"/><rect class="mp" x="337" y="33" width="44" height="30" rx="3"/><rect class="mb" x="427" y="33" width="38" height="30" rx="3"/><rect class="mb" x="472" y="33" width="44" height="30" rx="3"/><rect class="mp" x="523" y="33" width="32" height="30" rx="3"/><rect class="mp" x="-167" y="70" width="26" height="22" rx="3"/><rect class="mb" x="-134" y="70" width="26" height="22" rx="3"/><rect class="mb" x="-101" y="70" width="26" height="22" rx="3"/><rect class="mb" x="-68" y="70" width="32" height="22" rx="3"/><rect class="mb" x="-29" y="70" width="26" height="22" rx="3"/><rect class="mb" x="4" y="70" width="38" height="22" rx="3"/><rect class="mp" x="88" y="70" width="38" height="22" rx="3"/><rect class="mp" x="133" y="70" width="26" height="22" rx="3"/><rect class="mb" x="217" y="70" width="38" height="22" rx="3"/><rect class="mb" x="262" y="70" width="38" height="22" rx="3"/><rect class="mb" x="307" y="70" width="32" height="22" rx="3"/><rect class="mb" x="346" y="70" width="38" height="22" rx="3"/><rect class="mb" x="391" y="70" width="26" height="22" rx="3"/><rect class="mb" x="424" y="70" width="38" height="22" rx="3"/><rect class="mp" x="469" y="70" width="44" height="22" rx="3"/><rect class="mp" x="520" y="70" width="38" height="22" rx="3"/><rect class="mb" x="-200" y="99" width="26" height="22" rx="3"/><rect class="mb" x="-167" y="99" width="32" height="22" rx="3"/><rect class="mb" x="-128" y="99" width="38" height="22" rx="3"/><rect class="mb" x="-83" y="99" width="38" height="22" rx="3"/><rect class="mb" x="-38" y="99" width="44" height="22" rx="3"/><rect class="mb" x="13" y="99" width="26" height="22" rx="3"/><rect class="mb" x="46" y="99" width="44" height="22" rx="3"/><rect class="mb" x="97" y="99" width="44" height="22" rx="3"/><rect class="mb" x="148" y="99" width="32" height="22" rx="3"/><rect class="mb" x="187" y="99" width="26" height="22" rx="3"/><rect class="mb" x="220" y="99" width="32" height="22" rx="3"/><rect class="mb" x="259" y="99" width="26" height="22" rx="3"/><rect class="mb" x="292" y="99" width="38" height="22" rx="3"/><rect class="mp" x="337" y="99" width="32" height="22" rx="3"/><rect class="mb" x="376" y="99" width="26" height="22" rx="3"/><rect class="mp" x="409" y="99" width="44" height="22" rx="3"/><rect class="mb" x="460" y="99" width="44" height="22" rx="3"/><rect class="mb" x="556" y="99" width="44" height="22" rx="3"/><rect class="mb" x="-200" y="128" width="38" height="30" rx="3"/><rect class="mb" x="-155" y="128" width="26" height="30" rx="3"/><rect class="mb" x="-122" y="128" width="26" height="30" rx="3"/><rect class="mp" x="-50" y="128" width="26" height="30" rx="3"/><rect class="mb" x="28" y="128" width="32" height="30" rx="3"/><rect class="mb" x="67" y="128" width="26" height="30" rx="3"/><rect class="mb" x="100" y="128" width="44" height="30" rx="3"/><rect class="mb" x="151" y="128" width="44" height="30" rx="3"/><rect class="mb" x="202" y="128" width="32" height="30" rx="3"/><rect class="mb" x="241" y="128" width="38" height="30" rx="3"/><rect class="mb" x="286" y="128" width="38" height="30" rx="3"/><rect class="mb" x="331" y="128" width="44" height="30" rx="3"/><rect class="mb" x="382" y="128" width="32" height="30" rx="3"/><rect class="mb" x="421" y="128" width="26" height="30" rx="3"/><rect class="mb" x="454" y="128" width="26" height="30" rx="3"/><rect class="mb" x="487" y="128" width="44" height="30" rx="3"/><rect class="mb" x="538" y="128" width="26" height="30" rx="3"/><rect class="mb" x="-200" y="165" width="44" height="22" rx="3"/><rect class="mb" x="-149" y="165" width="32" height="22" rx="3"/><rect class="mb" x="-110" y="165" width="32" height="22" rx="3"/><rect class="mb" x="-71" y="165" width="38" height="22" rx="3"/><rect class="mb" x="-26" y="165" width="26" height="22" rx="3"/><rect class="mb" x="52" y="165" width="32" height="22" rx="3"/><rect class="mb" x="91" y="165" width="26" height="22" rx="3"/><rect class="mb" x="124" y="165" width="38" height="22" rx="3"/><rect class="mb" x="169" y="165" width="32" height="22" rx="3"/><rect class="mb" x="208" y="165" width="32" height="22" rx="3"/><rect class="mp" x="298" y="165" width="26" height="22" rx="3"/><rect class="mb" x="331" y="165" width="38" height="22" rx="3"/><rect class="mb" x="376" y="165" width="26" height="22" rx="3"/><rect class="mb" x="409" y="165" width="44" height="22" rx="3"/><rect class="mb" x="460" y="165" width="44" height="22" rx="3"/><rect class="mb" x="511" y="165" width="32" height="22" rx="3"/><rect class="mp" x="550" y="165" width="32" height="22" rx="3"/><rect class="mb" x="-200" y="194" width="38" height="22" rx="3"/><rect class="mb" x="-155" y="194" width="32" height="22" rx="3"/><rect class="mb" x="-116" y="194" width="32" height="22" rx="3"/><rect class="mp" x="-77" y="194" width="26" height="22" rx="3"/><rect class="mb" x="-44" y="194" width="38" height="22" rx="3"/><rect class="mb" x="40" y="194" width="32" height="22" rx="3"/><rect class="mb" x="79" y="194" width="38" height="22" rx="3"/><rect class="mb" x="124" y="194" width="32" height="22" rx="3"/><rect class="mb" x="214" y="194" width="44" height="22" rx="3"/><rect class="mb" x="265" y="194" width="32" height="22" rx="3"/><rect class="mb" x="304" y="194" width="26" height="22" rx="3"/><rect class="mb" x="337" y="194" width="32" height="22" rx="3"/><rect class="mb" x="376" y="194" width="32" height="22" rx="3"/><rect class="mb" x="415" y="194" width="44" height="22" rx="3"/><rect class="mb" x="466" y="194" width="32" height="22" rx="3"/><rect class="mp" x="505" y="194" width="26" height="22" rx="3"/><rect class="mb" x="538" y="194" width="44" height="22" rx="3"/><rect class="mb" x="-200" y="223" width="44" height="26" rx="3"/><rect class="mb" x="-149" y="223" width="26" height="26" rx="3"/><rect class="mb" x="-116" y="223" width="44" height="26" rx="3"/><rect class="mb" x="-65" y="223" width="38" height="26" rx="3"/><rect class="mb" x="-20" y="223" width="38" height="26" rx="3"/><rect class="mb" x="25" y="223" width="32" height="26" rx="3"/><rect class="mb" x="64" y="223" width="44" height="26" rx="3"/><rect class="mb" x="115" y="223" width="26" height="26" rx="3"/><rect class="mb" x="148" y="223" width="26" height="26" rx="3"/><rect class="mb" x="181" y="223" width="26" height="26" rx="3"/><rect class="mb" x="214" y="223" width="38" height="26" rx="3"/><rect class="mb" x="259" y="223" width="32" height="26" rx="3"/><rect class="mp" x="298" y="223" width="44" height="26" rx="3"/><rect class="mp" x="349" y="223" width="38" height="26" rx="3"/><rect class="mb" x="394" y="223" width="38" height="26" rx="3"/><rect class="mb" x="439" y="223" width="32" height="26" rx="3"/><rect class="mb" x="478" y="223" width="26" height="26" rx="3"/><rect class="mb" x="-200" y="256" width="44" height="30" rx="3"/><rect class="mb" x="-116" y="256" width="44" height="30" rx="3"/><rect class="mb" x="-26" y="256" width="32" height="30" rx="3"/><rect class="mb" x="13" y="256" width="44" height="30" rx="3"/><rect class="mb" x="64" y="256" width="32" height="30" rx="3"/><rect class="mb" x="103" y="256" width="38" height="30" rx="3"/><rect class="mb" x="199" y="256" width="38" height="30" rx="3"/><rect class="mb" x="244" y="256" width="38" height="30" rx="3"/><rect class="mb" x="289" y="256" width="44" height="30" rx="3"/><rect class="mb" x="373" y="256" width="38" height="30" rx="3"/><rect class="mb" x="418" y="256" width="32" height="30" rx="3"/><rect class="mb" x="457" y="256" width="38" height="30" rx="3"/><rect class="mp" x="502" y="256" width="26" height="30" rx="3"/><rect class="mb" x="535" y="256" width="44" height="30" rx="3"/><rect class="mb" x="-161" y="293" width="26" height="30" rx="3"/><rect class="mb" x="-128" y="293" width="38" height="30" rx="3"/><rect class="mb" x="-83" y="293" width="26" height="30" rx="3"/><rect class="mb" x="-50" y="293" width="26" height="30" rx="3"/><rect class="mp" x="-17" y="293" width="32" height="30" rx="3"/><rect class="mb" x="22" y="293" width="44" height="30" rx="3"/><rect class="mb" x="73" y="293" width="26" height="30" rx="3"/><rect class="mb" x="106" y="293" width="26" height="30" rx="3"/><rect class="mb" x="139" y="293" width="26" height="30" rx="3"/><rect class="mb" x="172" y="293" width="26" height="30" rx="3"/><rect class="mb" x="205" y="293" width="38" height="30" rx="3"/><rect class="mp" x="250" y="293" width="32" height="30" rx="3"/><rect class="mb" x="289" y="293" width="26" height="30" rx="3"/><rect class="mb" x="322" y="293" width="38" height="30" rx="3"/><rect class="mb" x="367" y="293" width="44" height="30" rx="3"/><rect class="mb" x="418" y="293" width="32" height="30" rx="3"/><rect class="mb" x="457" y="293" width="38" height="30" rx="3"/><rect class="mb" x="502" y="293" width="44" height="30" rx="3"/><rect class="mp" x="553" y="293" width="38" height="30" rx="3"/>
+              <path class="mr" d="M-300 150 Q60 80 200 125 T620 50" stroke-width="14"/>
+              <path class="mr" d="M150 -200 Q200 90 130 400" stroke-width="10"/>
+              <path class="mr" d="M330 -200 Q290 60 380 400" stroke-width="10"/>
+              <g id="pulses">
+                <circle class="pulse" cx="180" cy="95" r="30"/>
+                <circle class="pulse" cx="180" cy="95" r="30"/>
+                <circle class="pulse" cx="180" cy="95" r="30"/>
+              </g>
+              <circle cx="180" cy="95" r="10" fill="var(--ink)" stroke="#fff" stroke-width="2"/>
+              <g id="pax" style="opacity:0;transition:opacity .5s">
+                <circle cx="300" cy="55" r="18" fill="var(--red)" opacity=".22"/>
+                <circle cx="300" cy="55" r="9" fill="var(--red)" stroke="#fff" stroke-width="2"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="stats">
+          <div class="card"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path d="M6 15.5V10a4 4 0 0 1 4-4h3M18 8.5V14a4 4 0 0 1-4 4h-3" stroke="currentColor" stroke-width="2" fill="none"/></svg></span><div><strong id="dTrips">0</strong><span>Trips today</span></div></div>
+          <div class="card"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3" stroke="currentColor" stroke-width="2" fill="none"/><rect x="3.5" y="7.5" width="17" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="13.5" r="1.5" fill="currentColor"/></svg></span><div><strong id="dEarn">$0.00</strong><span>Earned today</span></div></div>
+        </div>
+        <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.4 6.6a8 8 0 1 0 11.2 0" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round"/></svg></span>Status</div>
+        <div class="panel" id="d-off">
+          <h2>You’re offline</h2>
+          <p>Go online to get ride requests around Mutoko.</p>
+          <button class="go big" id="dOn" type="button"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.4 6.6a8 8 0 1 0 11.2 0" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round"/></svg><span>Go online</span><svg class="gchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="panel" id="d-wait" style="display:none">
+          <h2>Looking for riders</h2>
+          <p>You’re online. Requests will show up here.</p>
+          <button class="out" id="dOff" type="button">Go offline</button>
+        </div>
+        <div class="panel" id="d-req" style="display:none">
+          <h2>New ride request</h2>
+          <p id="rWho"></p>
+          <div class="card"><strong id="rFrom"></strong> to <strong id="rTo"></strong><br><span id="rPay"></span></div>
+          <p class="err" id="rPayWarn"></p>
+          <div id="counterBox">
+            <label class="sl" for="cfare"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0z" fill="currentColor"/><circle cx="8" cy="8" r="1.7" fill="var(--chip)"/></svg></span>Your price (USD)</label>
+            <div class="fare">
+              <button type="button" id="cm" aria-label="Lower fare">−</button>
+              <input class="txt" id="cfare" type="text" inputmode="decimal">
+              <button type="button" id="cp" aria-label="Raise fare">+</button>
+            </div>
+            <button class="go" id="dSend" type="button" style="margin-bottom:12px">Send price</button>
+          </div>
+          <button class="out" id="dDecline" type="button">Skip this request</button>
+          <p class="demo" id="rMore"></p>
+        </div>
+        <div class="panel" id="d-sent" style="display:none">
+          <h2>Price sent</h2>
+          <p>You asked for <span class="num" id="sentFare"></span>. Waiting for the passenger to answer.</p>
+          <button class="out" id="dWithdraw" type="button">Withdraw my price</button>
+        </div>
+        <div class="panel" id="d-counter" style="display:none">
+          <h2>Passenger’s counter</h2>
+          <p><span id="kWho"></span> sent a counter offer.</p>
+          <div class="card">You asked <strong id="kOld"></strong><br>They offer <span class="big" id="kNew"></span></div>
+          <div class="btns">
+            <button class="go" id="kAccept" type="button">Accept</button>
+            <button class="go ghost" id="kKeep" type="button">Keep my price</button>
+          </div>
+          <button class="out" id="kDecline" type="button">Decline</button>
+        </div>
+        <div class="panel" id="d-trip" style="display:none">
+          <h2 id="tStage">Pick up your passenger</h2>
+          <div class="card"><strong id="tFrom"></strong> to <strong id="tTo"></strong><br><span class="big" id="tFare"></span></div>
+          <p id="tWho"></p>
+          <div class="paybox">
+            <div class="claim" id="tClaim" hidden>
+              <p id="tClaimText"></p>
+              <div class="btns"><button class="go" id="tClaimYes" type="button">Payment received</button><button class="go ghost" id="tClaimNo" type="button">Not yet</button></div>
+            </div>
+            <p id="tPay"></p>
+            <button class="go ghost" id="tRecv" type="button">Payment received</button>
+          </div>
+          <button class="go" id="tBtn" type="button" data-s="0">Start trip</button>
+          <div class="rate" id="tRate" hidden><strong>Rate your passenger</strong><div class="stars" id="tStars"><button type="button" data-v="1" aria-label="1 star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" data-v="2" aria-label="2 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" data-v="3" aria-label="3 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" data-v="4" aria-label="4 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" data-v="5" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button></div><p class="demo" id="tRateNote"></p></div>
+          <button class="go" id="tNext" type="button" hidden>Next request</button>
+          <button class="out" id="tCancel" type="button" hidden>Cancel trip</button>
+        </div>
+      </div>
+      <div id="home-fleet" style="display:none">
+        <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.6-4.3A2 2 0 0 1 8.5 5.4h7a2 2 0 0 1 1.9 1.3L19 11a2 2 0 0 1 1.5 1.9V17a1 1 0 0 1-1 1h-1v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18H8.5v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18h-1a1 1 0 0 1-1-1v-4.1A2 2 0 0 1 5 11zm2.2 0h9.6l-1.1-3.2a.6.6 0 0 0-.6-.4H8.9a.6.6 0 0 0-.6.4zM7 15.6a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zm10 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z" fill="currentColor"/></svg></span>Your fleet</div>
+        <div class="card fcard"><strong id="fName"></strong><span class="k">Fleet ID</span><span class="big" id="fId"></span><p class="demo" style="margin:6px 0 0!important">Share this ID with your drivers so they can join.</p></div>
+        <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z" fill="currentColor"/><path d="M10 20.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="2" fill="none"/></svg></span>Requests</div>
+        <div id="fReq"></div>
+        <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor"/><path d="M2.5 20c.5-3.8 3.2-6 6.5-6s6 2.2 6.5 6zM15.8 13.4c3 .2 5.2 2.2 5.7 5.6h-4.3" fill="currentColor"/></svg></span>Drivers in your fleet</div>
+        <div id="fDrivers"></div>
+      </div>
+      <aside class="ad" id="adStrip" aria-label="Advertisement">
+        <span class="adimg" id="adImg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><strong id="adTitle">Advertise your business here</strong><span class="t" id="adBody">Reach passengers and drivers across Mutoko.</span></div>
+        <span class="tagad">Ad</span>
+      </aside>
+    </div>
+
+    <div id="tab-profile" style="display:none">
+      <div class="phead">
+        <div class="pav"><img id="pavImg" alt="" hidden><svg viewBox="0 0 24 24" aria-hidden="true" id="pavIco"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg>
+          <button type="button" class="pedit" id="pEdit" aria-label="Edit personal information"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></button></div>
+        <div class="pinfo"><strong id="pname"></strong><span id="pphone"></span><span class="pbadge" id="pbadge"></span></div>
+      </div>
+      <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V8M19 20V4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>My activity</div>
+      <div class="card act">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true" id="a1i"><path d="M5 11l1.6-4.3A2 2 0 0 1 8.5 5.4h7a2 2 0 0 1 1.9 1.3L19 11a2 2 0 0 1 1.5 1.9V17a1 1 0 0 1-1 1h-1v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18H8.5v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18h-1a1 1 0 0 1-1-1v-4.1A2 2 0 0 1 5 11zm2.2 0h9.6l-1.1-3.2a.6.6 0 0 0-.6-.4H8.9a.6.6 0 0 0-.6.4zM7 15.6a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zm10 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z" fill="currentColor"/></svg><strong id="a1">0</strong><span id="a1l">Total rides</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg><strong id="a2">New</strong><span id="a2l">Rating</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true" id="a3i"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z" fill="currentColor"/></svg><strong id="a3">0</strong><span id="a3l">Cancelled</span></div>
+      </div>
+      <div class="card menu">
+        <button type="button" class="mi" id="miAdmin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10v-6z" fill="currentColor"/><path d="M8.5 12l2.4 2.4L15.8 9.5" stroke="var(--card)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Verify drivers</strong><span>Admin: check ID photos</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" data-sheet="dInfo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span><strong>Personal information</strong><span>Name and phone number</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" data-sheet="dPay" id="miPay"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M2.5 10h19M6 15h4" stroke="currentColor" stroke-width="2.1"/></svg><span><strong>Payment methods</strong><span id="miPayS">Cash or EcoCash</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" data-sheet="dPrefs" id="miPrefs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M3.8 11.2c2.8-1.2 5.5-1.8 8.2-1.8s5.4.6 8.2 1.8M10.2 13.6 8.6 20M13.8 13.6l1.6 6.4" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round"/></svg><span><strong>Ride preferences</strong><span>Set your preferences</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" id="vEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M8.5 6l1.5-2.5h4L15.5 6" stroke="currentColor" stroke-width="2.1" fill="none"/></svg><span><strong>My photos</strong><span>Profile, car and ID photos</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" data-sheet="dNotif"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z" fill="currentColor"/><path d="M10 20.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="2" fill="none"/></svg><span><strong>Notifications</strong><span>Manage alerts and updates</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" data-sheet="dHelp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" stroke="currentColor" stroke-width="2.2" fill="none"/><rect x="3" y="13" width="4.5" height="6.5" rx="2" fill="currentColor"/><rect x="16.5" y="13" width="4.5" height="6.5" rx="2" fill="currentColor"/></svg><span><strong>Help and support</strong><span>Get help with rides and payments</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" data-sheet="dAbout"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M12 10.5v6.5" stroke="var(--card)" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.5" fill="var(--card)"/></svg><span><strong>About Tokyo Drive</strong><span>App version 1.0.0</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div id="fleetBox" style="display:none">
+        <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.6-4.3A2 2 0 0 1 8.5 5.4h7a2 2 0 0 1 1.9 1.3L19 11a2 2 0 0 1 1.5 1.9V17a1 1 0 0 1-1 1h-1v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18H8.5v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18h-1a1 1 0 0 1-1-1v-4.1A2 2 0 0 1 5 11zm2.2 0h9.6l-1.1-3.2a.6.6 0 0 0-.6-.4H8.9a.6.6 0 0 0-.6.4zM7 15.6a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zm10 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z" fill="currentColor"/></svg></span>Fleet</div>
+        <div class="card">
+          <p id="fStatus" style="margin:0 0 12px"></p>
+          <div id="fJoinRow">
+            <label class="f" for="fid">Fleet ID</label>
+            <input class="txt" id="fid" type="text" placeholder="TKY-1234" maxlength="8" autocapitalize="characters" autocomplete="off">
+            <div class="err" id="ferr" role="alert"></div>
+            <button class="go" id="fJoin" type="button">Join fleet</button>
+          </div>
+          <button class="go ghost" id="fAct" type="button" style="display:none"></button>
+        </div>
+      </div>
+      <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Switch role</div>
+      <div id="switches">
+        <button class="role" type="button" data-role="passenger"><strong>Switch to passenger</strong><span></span></button>
+        <button class="role" type="button" data-role="driver"><strong>Switch to driver</strong><span></span></button>
+        <button class="role" type="button" data-role="fleet manager"><strong>Switch to fleet manager</strong><span></span></button>
+      </div>
+      <button class="logout" id="signout" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8M10 12h11M17 8l4 4-4 4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Log out</button>
+    </div>
+
+    <svg class="appsky" viewBox="0 0 390 150" aria-hidden="true">
+    <defs><linearGradient id="wave2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2DD4BF"/><stop offset=".6" stop-color="#14B8A6"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
+    <linearGradient id="dusk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lbg);stop-opacity:0"/><stop offset=".45" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+    <rect y="20" width="390" height="130" fill="url(#dusk2)"/>
+    <g class="s-bld">
+      <circle cx="150" cy="104" r="9"/><circle cx="166" cy="98" r="12"/><circle cx="186" cy="104" r="8"/><circle cx="214" cy="100" r="11"/>
+      <circle cx="236" cy="96" r="13"/><circle cx="258" cy="102" r="9"/><circle cx="282" cy="98" r="12"/><circle cx="318" cy="102" r="10"/><circle cx="374" cy="98" r="13"/>
+      <path d="M299 34 L303 62 H295Z"/><rect x="294" y="62" width="10" height="50"/>
+      <rect x="331" y="52" width="30" height="16" rx="3"/><path d="M329 52 L346 43 L363 52Z"/>
+    </g>
+    <g class="s-bldl" stroke-width="2" fill="none"><path d="M335 68 L330 112 M357 68 L362 112 M346 68 V112 M333 84 L360 98 M359 84 L332 98"/></g>
+    <path d="M0 96 C110 66 210 132 390 86 L390 102 C210 146 110 84 0 112Z" fill="url(#wave2)"/>
+    <path class="s-ground" d="M0 112 C110 84 210 146 390 102 V150 H0Z"/>
+    <path class="s-road" d="M0 132 C90 118 170 140 260 150" stroke-width="1.2" stroke-dasharray="6 6" fill="none"/>
+    <g transform="translate(22 108)">
+      <path class="s-car" d="M2 24 C2 18 6 16 14 15 L30 8 C36 5 52 5 60 8 L74 15 C84 16 90 18 90 22 L90 25 C90 27 88 28 86 28 H4 C2 28 2 26 2 24Z"/>
+      <path class="s-glass" d="M33 10 C38 8 50 8 56 10 L66 15 H24Z" opacity=".8"/>
+      <circle cx="20" cy="28" r="6.5" fill="#070D18" stroke="#64748B" stroke-width="2"/><circle cx="72" cy="28" r="6.5" fill="#070D18" stroke="#64748B" stroke-width="2"/>
+      <rect x="1" y="18" width="7" height="2.4" rx="1.2" fill="#FF2442"/><rect x="84" y="18" width="6" height="2" rx="1" fill="#E6FFFB" opacity=".9"/>
+    </g>
+  </svg>
+    <nav class="tabs" aria-label="Main">
+      <button type="button" data-tab="home" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>Home</button>
+      <button type="button" data-tab="profile" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg>Profile</button>
+    </nav>
+  </section>
+</main>
+
+<dialog id="dInfo" class="sheet">
+  <h3>Personal information <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <label class="f" for="iName">Full name</label>
+  <input class="txt" id="iName" type="text" autocomplete="name" maxlength="40">
+  <label class="f">Phone number</label>
+  <p id="iPhone" style="margin:0 0 6px;font-weight:600"></p>
+  <p class="demo">To use a different number, log out and sign in again.</p>
+  <div id="iCarRow">
+    <label class="f" for="iCar">Car</label>
+    <input class="txt" id="iCar" type="text" maxlength="30">
+    <label class="f" for="iCol">Colour</label>
+    <input class="txt" id="iCol" type="text" maxlength="20">
+  </div>
+  <div class="err" id="iErr" role="alert"></div>
+  <button class="go" id="iSave" type="button">Save</button>
+</dialog>
+<dialog id="dPay" class="sheet">
+  <h3>Payment methods <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <div id="payPass">
+    <p class="demo">Your usual way to pay. You can still change it for each ride.</p>
+    <div class="tog" id="defPay"><button type="button" data-pay="Cash" aria-pressed="true">Cash</button><button type="button" data-pay="EcoCash" aria-pressed="false">EcoCash</button></div>
+  </div>
+  <div id="payDrv">
+    <p class="demo">Payments you accept from passengers.</p>
+    <label class="row"><span>Cash</span><input type="checkbox" class="sw" id="accCash" checked></label>
+    <label class="row"><span>EcoCash</span><input type="checkbox" class="sw" id="accEco" checked></label>
+  </div>
+  <button class="go" data-close type="button">Done</button>
+</dialog>
+<dialog id="dPrefs" class="sheet">
+  <h3>Ride preferences <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <div id="prefPass">
+    <label class="row"><span>Quiet ride<small>Let the driver know you prefer less talking</small></span><input type="checkbox" class="sw"></label>
+    <label class="row"><span>I usually carry luggage<small>Drivers will see this with your request</small></span><input type="checkbox" class="sw"></label>
+  </div>
+  <div id="prefDrv">
+    <label class="row"><span>Trips outside Mutoko<small>Get requests that leave town</small></span><input type="checkbox" class="sw"></label>
+    <label class="row"><span>Luggage welcome<small>Show passengers you have space</small></span><input type="checkbox" class="sw" checked></label>
+  </div>
+  <button class="go" data-close type="button">Done</button>
+</dialog>
+<dialog id="dNotif" class="sheet">
+  <h3>Notifications <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <label class="row"><span>Ride updates<small>Requests, prices and trip progress</small></span><input type="checkbox" class="sw" checked></label>
+  <label class="row"><span>Payment updates<small>When a payment is marked paid or received</small></span><input type="checkbox" class="sw" checked></label>
+  <label class="row"><span>Offers and adverts</span><input type="checkbox" class="sw"></label>
+  <label class="row"><span>Sound</span><input type="checkbox" class="sw" checked></label>
+  <button class="go" data-close type="button">Done</button>
+</dialog>
+<dialog id="dHelp" class="sheet">
+  <h3>Help and support <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <ul class="faq">
+    <li><b>How is the price set?</b>The driver names a price for your trip. You can accept it or send a counter offer.</li>
+    <li><b>How do I pay?</b>Pay the driver by cash or EcoCash, then tap “I’ve paid”. The driver confirms when the money arrives.</li>
+    <li><b>I paid but the driver hasn’t confirmed</b>Show the driver your EcoCash message, or check the cash was handed over, then ask them to tap “Payment received”.</li>
+  </ul>
+  <p class="demo">Support phone and WhatsApp details will be added here before launch.</p>
+  <button class="go" data-close type="button">Close</button>
+</dialog>
+<dialog id="dAbout" class="sheet">
+  <h3>About Tokyo Drive <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <p style="margin:0 0 8px">Rides around Mutoko. Anywhere. Anytime.</p>
+  <p class="demo">Version 1.0.0 (preview). Drivers name their price and passengers can counter. Pay by cash or EcoCash.</p>
+  <button class="go" data-close type="button">Close</button>
+</dialog>
+
+<dialog id="dCrop" class="sheet">
+  <h3>Fit your photo <button type="button" class="x2" id="cropX" aria-label="Cancel">×</button></h3>
+  <p class="demo">Drag to move. Zoom so your face fills the circle.</p>
+  <div class="cropbox" id="cropBox"><img id="cropImg" alt="Photo being cropped"></div>
+  <div class="zoomrow"><span aria-hidden="true">−</span><input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1" aria-label="Zoom"><span aria-hidden="true">+</span></div>
+  <button class="go" id="cropOk" type="button">Use this photo</button>
+</dialog>
+<dialog id="dDrv" class="sheet">
+  <h3><span>Your driver</span> <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <div class="bigpic" id="ddPic"></div>
+  <p style="text-align:center;margin:0 0 4px"><strong id="ddName" style="font-size:19px"></strong><br><span class="drate" id="ddRate"></span> <span class="vs" id="ddVs"></span></p>
+  <div class="kv"><b>Car</b><span id="ddCar"></span><b>Colour</b><span id="ddCol"></span><b>Plate</b><span id="ddPlate"></span></div>
+  <div class="carpics" id="ddPics"></div>
+  <p class="demo" id="ddNote"></p>
+  <button class="go" data-close type="button">Close</button>
+</dialog>
+
+<dialog id="dAdmin" class="sheet">
+  <h3>Verify drivers <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <label class="row"><span>Show all drivers<small>Off: only drivers waiting for verification</small></span><input type="checkbox" class="sw" id="adAll"></label>
+  <div id="adList"></div>
+  <button class="go" data-close type="button">Close</button>
+</dialog>
+<dialog id="dIdView" class="sheet">
+  <h3>ID photo <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <p id="idWho" style="margin:0 0 10px;font-weight:600"></p>
+  <img id="idImg" alt="Driver ID photo" style="width:100%;border-radius:12px;margin-bottom:14px">
+  <button class="go" data-close type="button">Close</button>
+</dialog>
+<dialog id="dOut" class="sheet">
+  <h3>Log out? <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <p style="margin:0 0 16px;line-height:1.5">Phone codes aren’t set up yet, so logging out can’t be undone on this phone. Next time you sign in you’ll start a new account, without your rides, ratings or driver details.</p>
+  <button class="go" id="outYes" type="button" style="margin-bottom:10px">Log out anyway</button>
+  <button class="go ghost" data-close type="button">Stay signed in</button>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="mdlg">
+  <h3 id="mTitle" style="margin-top:0">Choose on map</h3>
+  <div class="tog">
+    <button type="button" id="mMap" aria-pressed="true">Map</button>
+    <button type="button" id="mSat" aria-pressed="false">Satellite</button>
+  </div>
+  <div class="pick">
+    <svg id="psvg" viewBox="0 0 320 300" role="img" aria-label="Map of Mutoko. Tap to drop a pin.">
+      <rect id="pbg" width="320" height="300"/>
+      <path class="rd" stroke-width="16" d="M-10 190 Q120 120 200 160 T330 110"/>
+      <path class="rd" stroke-width="12" d="M150 -10 Q190 150 140 310"/>
+      <path class="rd" stroke-width="10" d="M-10 60 Q130 100 330 40"/>
+      <path class="rd" stroke-width="10" d="M240 -10 Q260 150 300 310"/>
+      <g id="pdots"></g>
+      <g id="ppin" style="display:none"><circle r="14" fill="var(--red)" opacity=".3"/><circle r="7" fill="var(--red)"/></g>
+    </svg>
+  </div>
+  <p class="demo" id="mHint">Tap the map to drop a pin.</p>
+  <p class="demo">Preview only. Real streets and satellite pictures come with the live map.</p>
+  <button class="go" id="mOk" type="button" disabled>Confirm location</button>
+  <p style="margin:12px 0 0"><button class="out" id="mCancel" type="button">Cancel</button></p>
+</dialog>
+
+<dialog id="vdlg">
+  <h3 style="margin-top:0">Finish your driver profile</h3>
+  <p class="demo">To accept requests, add the photos below so passengers can see who is picking them up. Your ID photo is only for security checks and is never shown to passengers. The Tokyo Drive team checks your ID; until then you can still drive and passengers see “Under verification”.</p>
+  <div class="card vrow"><strong>Profile photo</strong><span class="n">Required. A clear photo of your face.</span>
+    <div class="thumbs" id="thProfile"></div>
+    <button class="go ghost" id="aProfile" type="button">Add photo</button><input type="file" id="fProfile" accept="image/*" hidden></div>
+  <div class="card vrow"><strong>Car photos</strong><span class="n">Add at least one. You can add up to 5.</span>
+    <div class="thumbs" id="thCars"></div>
+    <button class="go ghost" id="aCars" type="button">Add photo</button><input type="file" id="fCars" accept="image/*" hidden></div>
+  <div class="card vrow"><strong>ID photo</strong><span class="n">Required. A clear photo of your ID.</span>
+    <div class="thumbs" id="thId"></div>
+    <button class="go ghost" id="aId" type="button">Add photo</button><input type="file" id="fIdFile" accept="image/*" hidden></div>
+  <p class="err" id="verr" role="alert"></p>
+  <button class="go" id="vSave" type="button" disabled>Save and continue</button>
+  <p style="margin:12px 0 0"><button class="out" id="vLater" type="button">Later</button></p>
+</dialog>
+
+<dialog id="pdlg">
+  <h3>Privacy policy</h3>
+  <ul>
+    <li>Your phone number is used to sign you in and to connect you with drivers or passengers.</li>
+    <li>Drivers’ ID photos are used only for security checks and are not shown to passengers.</li>
+  </ul>
+  <p class="demo">Draft text. Replace it with your full privacy policy before launch.</p>
+  <button class="go" id="pclose" type="button">Close</button>
+</dialog>
+
+<dialog id="dlg">
+  <h3>Terms and conditions</h3>
+  <ul>
+    <li>Give your real phone number.</li>
+    <li>Agree the fare with your driver before the trip starts.</li>
+    <li>Be respectful to drivers and passengers.</li>
+    <li>Tokyo Drive connects drivers and passengers. It does not employ drivers.</li>
+  </ul>
+  <button class="go" id="close" type="button">Close</button>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  'use strict';
+  // ---------------- Supabase connection ----------------
+  var SB_URL='https://xyzhmjmntlnitljejqwe.supabase.co';
+  var SB_KEY='sb_publishable__tk85uFHmMNoBuwQUJsrCA_P5AYUFML';
+  var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+
+  function $(i){ return document.getElementById(i); }
+  function mk(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!==undefined) e.textContent=x; return e; }
+  function each(sel,fn){ Array.prototype.forEach.call(document.querySelectorAll(sel),fn); }
+  function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} return null; }
+  var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg>';
+  function money(n){ return '$'+Number(n||0).toFixed(2); }
+  function one(x){ return Array.isArray(x)?(x[0]||null):(x||null); }
+
+  var toastT;
+  function toast(msg,bad){
+    var t=$('toast'); t.textContent=msg; t.className='toast show'+(bad?' bad':'');
+    clearTimeout(toastT); toastT=setTimeout(function(){ t.className='toast'; },bad?6000:2800);
+  }
+  function friendly(e){
+    var m=(e&&(e.message||e.error_description))||String(e||'Something went wrong');
+    if(/Failed to fetch|NetworkError|Load failed|network/i.test(m)) return 'No connection. Check your internet and try again.';
+    if(/anonymous sign-ins are disabled/i.test(m)) return 'Sign-in is switched off. In Supabase, turn on "Allow anonymous sign-ins".';
+    if(e&&e.code==='23505'&&/plate/i.test(m)) return 'That number plate is already registered.';
+    if(/rides_one_active_per_passenger/i.test(m)) return 'You already have a ride in progress.';
+    return m;
+  }
+  async function q(p){ var r=await p; if(r.error) throw r.error; return r.data; }
+  async function act(btn,fn){
+    if(btn){ if(btn.disabled) return; btn.disabled=true; }
+    try{ await fn(); }catch(e){ toast(friendly(e),true); }
+    finally{ if(btn) btn.disabled=false; }
+  }
+
+  // ---------------- state ----------------
+  var me={id:null,profile:null,driver:null,fleet:null,idPath:null,idThumb:null,admin:false};
+  var role='', pending='';
+  var tel=$('tel'), agree=$('agree'), go=$('go'), err=$('err'), form=$('form'), done=$('done'), who=$('who'), lname=$('lname');
+
+  // ---------------- small helpers ----------------
+  function parse(v){ if(/\D/.test(v)) return null; var d=v; if(d.charAt(0)==='0') d=d.slice(1); return /^7[1378]\d{7}$/.test(d)?d:null; }
+  function prettyPhone(p){ var d=String(p||'').replace(/^\+263/,''); return '+263 '+d.slice(0,2)+' '+d.slice(2,5)+' '+d.slice(5); }
+  function nameOK(v){ return /[A-Za-zÀ-ɏ].*[A-Za-zÀ-ɏ]/.test(v||''); }
+  function update(){ go.disabled=!(parse(tel.value)&&agree.checked&&nameOK(lname.value)); }
+  function initials(n){ return String(n||'?').split(/\s+/).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase(); }
+  function rating(v){ return v==null?'New':Number(v).toFixed(1); }
+
+  tel.addEventListener('beforeinput',function(e){ if(e.data && /\D/.test(e.data)) e.preventDefault(); });
+  tel.addEventListener('input',function(){ var c=tel.value.replace(/\D/g,'').slice(0,10); if(c!==tel.value) tel.value=c; err.textContent=''; $('box').classList.remove('bad'); update(); });
+  agree.addEventListener('change',update);
+  lname.addEventListener('input',function(){ var c=lname.value.replace(/[^A-Za-zÀ-ɏ' -]/g,'').replace(/\s{2,}/g,' ').replace(/^\s+/,''); if(c!==lname.value) lname.value=c; update(); });
+
+  // ---------------- screens ----------------
+  var views={form:form,done:done,setup:$('setup'),app:$('app')};
+  function show(n){
+    Object.keys(views).forEach(function(k){ views[k].style.display=k===n?'block':'none'; });
+    document.body.classList.toggle('inapp',n==='app'||n==='setup');
+    document.body.classList.toggle('login',n==='form'||n==='done');
+    window.scrollTo(0,0);
+  }
+  function tab(t){
+    $('tab-home').style.display=t==='home'?'block':'none';
+    $('tab-profile').style.display=t==='profile'?'block':'none';
+    each('.tabs button',function(b){ b.setAttribute('aria-current',String(b.getAttribute('data-tab')===t)); });
+    if(t==='profile') renderProfile();
+  }
+  each('.tabs button',function(b){ b.addEventListener('click',function(){ tab(b.getAttribute('data-tab')); }); });
+
+  // ---------------- sign in ----------------
+  async function loadMe(uid){
+    me.id=uid;
+    var r=await Promise.all([
+      q(sb.from('profiles').select('*').eq('id',uid).maybeSingle()),
+      q(sb.from('drivers').select('*').eq('id',uid).maybeSingle()),
+      q(sb.from('fleets').select('*').eq('manager_id',uid).maybeSingle()),
+      q(sb.from('admins').select('user_id').eq('user_id',uid).maybeSingle()),
+      q(sb.from('driver_ids').select('photo_path').eq('driver_id',uid).maybeSingle())
+    ]);
+    me.profile=r[0]; me.driver=r[1]; me.fleet=r[2]; me.admin=!!r[3];
+    if(!r[4]) { me.idPath=null; me.idThumb=null; }
+    else if(r[4].photo_path!==me.idPath){ me.idPath=r[4].photo_path; me.idThumb=null; }
+    if(me.profile) who.textContent=prettyPhone(me.profile.phone);
+  }
+  function canEnter(r){ return r==='passenger'||(r==='driver'&&!!me.driver)||(r==='fleet manager'&&!!me.fleet); }
+  function showRoles(){ show('done'); }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=parse(tel.value);
+    if(!d){ err.textContent='Enter a Zimbabwe mobile number, like 0771234567.'; $('box').classList.add('bad'); tel.focus(); return; }
+    if(!agree.checked||!nameOK(lname.value)) return;
+    var phone='+263'+d, name=lname.value.trim();
+    go.disabled=true; err.textContent='';
+    (async function(){
+      try{
+        var s=(await sb.auth.getSession()).data.session;
+        if(!s){ var r=await sb.auth.signInAnonymously(); if(r.error) throw r.error; s=r.data.session; }
+        var uid=s.user.id;
+        var prof=await q(sb.from('profiles').select('*').eq('id',uid).maybeSingle());
+        if(prof && prof.phone!==phone){
+          // a different person on this phone: start a fresh account for them
+          await sb.auth.signOut();
+          var r2=await sb.auth.signInAnonymously(); if(r2.error) throw r2.error;
+          uid=r2.data.session.user.id; prof=null;
+        }
+        if(!prof) await q(sb.from('profiles').insert({id:uid,full_name:name,phone:phone}));
+        else if(prof.full_name!==name) await q(sb.from('profiles').update({full_name:name}).eq('id',uid));
+        await loadMe(uid);
+        showRoles();
+      }catch(x){ err.textContent=friendly(x); }
+      finally{ update(); }
+    })();
+  });
+
+  // ---------------- roles ----------------
+  each('.role',function(b){ b.addEventListener('click',function(){ enterRole(b.getAttribute('data-role')); }); });
+  function enterRole(r){
+    if(canEnter(r)) return goApp(r);
+    pending=r;
+    var dr=r==='driver';
+    $('setupTitle').textContent=dr?'Set up your driver account':'Set up your fleet account';
+    $('sxl').textContent=dr?'Number plate':'Business name';
+    $('sname').value=(me.profile&&me.profile.full_name)||''; $('sextra').value=''; $('serr').textContent='';
+    $('carRow').hidden=!dr; $('scar').value=''; $('scol').value='';
+    $('shint').textContent=dr?'3 letters, then 4 numbers. For example AGV 2315.':''; $('shint').style.display=dr?'block':'none';
+    $('sextra').placeholder=dr?'AGV 2315':'Business name'; $('sextra').maxLength=dr?13:40;
+    $('sextra').setAttribute('autocapitalize',dr?'characters':'words');
+    show('setup'); ($('sname').value?$('sextra'):$('sname')).focus();
+  }
+  function plateParts(v){ return (v||'').replace(/ /g,''); }
+  function plateOK(v){ return !/ {2}/.test(v) && /^[A-Za-z]{3}\d{4}$/.test(plateParts(v.trim())); }
+  function platePretty(v){ var p=plateParts(v).toUpperCase(); return p.slice(0,3)+' '+p.slice(3); }
+  $('sextra').addEventListener('beforeinput',function(e){
+    if(pending!=='driver'||!e.data) return;
+    if(/[^A-Za-z0-9 ]/.test(e.data)) return e.preventDefault();
+    if(e.data===' ' && /(^| )$/.test(this.value.slice(0,this.selectionStart))) e.preventDefault();
+  });
+  $('sextra').addEventListener('input',function(){
+    if(pending!=='driver') return;
+    var c=this.value.replace(/[^A-Za-z0-9 ]/g,'').replace(/ {2,}/g,' ').replace(/^ /,''); if(c!==this.value) this.value=c;
+    var p=plateParts(c);
+    $('serr').textContent=(/^[A-Za-z]{0,3}$/.test(p)||/^[A-Za-z]{3}\d{0,4}$/.test(p))?'':'Start with 3 letters, then 4 numbers. For example AGV 2315.';
+  });
+  $('sgo').addEventListener('click',function(){
+    var nm=$('sname').value.trim(), ex=$('sextra').value.trim();
+    if(!nameOK(nm)||!ex){ $('serr').textContent='Fill in both fields to continue.'; return; }
+    if(pending==='driver'&&!plateOK(ex)){ $('serr').textContent='Number plate must be 3 letters, then 4 numbers. For example AGV 2315.'; $('sextra').focus(); return; }
+    if(pending==='driver'&&(!$('scar').value.trim()||!$('scol').value.trim())){ $('serr').textContent='Add your car and its colour so passengers can find you.'; return; }
+    act($('sgo'),async function(){
+      $('serr').textContent='';
+      try{
+        if(nm!==me.profile.full_name) await q(sb.from('profiles').update({full_name:nm}).eq('id',me.id));
+        if(pending==='driver') await q(sb.from('drivers').insert({id:me.id,plate:platePretty(ex),car:$('scar').value.trim(),colour:$('scol').value.trim()}));
+        else await q(sb.rpc('create_fleet',{p_business:ex}));
+      }catch(x){ $('serr').textContent=friendly(x); return; }
+      await loadMe(me.id); goApp(pending);
+    });
+  });
+  $('sback').addEventListener('click',function(){ if(role) goApp(role); else showRoles(); });
+
+  // ---------------- live updates: realtime + polling ----------------
+  var live={chans:[],timer:null,fn:null,busy:false};
+  function stopLive(){
+    live.chans.forEach(function(c){ try{ sb.removeChannel(c); }catch(e){} }); live.chans=[];
+    clearInterval(live.timer); live.timer=null; live.fn=null;
+  }
+  function startLive(fn,ms,subs){
+    stopLive(); live.fn=fn;
+    var run=async function(){ if(live.busy||live.fn!==fn) return; live.busy=true; try{ await fn(); }catch(e){ console.warn(e); } finally{ live.busy=false; } };
+    live.timer=setInterval(run,ms);
+    (subs||[]).forEach(function(s,i){
+      var c=sb.channel('td-'+role+'-'+i+'-'+Date.now()).on('postgres_changes',s,function(){ setTimeout(run,150); }).subscribe();
+      live.chans.push(c);
+    });
+    run();
+  }
+
+  // ---------------- app shell ----------------
+  function goApp(r){
+    role=r; ls('td-role',r);
+    $('home-passenger').style.display=r==='passenger'?'block':'none';
+    $('home-driver').style.display=r==='driver'?'block':'none';
+    $('home-fleet').style.display=r==='fleet manager'?'block':'none';
+    $('fleetBox').style.display=r==='driver'?'block':'none';
+    each('#switches .role',function(b){
+      var k=b.getAttribute('data-role');
+      b.style.display=k===r?'none':'block';
+      b.querySelector('span').textContent=k==='passenger'?'Book a ride around Mutoko':canEnter(k)?'Go to your '+k+' account':'First time: you’ll set up your '+k+' account';
+    });
+    tab('home'); show('app');
+    if(r==='passenger') startPassenger();
+    else if(r==='driver') startDriver();
+    else startFleet();
+    renderProfile(); loadAd();
+  }
+
+  // ======================= PASSENGER =======================
+  var pay=ls('td-pay')||'Cash', P={ride:null,key:'',panel:''};
+  function pshow(n){ P.panel=n; ['req','wait','offer','psent','ptrip'].forEach(function(k){ $(k).style.display=k===n?'block':'none'; }); }
+  function setPay(v){ pay=v; each('#payTog button',function(x){ x.setAttribute('aria-pressed',String(x.getAttribute('data-pay')===v)); }); }
+  each('#payTog button',function(b){ b.addEventListener('click',function(){ setPay(b.getAttribute('data-pay')); }); });
+  setPay(pay);
+
+  function startPassenger(){
+    P.key=''; pshow('req');
+    startLive(refreshP,5000,[{event:'*',schema:'public',table:'rides',filter:'passenger_id=eq.'+me.id},{event:'*',schema:'public',table:'ride_offers'}]);
+  }
+  async function refreshP(){
+    var rides=await q(sb.from('rides').select('*').eq('passenger_id',me.id).order('created_at',{ascending:false}).limit(1));
+    var r=rides[0]||null, seen=ls('td-seen-ride');
+    if(r && r.status==='cancelled'){
+      if(r.cancelled_by==='driver' && seen!==r.id){ toast('Your driver cancelled the ride. You can request again.',true); }
+      ls('td-seen-ride',r.id); r=null;
+    }
+    if(r && r.status==='completed' && seen===r.id) r=null;
+    P.ride=r;
+    if(!r){ if(P.panel!=='req'){ pshow('req'); searchMap(false); } P.key=''; return; }
+    if(r.status==='requested'){
+      var offers=await q(sb.from('ride_offers').select('*, drivers(*, profiles(full_name))').eq('ride_id',r.id).eq('status','open').order('created_at'));
+      var key='o:'+offers.map(function(o){ return o.id; }).join(',');
+      if(key===P.key) return; P.key=key;
+      if(!offers.length){
+        $('waitText').textContent='From '+r.pickup+' to '+r.destination+'. Payment: '+r.pay_method+'. Drivers nearby will send you their price.';
+        pshow('wait'); searchMap(true); return;
+      }
+      searchMap(false); renderOffers(r,offers); return;
+    }
+    var d=r.driver_id?await q(sb.from('drivers').select('*, profiles(full_name)').eq('id',r.driver_id).maybeSingle()):null;
+    var k2='t:'+r.id+r.status+!!r.passenger_paid_at+!!r.payment_received_at+(d?d.rating_avg:'');
+    if(k2===P.key) return; P.key=k2;
+    searchMap(false); renderPTrip(r,d);
+  }
+
+  function driverView(d){
+    d=d||{}; var p=one(d.profiles)||{};
+    return {name:p.full_name||'Driver',photo:d.photo_url||'',car:d.car||'',colour:d.colour||'',plate:d.plate||'',cars:d.car_photo_urls||[],verified:!!d.verified,rating:rating(d.rating_avg)};
+  }
+  function picInto(el,dd){ el.textContent=''; if(dd.photo){ var i=document.createElement('img'); i.src=dd.photo; i.alt=''; el.appendChild(i); } else el.textContent=initials(dd.name); }
+  function driverCard(dd){
+    var c=mk('div','dcard'), b=mk('button','dpic'), info=mk('div','dinfo'), rt=mk('span','drate'), vs=mk('span','vs '+(dd.verified?'ok':'wait'),dd.verified?'Verified':'Under verification');
+    b.type='button'; b.setAttribute('aria-label','See '+dd.name+' and their car'); picInto(b,dd); b.onclick=function(){ openDriver(dd); };
+    rt.innerHTML=STAR; rt.appendChild(document.createTextNode(dd.rating==='New'?'New driver':dd.rating));
+    info.appendChild(mk('strong','',dd.name)); info.appendChild(rt); info.appendChild(document.createTextNode(' ')); info.appendChild(vs);
+    info.appendChild(mk('span','dl',dd.colour+' '+dd.car+', '+dd.plate)); info.appendChild(mk('span','dhint','Tap the photo to see the car'));
+    c.appendChild(b); c.appendChild(info); return c;
+  }
+  function openDriver(dd){
+    picInto($('ddPic'),dd); $('ddName').textContent=dd.name;
+    $('ddRate').innerHTML=STAR; $('ddRate').appendChild(document.createTextNode(dd.rating==='New'?'New driver':dd.rating));
+    $('ddVs').className='vs '+(dd.verified?'ok':'wait'); $('ddVs').textContent=dd.verified?'Verified':'Under verification';
+    $('ddCar').textContent=dd.car; $('ddCol').textContent=dd.colour; $('ddPlate').textContent=dd.plate;
+    var g=$('ddPics'); g.textContent='';
+    dd.cars.forEach(function(u){ var i=document.createElement('img'); i.src=u; i.alt='Photo of the driver’s car'; g.appendChild(i); });
+    $('ddNote').textContent=dd.cars.length?'':'No car photos yet.';
+    $('dDrv').showModal();
+  }
+
+  function renderOffers(r,offers){
+    var list=$('offerList'); list.textContent='';
+    offers.forEach(function(o){
+      var dd=driverView(o.drivers), card=mk('div','card ocard');
+      card.appendChild(driverCard(dd));
+      if(o.by_role==='passenger'){
+        card.appendChild(mk('p','onote','You offered '+money(o.amount)+'. Waiting for '+dd.name.split(' ')[0]+' to answer.'));
+        list.appendChild(card); return;
+      }
+      card.appendChild(mk('span','big',money(o.amount)));
+      card.appendChild(mk('p','onote','Payment: '+r.pay_method));
+      var cbox=mk('div','cbox'); cbox.hidden=true;
+      var fare=mk('div','fare'), minus=mk('button','','−'), inp=mk('input','txt'), plus=mk('button','','+');
+      minus.type=plus.type='button'; minus.setAttribute('aria-label','Lower counter'); plus.setAttribute('aria-label','Raise counter');
+      inp.inputMode='decimal'; inp.value=Math.max(0.5,o.amount-0.5).toFixed(2); inp.setAttribute('aria-label','Your counter in US dollars');
+      inp.addEventListener('input',function(){ inp.value=inp.value.replace(/[^0-9.]/g,''); });
+      minus.onclick=function(){ inp.value=Math.max(0.5,(parseFloat(inp.value)||0)-0.5).toFixed(2); };
+      plus.onclick=function(){ inp.value=Math.max(0.5,(parseFloat(inp.value)||0)+0.5).toFixed(2); };
+      fare.appendChild(minus); fare.appendChild(inp); fare.appendChild(plus);
+      var send=mk('button','go','Send counter'); send.type='button';
+      send.onclick=function(){ var v=parseFloat(inp.value); if(!(v>0)) return; act(send,async function(){ await q(sb.rpc('counter_offer',{p_offer:o.id,p_amount:v})); P.key=''; await refreshP(); }); };
+      cbox.appendChild(fare); cbox.appendChild(send);
+      var row=mk('div','btns'), acc=mk('button','go','Accept'), cnt=mk('button','go ghost','Counter');
+      acc.type=cnt.type='button';
+      acc.onclick=function(){ act(acc,async function(){ await q(sb.rpc('accept_offer',{p_offer:o.id})); P.key=''; await refreshP(); }); };
+      cnt.onclick=function(){ cbox.hidden=!cbox.hidden; };
+      row.appendChild(acc); row.appendChild(cnt);
+      var dec=mk('button','out','Decline'); dec.type='button';
+      dec.onclick=function(){ act(dec,async function(){ await q(sb.rpc('decline_offer',{p_offer:o.id})); P.key=''; await refreshP(); }); };
+      card.appendChild(cbox); card.appendChild(row); card.appendChild(dec);
+      list.appendChild(card);
+    });
+    pshow('offer');
+  }
+
+  function renderPTrip(r,d){
+    var dd=driverView(d), slot=$('pdSlot'); slot.textContent=''; slot.appendChild(driverCard(dd));
+    var to=r.destination, from=r.pickup==='My current location'?'your pickup point':r.pickup;
+    if(r.status==='accepted'){ $('pStage').textContent='Your driver is coming'; $('pStageNote').textContent=dd.name+' accepted your ride and is on the way to '+from+'.'; }
+    else if(r.status==='started'){ $('pStage').textContent='On your way'; $('pStageNote').textContent='Your trip to '+to+' has started.'; }
+    else { $('pStage').textContent='You’ve arrived'; $('pStageNote').textContent='You’re at '+to+'.'; }
+    $('pFrom').textContent=r.pickup; $('pTo').textContent=to; $('pFare').textContent=money(r.fare); $('pPay').textContent='Payment: '+r.pay_method;
+    var amt=money(r.fare)+' by '+r.pay_method, note=$('pPayNote'); note.textContent='';
+    if(r.payment_received_at){ note.appendChild(mk('span','ok','Payment confirmed by the driver: '+amt+'.')); $('pPaid').hidden=true; }
+    else if(r.passenger_paid_at){ note.textContent='Waiting for the driver to confirm they received '+amt+'.'; $('pPaid').hidden=true; }
+    else { note.textContent=(r.status==='completed'?'Please pay ':'Pay any time during the trip: ')+amt+'. Then tap I’ve paid.'; $('pPaid').hidden=false; $('pPaid').textContent='I’ve paid '+amt; }
+    var fin=r.status==='completed';
+    $('pRate').hidden=!fin; $('pDone').hidden=!fin; $('pCancelTrip').hidden=r.status!=='accepted';
+    if(!fin){ setStars('pStars',0); $('pRateNote').textContent=''; }
+    pshow('ptrip');
+  }
+  $('pPaid').addEventListener('click',function(){ var b=this; act(b,async function(){ await q(sb.rpc('mark_paid',{p_ride:P.ride.id})); P.key=''; await refreshP(); }); });
+  $('pDone').addEventListener('click',function(){ if(P.ride) ls('td-seen-ride',P.ride.id); P.key=''; refreshP(); });
+  $('pCancelTrip').addEventListener('click',function(){ var b=this; act(b,async function(){ await q(sb.rpc('cancel_ride',{p_ride:P.ride.id})); ls('td-seen-ride',P.ride.id); P.key=''; await refreshP(); }); });
+  ['cancel','oCancel'].forEach(function(id){
+    $(id).addEventListener('click',function(){ var b=this; act(b,async function(){ if(P.ride) await q(sb.rpc('cancel_ride',{p_ride:P.ride.id})); P.key=''; searchMap(false); await refreshP(); }); });
+  });
+
+  $('find').addEventListener('click',function(){
+    if(!sel.from){ $('rerr').textContent='Pick your pickup point from the list or on the map.'; return; }
+    if(!sel.to){ $('rerr').textContent='Pick your destination from the list or on the map.'; return; }
+    act($('find'),async function(){
+      await q(sb.from('rides').insert({passenger_id:me.id,pickup:sel.from,destination:sel.to,pay_method:pay}));
+      P.key=''; await refreshP();
+    });
+  });
+
+  // stars (rating after a trip)
+  function setStars(id,v){ Array.prototype.forEach.call($(id).children,function(b){ var n=+b.getAttribute('data-v'); b.classList.toggle('on',n<=v); b.setAttribute('aria-pressed',String(n<=v&&v>0)); }); }
+  [['pStars','pRateNote','driver',function(){ return P.ride; }],['tStars','tRateNote','passenger',function(){ return D.trip; }]].forEach(function(x){
+    Array.prototype.forEach.call($(x[0]).children,function(b){
+      b.addEventListener('click',function(){
+        var v=+b.getAttribute('data-v'), ride=x[3](); if(!ride) return;
+        setStars(x[0],v);
+        act(null,async function(){ await q(sb.rpc('rate_ride',{p_ride:ride.id,p_stars:v})); $(x[1]).textContent='Thanks. You gave the '+x[2]+' '+v+' star'+(v>1?'s':'')+'.'; });
+      });
+    });
+  });
+
+  // ======================= DRIVER =======================
+  var D={key:'',trip:null,offer:null,req:null,skipped:{},claimHidden:{},lastAsk:{},seenDecline:{}};
+  function dshow(n){ ['off','wait','req','sent','counter','trip'].forEach(function(k){ $('d-'+k).style.display=k===n?'block':'none'; }); }
+  function mapState(s){
+    $('world').style.transform=s==='pan'?'translate(-120px,40px)':'none';
+    $('pax').style.opacity=s==='pan'?'1':'0';
+    $('dmap').classList.toggle('radar',s==='radar');
+  }
+  function vOK(){ var d=me.driver; return !!(d && d.photo_url && (d.car_photo_urls||[]).length && me.idPath); }
+  function startDriver(){
+    D.key=''; renderV(); renderFleetBox();
+    if(!vOK()) setTimeout(function(){ if(role==='driver'&&!vOK()&&!$('vdlg').open&&!ls('td-v-prompted')){ ls('td-v-prompted','1'); openV(); } },900);
+    startLive(refreshD,5000,[{event:'*',schema:'public',table:'rides'},{event:'*',schema:'public',table:'ride_offers',filter:'driver_id=eq.'+me.id}]);
+  }
+  async function todayStats(){
+    var t=new Date(); t.setHours(0,0,0,0);
+    var rows=await q(sb.from('rides').select('fare').eq('driver_id',me.id).gte('payment_received_at',t.toISOString()));
+    $('dTrips').textContent=rows.length;
+    $('dEarn').textContent=money(rows.reduce(function(a,x){ return a+Number(x.fare||0); },0));
+  }
+  async function refreshD(){
+    me.driver=await q(sb.from('drivers').select('*').eq('id',me.id).maybeSingle());
+    if(!me.driver) return;
+    todayStats().catch(function(){});
+    // 1) a trip in progress (or just finished and not yet closed)
+    var trips=await q(sb.from('rides').select('*, profiles(full_name,rating_avg)').eq('driver_id',me.id).in('status',['accepted','started','completed']).order('accepted_at',{ascending:false}).limit(1));
+    var t=trips[0];
+    if(t && ls('td-done-trip')!==t.id && (t.status!=='completed' || !t.payment_received_at || D.trip&&D.trip.id===t.id)){
+      D.trip=t; var k='t:'+t.id+t.status+!!t.passenger_paid_at+!!t.payment_received_at;
+      if(k!==D.key){ D.key=k; renderDTrip(t); } return;
+    }
+    D.trip=null;
+    if(!me.driver.online){ if(D.key!=='off'){ D.key='off'; dshow('off'); mapState('idle'); } return; }
+    // 2) my price waiting for the passenger, or their counter waiting for me
+    var mine=await q(sb.from('ride_offers').select('*, rides(*, profiles(full_name,rating_avg))').eq('driver_id',me.id).eq('status','open').order('created_at',{ascending:false}).limit(1));
+    var o=mine[0];
+    if(o && o.rides && o.rides.status==='requested'){
+      D.offer=o; var k2='o:'+o.id;
+      if(k2===D.key) return; D.key=k2;
+      if(o.by_role==='driver'){ D.lastAsk[o.ride_id]=Number(o.amount); $('sentFare').textContent=money(o.amount); dshow('sent'); mapState('pan'); return; }
+      var ask=D.lastAsk[o.ride_id];
+      if(ask==null){ var prev=await q(sb.from('ride_offers').select('amount').eq('ride_id',o.ride_id).eq('driver_id',me.id).eq('by_role','driver').order('created_at',{ascending:false}).limit(1)); ask=prev[0]?Number(prev[0].amount):null; D.lastAsk[o.ride_id]=ask; }
+      $('kOld').textContent=ask==null?'—':money(ask); $('kNew').textContent=money(o.amount);
+      $('kWho').textContent=(one(o.rides.profiles)||{}).full_name||'The passenger';
+      dshow('counter'); mapState('pan'); return;
+    }
+    D.offer=null;
+    // tell the driver once if the passenger turned their price down
+    var last=await q(sb.from('ride_offers').select('id,ride_id,status').eq('driver_id',me.id).order('created_at',{ascending:false}).limit(1));
+    if(last[0] && last[0].status==='declined' && !D.seenDecline[last[0].id]){ D.seenDecline[last[0].id]=1; D.skipped[last[0].ride_id]=1; toast('The passenger declined your price.'); }
+    // 3) open requests
+    var reqs=await q(sb.from('rides').select('*, profiles(full_name,rating_avg)').eq('status','requested').neq('passenger_id',me.id).order('created_at').limit(15));
+    if(reqs.length){
+      var done=await q(sb.from('ride_offers').select('ride_id,status').eq('driver_id',me.id).in('ride_id',reqs.map(function(x){return x.id;})));
+      done.forEach(function(x){ if(x.status==='declined'||x.status==='withdrawn') D.skipped[x.ride_id]=1; });
+    }
+    var open=reqs.filter(function(x){ return !D.skipped[x.id]; });
+    if(!open.length){ D.req=null; if(D.key!=='wait'){ D.key='wait'; dshow('wait'); mapState('radar'); } return; }
+    var r=open[0], k3='r:'+r.id+':'+open.length;
+    if(k3===D.key) return;
+    var same=D.req&&D.req.id===r.id; D.key=k3; D.req=r;
+    var p=one(r.profiles)||{};
+    $('rFrom').textContent=r.pickup; $('rTo').textContent=r.destination; $('rPay').textContent='Payment: '+r.pay_method;
+    $('rWho').textContent=(p.full_name||'Passenger')+', rating '+rating(p.rating_avg);
+    $('rMore').textContent=open.length>1?(open.length-1)+' more request'+(open.length>2?'s':'')+' waiting':'';
+    if(!same) $('cfare').value='1.50';
+    dshow('req'); mapState('pan');
+    var ok=(r.pay_method==='Cash'&&me.driver.accepts_cash)||(r.pay_method==='EcoCash'&&me.driver.accepts_ecocash);
+    $('rPayWarn').textContent=ok?'':'You don’t accept '+r.pay_method+'. Turn it on under Profile, Payment methods.';
+  }
+  function renderDTrip(t){
+    var p=one(t.profiles)||{}, amt=money(t.fare)+' by '+t.pay_method, b=$('tBtn');
+    $('tFrom').textContent=t.pickup; $('tTo').textContent=t.destination; $('tFare').textContent=money(t.fare);
+    $('tWho').textContent='Passenger: '+(p.full_name||'')+', rating '+rating(p.rating_avg);
+    var paid=!!t.payment_received_at, fin=t.status==='completed';
+    $('tStage').textContent=fin?(paid?'Trip finished':'Trip complete'):t.status==='started'?'On the trip':'Pick up your passenger';
+    b.hidden=fin; b.textContent=t.status==='accepted'?'Start trip':'Complete trip';
+    $('tCancel').hidden=t.status!=='accepted';
+    var claim=!!t.passenger_paid_at&&!paid&&!D.claimHidden[t.id];
+    $('tClaim').hidden=!claim; $('tClaimText').textContent='The passenger says they’ve paid '+amt+'.';
+    $('tRecv').hidden=paid||claim;
+    var pp=$('tPay'); pp.textContent='';
+    if(paid) pp.appendChild(mk('span','ok','Payment received: '+amt+'.'));
+    else pp.textContent=(fin?'Waiting for payment: ':'Collect ')+amt+'. You can confirm it any time.';
+    $('tRate').hidden=!(fin&&paid); $('tNext').hidden=!(fin&&paid);
+    if(!(fin&&paid)){ setStars('tStars',0); $('tRateNote').textContent=''; }
+    dshow('trip'); mapState('pan');
+  }
+  function dRefreshNow(){ D.key=''; return refreshD(); }
+  $('tBtn').addEventListener('click',function(){ var b=this; act(b,async function(){ await q(sb.rpc(D.trip.status==='accepted'?'start_ride':'complete_ride',{p_ride:D.trip.id})); await dRefreshNow(); }); });
+  ['tRecv','tClaimYes'].forEach(function(id){ $(id).addEventListener('click',function(){ var b=this; act(b,async function(){ await q(sb.rpc('confirm_payment',{p_ride:D.trip.id})); await dRefreshNow(); }); }); });
+  $('tClaimNo').addEventListener('click',function(){ D.claimHidden[D.trip.id]=1; D.key=''; renderDTrip(D.trip); $('tPay').textContent='Ask the passenger to check their payment of '+money(D.trip.fare)+' by '+D.trip.pay_method+'.'; });
+  $('tCancel').addEventListener('click',function(){ var b=this; act(b,async function(){ await q(sb.rpc('cancel_ride',{p_ride:D.trip.id})); ls('td-done-trip',D.trip.id); await dRefreshNow(); }); });
+  $('tNext').addEventListener('click',function(){ if(D.trip) ls('td-done-trip',D.trip.id); D.trip=null; dRefreshNow(); });
+
+  var cf=$('cfare');
+  cf.addEventListener('beforeinput',function(e){ if(e.data && /[^0-9.]/.test(e.data)) e.preventDefault(); });
+  cf.addEventListener('input',function(){ cf.value=cf.value.replace(/[^0-9.]/g,''); });
+  function cstep(d){ cf.value=Math.max(0.5,(parseFloat(cf.value)||0)+d).toFixed(2); }
+  $('cp').addEventListener('click',function(){ cstep(0.5); });
+  $('cm').addEventListener('click',function(){ cstep(-0.5); });
+  $('dSend').addEventListener('click',function(){
+    var f=parseFloat(cf.value); if(!(f>0)||!D.req) return; var b=this;
+    act(b,async function(){ await q(sb.rpc('make_offer',{p_ride:D.req.id,p_amount:f})); D.lastAsk[D.req.id]=f; await dRefreshNow(); });
+  });
+  $('dDecline').addEventListener('click',function(){ if(D.req) D.skipped[D.req.id]=1; dRefreshNow(); });
+  $('dWithdraw').addEventListener('click',function(){ var b=this; act(b,async function(){ if(D.offer){ D.skipped[D.offer.ride_id]=1; await q(sb.rpc('decline_offer',{p_offer:D.offer.id})); } await dRefreshNow(); }); });
+  $('kAccept').addEventListener('click',function(){ var b=this; act(b,async function(){ await q(sb.rpc('accept_offer',{p_offer:D.offer.id})); await dRefreshNow(); }); });
+  $('kKeep').addEventListener('click',function(){ var b=this; act(b,async function(){ var a=D.lastAsk[D.offer.ride_id]; if(a==null) throw new Error('Send your price again from the request.'); await q(sb.rpc('make_offer',{p_ride:D.offer.ride_id,p_amount:a})); await dRefreshNow(); }); });
+  $('kDecline').addEventListener('click',function(){ var b=this; act(b,async function(){ D.skipped[D.offer.ride_id]=1; await q(sb.rpc('decline_offer',{p_offer:D.offer.id})); await dRefreshNow(); }); });
+
+  async function setOnline(on){
+    await q(sb.from('drivers').update({online:on}).eq('id',me.id));
+    me.driver.online=on; await dRefreshNow();
+  }
+  $('dOn').addEventListener('click',function(){ if(!vOK()) return openV(); var b=this; act(b,function(){ return setOnline(true); }); });
+  $('dOff').addEventListener('click',function(){ var b=this; act(b,function(){ return setOnline(false); }); });
+
+  // ---------------- driver photos ----------------
+  function thumbs(el,list,onRemove){
+    el.textContent='';
+    list.forEach(function(src,i){
+      var b=mk('div','th'), im=document.createElement('img'); im.src=src; im.alt=''; b.appendChild(im);
+      if(onRemove){ var x=mk('button','x','×'); x.type='button'; x.setAttribute('aria-label','Remove this photo'); x.onclick=function(){ onRemove(i); }; b.appendChild(x); }
+      el.appendChild(b);
+    });
+  }
+  async function idThumb(){
+    if(me.idThumb||!me.idPath) return;
+    var r=await sb.storage.from('ids').createSignedUrl(me.idPath,3600);
+    if(!r.error){ me.idThumb=r.data.signedUrl; renderV(); }
+  }
+  function renderV(){
+    var d=me.driver; if(!d) return;
+    var cars=d.car_photo_urls||[];
+    thumbs($('thProfile'),d.photo_url?[d.photo_url]:[],null);
+    thumbs($('thCars'),cars,function(i){ removeCar(i); });
+    thumbs($('thId'),me.idThumb?[me.idThumb]:[],null);
+    if(me.idPath&&!me.idThumb) idThumb();
+    $('aProfile').textContent=d.photo_url?'Change photo':'Add photo';
+    $('aId').textContent=me.idPath?'Replace photo':'Add photo';
+    $('vSave').disabled=!vOK();
+    $('aCars').textContent=cars.length>=5?'5 photos added':cars.length?'Add another photo':'Add photo';
+    $('aCars').disabled=cars.length>=5;
+    $('vBanner').style.display=(role==='driver'&&!vOK())?'block':'none';
+  }
+  function dataUrlBlob(u){ var p=u.split(','), b=atob(p[1]), a=new Uint8Array(b.length); for(var i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return new Blob([a],{type:'image/jpeg'}); }
+  async function upload(bucket,name,dataUrl){
+    var path=me.id+'/'+name+'-'+Date.now()+'.jpg';
+    await q(sb.storage.from(bucket).upload(path,dataUrlBlob(dataUrl),{contentType:'image/jpeg',upsert:false}));
+    return path;
+  }
+  function pub(path){ return sb.storage.from('photos').getPublicUrl(path).data.publicUrl; }
+  function pathOf(url){ var m=String(url).split('/object/public/photos/'); return m[1]?decodeURIComponent(m[1]):null; }
+  var busyV=false;
+  async function withUpload(fn){
+    if(busyV) return; busyV=true; $('verr').textContent=''; toast('Uploading photo…');
+    try{ await fn(); toast('Photo saved.'); }catch(e){ $('verr').textContent=friendly(e); }
+    finally{ busyV=false; renderV(); renderProfile(); }
+  }
+  function saveProfilePhoto(u){ return withUpload(async function(){
+    var old=me.driver.photo_url, url=pub(await upload('photos','profile',u));
+    await q(sb.from('drivers').update({photo_url:url}).eq('id',me.id)); me.driver.photo_url=url;
+    if(old&&pathOf(old)) sb.storage.from('photos').remove([pathOf(old)]);
+  }); }
+  function addCar(u){ return withUpload(async function(){
+    var cars=(me.driver.car_photo_urls||[]).slice(); if(cars.length>=5) return;
+    cars.push(pub(await upload('photos','car',u)));
+    await q(sb.from('drivers').update({car_photo_urls:cars}).eq('id',me.id)); me.driver.car_photo_urls=cars;
+  }); }
+  function removeCar(i){
+    var cars=(me.driver.car_photo_urls||[]).slice(), gone=cars.splice(i,1)[0];
+    act(null,async function(){
+      await q(sb.from('drivers').update({car_photo_urls:cars}).eq('id',me.id)); me.driver.car_photo_urls=cars;
+      if(pathOf(gone)) sb.storage.from('photos').remove([pathOf(gone)]);
+      renderV(); renderProfile();
+    });
+  }
+  function saveId(u){ return withUpload(async function(){
+    var old=me.idPath, path=await upload('ids','id',u);
+    if(old) await q(sb.from('driver_ids').update({photo_path:path,uploaded_at:new Date().toISOString()}).eq('driver_id',me.id));
+    else await q(sb.from('driver_ids').insert({driver_id:me.id,photo_path:path}));
+    me.idPath=path; me.idThumb=u;
+    if(old) sb.storage.from('ids').remove([old]);
+  }); }
+  function readImg(file,cb){
+    var fr=new FileReader(), bad=function(){ $('verr').textContent='That photo couldn’t be opened. Try a JPG or PNG photo, or take a new one with the camera.'; };
+    $('verr').textContent='';
+    if(file.type && file.type.indexOf('image/')!==0){ bad(); return; }
+    fr.onerror=bad;
+    fr.onload=function(){
+      var im=new Image(); im.onerror=bad;
+      im.onload=function(){
+        var s=Math.min(1,(file.maxSide||1000)/Math.max(im.width,im.height)), c=document.createElement('canvas');
+        c.width=Math.round(im.width*s); c.height=Math.round(im.height*s);
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',0.8));
+      };
+      im.src=fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+  function wire(btn,inp,fn){
+    $(btn).addEventListener('click',function(){ if(!busyV) $(inp).click(); });
+    $(inp).addEventListener('change',function(){
+      var fs=Array.prototype.slice.call(this.files); this.value='';
+      fs.forEach(function(f){ if(inp==='fProfile') f.maxSide=1400; readImg(f,fn); });
+    });
+  }
+  wire('aProfile','fProfile',function(u){ openCrop(u); });
+  wire('aCars','fCars',addCar);
+  wire('aId','fIdFile',saveId);
+
+  // cropper (profile photo): always covers the circle, zoom 1x-3x
+  var cp={x:0,y:0,base:1,z:1,w:0,h:0,B:0,pts:{}};
+  function cropApply(){
+    var s=cp.base*cp.z, minX=cp.B-cp.w*s, minY=cp.B-cp.h*s;
+    cp.x=Math.min(0,Math.max(minX,cp.x)); cp.y=Math.min(0,Math.max(minY,cp.y));
+    $('cropImg').style.transform='translate('+cp.x+'px,'+cp.y+'px) scale('+s+')';
+  }
+  function setZoom(z,cx,cy){
+    z=Math.min(3,Math.max(1,z)); var s0=cp.base*cp.z, s1=cp.base*z;
+    if(cx==null){ cx=cp.B/2; cy=cp.B/2; }
+    cp.x=cx-(cx-cp.x)*s1/s0; cp.y=cy-(cy-cp.y)*s1/s0; cp.z=z; $('cropZoom').value=z; cropApply();
+  }
+  function openCrop(u){
+    var im=$('cropImg');
+    im.onload=function(){
+      $('dCrop').showModal();
+      cp.w=im.naturalWidth; cp.h=im.naturalHeight; cp.B=$('cropBox').clientWidth;
+      cp.base=Math.max(cp.B/cp.w,cp.B/cp.h); cp.z=1; $('cropZoom').value=1;
+      cp.x=(cp.B-cp.w*cp.base)/2; cp.y=(cp.B-cp.h*cp.base)/2; cropApply();
+    };
+    im.src=u;
+  }
+  var cbx=$('cropBox');
+  cbx.addEventListener('pointerdown',function(e){ cbx.setPointerCapture(e.pointerId); cp.pts[e.pointerId]={x:e.clientX,y:e.clientY}; });
+  cbx.addEventListener('pointermove',function(e){
+    var p=cp.pts[e.pointerId]; if(!p) return;
+    var ids=Object.keys(cp.pts);
+    if(ids.length===2){
+      var o=cp.pts[ids[0]==e.pointerId?ids[1]:ids[0]], d0=Math.hypot(p.x-o.x,p.y-o.y), d1=Math.hypot(e.clientX-o.x,e.clientY-o.y), r=cbx.getBoundingClientRect();
+      if(d0>0) setZoom(cp.z*d1/d0,(e.clientX+o.x)/2-r.left,(e.clientY+o.y)/2-r.top);
+    } else { cp.x+=e.clientX-p.x; cp.y+=e.clientY-p.y; cropApply(); }
+    p.x=e.clientX; p.y=e.clientY;
+  });
+  ['pointerup','pointercancel'].forEach(function(t){ cbx.addEventListener(t,function(e){ delete cp.pts[e.pointerId]; }); });
+  cbx.addEventListener('wheel',function(e){ e.preventDefault(); var r=cbx.getBoundingClientRect(); setZoom(cp.z*(e.deltaY<0?1.08:1/1.08),e.clientX-r.left,e.clientY-r.top); },{passive:false});
+  $('cropZoom').addEventListener('input',function(){ setZoom(+this.value); });
+  $('cropX').addEventListener('click',function(){ $('dCrop').close(); });
+  $('cropOk').addEventListener('click',function(){
+    var s=cp.base*cp.z, c=document.createElement('canvas'); c.width=c.height=480;
+    c.getContext('2d').drawImage($('cropImg'),-cp.x/s,-cp.y/s,cp.B/s,cp.B/s,0,0,480,480);
+    $('dCrop').close(); saveProfilePhoto(c.toDataURL('image/jpeg',0.85));
+  });
+  function openV(){ renderV(); $('vdlg').showModal(); }
+  $('vOpen').addEventListener('click',openV);
+  $('vEdit').addEventListener('click',openV);
+  $('vSave').addEventListener('click',function(){ $('vdlg').close(); });
+  $('vLater').addEventListener('click',function(){ $('vdlg').close(); });
+
+  // ---------------- fleets ----------------
+  var F={drivers:[]};
+  function reqCard(text,yes,no,onYes,onNo){
+    var c=mk('div','card'), p=mk('p','',text), row=mk('div','btns'), y=mk('button','go',yes), n=mk('button','go ghost',no);
+    p.style.margin='0 0 12px'; y.type=n.type='button';
+    y.onclick=function(){ act(y,onYes); }; n.onclick=function(){ act(n,onNo); };
+    row.appendChild(y); row.appendChild(n); c.appendChild(p); c.appendChild(row); return c;
+  }
+  function startFleet(){
+    startLive(refreshF,10000,[{event:'*',schema:'public',table:'fleet_requests',filter:'fleet_id=eq.'+me.fleet.id}]);
+  }
+  async function refreshF(){
+    var f=me.fleet; if(!f) return;
+    $('fName').textContent=f.business_name; $('fId').textContent=f.code;
+    var r=await Promise.all([
+      q(sb.from('fleet_requests').select('*, drivers(plate, profiles(full_name))').eq('fleet_id',f.id).eq('status','pending').order('created_at')),
+      q(sb.from('drivers').select('id,plate,car,colour,rating_avg,rides_count,verified,online,profiles(full_name)').eq('fleet_id',f.id))
+    ]);
+    F.drivers=r[1];
+    var box=$('fReq'), dl=$('fDrivers'); box.textContent=''; dl.textContent='';
+    r[0].forEach(function(x){
+      var d=x.drivers||{}, nm=(one(d.profiles)||{}).full_name||'A driver', label=nm+' ('+(d.plate||'')+')';
+      var answer=function(ok){ return async function(){ await q(sb.rpc('respond_fleet_request',{p_request:x.id,p_accept:ok})); await refreshF(); }; };
+      box.appendChild(x.kind==='join'
+        ? reqCard(label+' wants to join your fleet.','Accept','Decline',answer(true),answer(false))
+        : reqCard(label+' wants to leave your fleet.','Allow','Keep',answer(true),answer(false)));
+    });
+    if(!box.firstChild) box.appendChild(mk('p','demo','No requests right now.'));
+    r[1].forEach(function(d){
+      var c=mk('div','card fd');
+      c.appendChild(mk('strong','',(one(d.profiles)||{}).full_name||'Driver'));
+      c.appendChild(mk('span','',d.plate+', '+d.colour+' '+d.car));
+      c.appendChild(mk('span','',(d.online?'Online':'Offline')+'. Rating '+rating(d.rating_avg)+'. '+d.rides_count+' ride'+(d.rides_count===1?'':'s')+'.'));
+      dl.appendChild(c);
+    });
+    if(!dl.firstChild) dl.appendChild(mk('p','demo','No drivers yet. Share your fleet ID with them.'));
+    if($('tab-profile').style.display==='block') renderProfile();
+  }
+  var FB={pending:null,fleet:null};
+  async function renderFleetBox(){
+    if(!me.driver) return;
+    var r=await Promise.all([
+      q(sb.from('fleet_requests').select('*, fleets(code,business_name)').eq('driver_id',me.id).eq('status','pending').maybeSingle()),
+      me.driver.fleet_id?q(sb.from('fleets').select('code,business_name').eq('id',me.driver.fleet_id).maybeSingle()):Promise.resolve(null)
+    ]);
+    FB.pending=r[0]; FB.fleet=r[1];
+    var act2=$('fAct'), t, pf=FB.pending&&one(FB.pending.fleets);
+    $('ferr').textContent='';
+    var none=!FB.pending&&!me.driver.fleet_id;
+    $('fJoinRow').style.display=none?'block':'none'; act2.style.display=none?'none':'block';
+    if(none) t='You’re not in a fleet.';
+    else if(FB.pending&&FB.pending.kind==='join'){ t='Waiting for fleet '+(pf?pf.code:'')+' to accept you.'; act2.textContent='Cancel request'; }
+    else if(FB.pending){ t='Waiting for your fleet manager to let you leave.'; act2.textContent='Cancel leave request'; }
+    else { t='You’re in '+(FB.fleet?FB.fleet.business_name+' ('+FB.fleet.code+')':'a fleet')+'.'; act2.textContent='Leave fleet'; }
+    $('fStatus').textContent=t;
+  }
+  $('fid').addEventListener('input',function(){ this.value=this.value.replace(/[^A-Za-z0-9-]/g,'').toUpperCase(); $('ferr').textContent=''; });
+  $('fJoin').addEventListener('click',function(){
+    var code=$('fid').value.trim().toUpperCase(), b=this;
+    if(!/^TKY-\d{4}$/.test(code)){ $('ferr').textContent='Fleet IDs look like TKY-1234.'; return; }
+    act(b,async function(){
+      try{ await q(sb.rpc('request_join_fleet',{p_code:code})); }catch(e){ $('ferr').textContent=friendly(e); return; }
+      $('fid').value=''; await renderFleetBox();
+    });
+  });
+  $('fAct').addEventListener('click',function(){
+    var b=this;
+    act(b,async function(){
+      await q(sb.rpc(FB.pending?'cancel_fleet_request':'request_leave_fleet'));
+      me.driver=await q(sb.from('drivers').select('*').eq('id',me.id).maybeSingle());
+      await renderFleetBox();
+    });
+  });
+
+  // ---------------- profile ----------------
+  function renderProfile(){
+    if(!me.profile) return;
+    var r=role, d=me.driver, pr=me.profile;
+    $('pname').textContent=pr.full_name; $('pphone').textContent=prettyPhone(pr.phone);
+    var b=$('pbadge'); b.className='pbadge';
+    if(r==='driver'&&d){
+      if(!vOK()){ b.textContent='Add your photos to drive'; b.classList.add('warn'); }
+      else if(d.verified) b.textContent='Verified driver, '+d.plate;
+      else { b.textContent='Under verification, '+d.plate; b.classList.add('warn'); }
+    } else if(r==='fleet manager'&&me.fleet) b.textContent='Fleet manager, '+me.fleet.business_name;
+    else b.textContent='Passenger';
+    var img=$('pavImg'), pic=r==='driver'&&d&&d.photo_url;
+    img.hidden=!pic; $('pavIco').style.display=pic?'none':'block'; if(pic) img.src=d.photo_url;
+    if(r==='fleet manager'){
+      var rs=F.drivers.filter(function(x){ return x.rating_avg!=null; });
+      $('a1').textContent=F.drivers.length; $('a1l').textContent='Drivers';
+      $('a2').textContent=rs.length?(rs.reduce(function(a,x){return a+Number(x.rating_avg)},0)/rs.length).toFixed(1):'New'; $('a2l').textContent='Overall rating';
+      $('a3').textContent=F.drivers.reduce(function(a,x){return a+(x.rides_count||0)},0); $('a3l').textContent='Fleet rides';
+    } else {
+      var s=r==='driver'&&d?d:pr;
+      $('a1').textContent=s.rides_count||0; $('a1l').textContent='Total rides';
+      $('a2').textContent=rating(s.rating_avg); $('a2l').textContent='Rating';
+      $('a3').textContent=s.cancelled_count||0; $('a3l').textContent='Cancelled';
+    }
+    $('miPay').hidden=r==='fleet manager'; $('miPrefs').hidden=r==='fleet manager'; $('vEdit').hidden=r!=='driver';
+    $('miAdmin').hidden=!me.admin;
+    $('payPass').hidden=r!=='passenger'; $('payDrv').hidden=r!=='driver';
+    $('prefPass').hidden=r!=='passenger'; $('prefDrv').hidden=r!=='driver';
+    if(d){ $('accCash').checked=!!d.accepts_cash; $('accEco').checked=!!d.accepts_ecocash; }
+    $('miPayS').textContent=r==='driver'?'Payments you accept':'Usually '+pay;
+  }
+  function fillInfo(){
+    var dr=role==='driver'&&me.driver;
+    $('iCarRow').hidden=!dr; if(dr){ $('iCar').value=me.driver.car||''; $('iCol').value=me.driver.colour||''; }
+    $('iName').value=me.profile.full_name; $('iPhone').textContent=prettyPhone(me.profile.phone); $('iErr').textContent='';
+  }
+  each('[data-sheet]',function(b){ b.addEventListener('click',function(){ if(b.getAttribute('data-sheet')==='dInfo') fillInfo(); $(b.getAttribute('data-sheet')).showModal(); }); });
+  $('pEdit').addEventListener('click',function(){ fillInfo(); $('dInfo').showModal(); });
+  each('.sheet [data-close]',function(b){ b.addEventListener('click',function(){ b.closest('dialog').close(); }); });
+  $('iName').addEventListener('input',function(){ var c=this.value.replace(/[^A-Za-zÀ-ɏ' -]/g,'').replace(/\s{2,}/g,' '); if(c!==this.value) this.value=c; });
+  $('iSave').addEventListener('click',function(){
+    var v=$('iName').value.trim(), b=this;
+    if(!nameOK(v)){ $('iErr').textContent='Enter your full name.'; return; }
+    var dr=role==='driver'&&me.driver, car=$('iCar').value.trim(), col=$('iCol').value.trim();
+    if(dr&&(!car||!col)){ $('iErr').textContent='Add your car and its colour.'; return; }
+    act(b,async function(){
+      await q(sb.from('profiles').update({full_name:v}).eq('id',me.id)); me.profile.full_name=v;
+      if(dr){ await q(sb.from('drivers').update({car:car,colour:col}).eq('id',me.id)); me.driver.car=car; me.driver.colour=col; }
+      renderProfile(); $('dInfo').close(); toast('Saved.');
+    });
+  });
+  each('#defPay button',function(b){
+    b.setAttribute('aria-pressed',String(b.getAttribute('data-pay')===pay));
+    b.addEventListener('click',function(){
+      var v=b.getAttribute('data-pay'); ls('td-pay',v); setPay(v);
+      each('#defPay button',function(x){ x.setAttribute('aria-pressed',String(x===b)); });
+      renderProfile();
+    });
+  });
+  function accChange(){
+    var c=$('accCash').checked, e=$('accEco').checked;
+    if(!c&&!e){ this.checked=true; toast('Accept at least one way to pay.',true); return; }
+    act(null,async function(){ await q(sb.from('drivers').update({accepts_cash:c,accepts_ecocash:e}).eq('id',me.id)); me.driver.accepts_cash=c; me.driver.accepts_ecocash=e; });
+  }
+  $('accCash').addEventListener('change',accChange); $('accEco').addEventListener('change',accChange);
+
+  // ---------------- admin: verify drivers ----------------
+  var A={all:false};
+  async function loadAdmin(){
+    var list=$('adList'); list.textContent='Loading…';
+    var query=sb.from('drivers').select('id,plate,car,colour,photo_url,verified,created_at,profiles(full_name,phone),driver_ids(photo_path)').order('created_at',{ascending:false});
+    if(!A.all) query=query.eq('verified',false);
+    var rows=await q(query); list.textContent='';
+    if(!rows.length) list.appendChild(mk('p','demo',A.all?'No drivers yet.':'No drivers waiting for verification.'));
+    rows.forEach(function(d){
+      var p=one(d.profiles)||{}, di=one(d.driver_ids), c=mk('div','card adr'), top=mk('div','adtop'), pic=mk('div','dpic');
+      picInto(pic,{name:p.full_name,photo:d.photo_url});
+      var info=mk('div','dinfo'); info.appendChild(mk('strong','',p.full_name||'Driver'));
+      info.appendChild(mk('span','dl',prettyPhone(p.phone)+'. '+d.plate+', '+d.colour+' '+d.car));
+      info.appendChild(mk('span','vs '+(d.verified?'ok':'wait'),d.verified?'Verified':'Under verification'));
+      top.appendChild(pic); top.appendChild(info); c.appendChild(top);
+      var row=mk('div','btns'), see=mk('button','go ghost',di?'See ID photo':'No ID photo yet'), ver=mk('button','go',d.verified?'Remove verification':'Verify');
+      see.type=ver.type='button'; see.disabled=!di;
+      see.onclick=function(){ act(see,async function(){ var r=await sb.storage.from('ids').createSignedUrl(di.photo_path,600); if(r.error) throw r.error; $('idImg').src=r.data.signedUrl; $('idWho').textContent=(p.full_name||'')+', '+d.plate; $('dIdView').showModal(); }); };
+      ver.onclick=function(){ act(ver,async function(){ await q(sb.rpc('set_driver_verified',{p_driver:d.id,p_verified:!d.verified})); toast(d.verified?'Verification removed.':'Driver verified.'); await loadAdmin(); }); };
+      row.appendChild(see); row.appendChild(ver); c.appendChild(row); list.appendChild(c);
+    });
+  }
+  $('miAdmin').addEventListener('click',function(){ $('dAdmin').showModal(); act(null,loadAdmin); });
+  $('adAll').addEventListener('change',function(){ A.all=this.checked; act(null,loadAdmin); });
+
+  // ---------------- adverts ----------------
+  var seenAds={};
+  async function loadAd(){
+    var aside=$('adStrip'); if(AD_ICON===null) AD_ICON=$('adImg').innerHTML;
+    try{
+      var ads=await q(sb.from('ads').select('*'));
+      ads=ads.filter(function(a){ return (a.show_to||[]).indexOf(role)>-1; });
+      if(!ads.length){ adPlaceholder(); return; }
+      var a=ads[Math.floor(Math.random()*ads.length)];
+      $('adTitle').textContent=a.title; $('adBody').textContent=a.body||'';
+      var im=$('adImg'); im.textContent='';
+      if(a.image_url){ var i=document.createElement('img'); i.src=a.image_url; i.alt=''; im.appendChild(i); }
+      aside.onclick=a.link?function(){ sb.rpc('ad_event',{p_ad:a.id,p_kind:'tap'}); window.open(a.link,'_blank','noopener'); }:null;
+      aside.style.cursor=a.link?'pointer':'default'; aside.hidden=false;
+      if(!seenAds[a.id]){ seenAds[a.id]=1; sb.rpc('ad_event',{p_ad:a.id,p_kind:'view'}); }
+    }catch(e){ adPlaceholder(); }
+  }
+  var AD_ICON=null;
+  function adPlaceholder(){
+    var aside=$('adStrip'); if(AD_ICON===null) AD_ICON=$('adImg').innerHTML;
+    $('adImg').innerHTML=AD_ICON; $('adTitle').textContent='Advertise your business here'; $('adBody').textContent='Reach passengers and drivers across Mutoko.';
+    aside.onclick=null; aside.style.cursor='default'; aside.hidden=false;
+  }
+
+  // ---------------- log out ----------------
+  function askLogout(){ $('dOut').showModal(); }
+  $('out').addEventListener('click',askLogout);
+  $('signout').addEventListener('click',askLogout);
+  $('outYes').addEventListener('click',function(){
+    var b=this;
+    act(b,async function(){
+      if(me.driver&&me.driver.online){ try{ await q(sb.from('drivers').update({online:false}).eq('id',me.id)); }catch(e){} }
+      stopLive(); await sb.auth.signOut();
+      ['td-role','td-seen-ride','td-done-trip','td-v-prompted'].forEach(function(k){ ls(k,null); });
+      me={id:null,profile:null,driver:null,fleet:null,idPath:null,idThumb:null,admin:false}; role='';
+      $('dOut').close(); tel.value=''; lname.value=''; agree.checked=false; update(); show('form');
+    });
+  });
+
+  // ---------------- passenger map + places (unchanged look) ----------------
+  function searchMap(on){
+    var m=$('pmap'), w=$('pworld');
+    if(on){ m.classList.add('radar','zoom'); return; }
+    w.style.transition='none'; m.classList.remove('radar','zoom'); void w.getBoundingClientRect(); w.style.transition='';
+  }
+  var PLACES=[{n:'Mutoko Centre',x:150,y:130},{n:'Mutoko District Hospital',x:230,y:90},{n:'Mutoko High School',x:80,y:190},{n:'Mutoko Central High School',x:110,y:150},{n:'Mutoko Bus Terminus',x:190,y:170},{n:'Mutoko Police Station',x:120,y:80},{n:'Mutoko Council Offices',x:250,y:210},{n:'Greatfish Academy',x:270,y:150},{n:'Nyamakwere Lodges',x:170,y:60},{n:'Mitambo Adventure Park',x:200,y:30},{n:'Suskwe Resort',x:290,y:110},{n:'Ruchera resort',x:290,y:250},{n:'Mutoko Airport',x:230,y:280},{n:'Gohori',x:30,y:200},{n:'EMASEM Amusement Park',x:160,y:100},{n:'Mutoko Ruins',x:260,y:40}];
+  var sel={from:'My current location',to:null}, pickFor='', pin=null, NS='http://www.w3.org/2000/svg';
+  function listFor(w){ return $(w==='from'?'sgFrom':'sgTo'); }
+  function setPlace(w,name){ sel[w]=name; $(w).value=name; listFor(w).textContent=''; $('rerr').textContent=''; }
+  function suggest(w){
+    var q2=$(w).value.trim().toLowerCase(), ul=listFor(w), li, b;
+    ul.textContent=''; sel[w]=null;
+    if(q2.length<2) return;
+    var hits=PLACES.filter(function(p){ return p.n.toLowerCase().indexOf(q2)>-1; }).slice(0,5);
+    hits.forEach(function(p){ li=mk('li'); b=mk('button','pl',p.n); b.type='button'; b.onclick=function(){ setPlace(w,p.n); }; li.appendChild(b); ul.appendChild(li); });
+    if(!hits.length){
+      li=mk('li','none','That place isn’t saved on the map. Please select it on the map.');
+      b=mk('button','mini','Choose on map'); b.type='button'; b.onclick=function(){ openMap(w); };
+      li.appendChild(b); ul.appendChild(li);
+    }
+  }
+  ['from','to'].forEach(function(w){ $(w).addEventListener('input',function(){ $('rerr').textContent=''; suggest(w); }); });
+  PLACES.forEach(function(p){ var c=document.createElementNS(NS,'circle'); c.setAttribute('cx',p.x); c.setAttribute('cy',p.y); c.setAttribute('r',5); c.setAttribute('fill','var(--muted)'); $('pdots').appendChild(c); });
+  function openMap(w){ pickFor=w; pin=null; $('mTitle').textContent=w==='from'?'Choose pickup point':'Choose destination'; $('ppin').style.display='none'; $('mOk').disabled=true; $('mHint').textContent='Tap the map to drop a pin.'; listFor(w).textContent=''; $('mdlg').showModal(); }
+  $('mFrom').addEventListener('click',function(){ openMap('from'); });
+  $('mTo').addEventListener('click',function(){ openMap('to'); });
+  $('psvg').addEventListener('click',function(e){
+    var r=this.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*320, y=(e.clientY-r.top)/r.height*300, near=null, best=24;
+    PLACES.forEach(function(p){ var d=Math.hypot(p.x-x,p.y-y); if(d<best){ best=d; near=p; } });
+    pin={x:near?near.x:x,y:near?near.y:y,name:near?near.n:'Pinned on map'};
+    $('ppin').setAttribute('transform','translate('+pin.x+' '+pin.y+')'); $('ppin').style.display='block';
+    $('mHint').textContent=near?near.n:'Pin dropped on the map.'; $('mOk').disabled=false;
+  });
+  function layer(sat){ $('mdlg').classList.toggle('sat',sat); $('mMap').setAttribute('aria-pressed',String(!sat)); $('mSat').setAttribute('aria-pressed',String(sat)); }
+  $('mMap').addEventListener('click',function(){ layer(false); });
+  $('mSat').addEventListener('click',function(){ layer(true); });
+  $('mOk').addEventListener('click',function(){ if(pin) setPlace(pickFor,pin.name); $('mdlg').close(); });
+  $('mCancel').addEventListener('click',function(){ $('mdlg').close(); });
+
+  // ---------------- terms, privacy, light/dark ----------------
+  $('open').addEventListener('click',function(){ $('dlg').showModal(); });
+  $('close').addEventListener('click',function(){ $('dlg').close(); });
+  $('openp').addEventListener('click',function(){ $('pdlg').showModal(); });
+  $('pclose').addEventListener('click',function(){ $('pdlg').close(); });
+  function setMode(m){
+    document.documentElement.classList.toggle('dark',m==='dark'); ls('td-mode',m);
+    each('.mode',function(b){ b.setAttribute('aria-label',m==='dark'?'Dark mode on. Switch to light mode':'Light mode on. Switch to dark mode'); });
+  }
+  each('.mode',function(b){ b.addEventListener('click',function(){ setMode(document.documentElement.classList.contains('dark')?'light':'dark'); }); });
+  setMode(document.documentElement.classList.contains('dark')?'dark':'light');
+
+  // ---------------- start up: come back to where you were ----------------
+  (async function boot(){
+    try{
+      var s=(await sb.auth.getSession()).data.session;
+      if(s){
+        await loadMe(s.user.id);
+        if(me.profile){
+          var last=ls('td-role');
+          if(last&&canEnter(last)) goApp(last); else showRoles();
+          return;
+        }
+      }
+    }catch(e){ toast(friendly(e),true); }
+    show('form');
+  })();
+  sb.auth.onAuthStateChange(function(ev){ if(ev==='SIGNED_OUT'){ stopLive(); } });
+})();
+
+</script>
+</body>
+</html>
