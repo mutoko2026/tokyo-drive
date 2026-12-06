@@ -535,6 +535,7 @@ html.dark #offline{background:#0B1424}
 #blocked{position:fixed;inset:0;z-index:950;overflow-y:auto;background:var(--bg);color:var(--ink)}
 .adrow.isblocked{opacity:.75;border:2px solid #DC2626}.adrow .bad{color:#DC2626;font-weight:700}
 .go.danger{background:#DC2626;color:#fff;margin-top:8px}
+.otpin{font-size:28px;letter-spacing:.5em;text-align:center;font-weight:800}
 /* tips */
 .tipbox{display:flex;gap:12px;align-items:flex-start;margin:12px 0 0;padding:12px 14px;border-radius:16px;background:var(--tint);border:1px solid var(--line);cursor:pointer}
 .tipico{flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#F5B400,#F59E0B);display:grid;place-items:center;color:#fff}
@@ -1200,6 +1201,15 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <div id="ddaBody"></div>
   <button class="go ghost" data-close type="button">Close</button>
 </dialog>
+<dialog id="dOtp" class="sheet">
+  <h3>Enter your code</h3>
+  <p style="margin:0 0 12px">We sent a 6-digit code by SMS to <strong id="otpTo"></strong>.</p>
+  <input class="txt otpin" id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" aria-label="6-digit code">
+  <div class="err" id="otpErr" role="alert"></div>
+  <button class="go" id="otpGo" type="button">Confirm</button>
+  <button class="go ghost" id="otpResend" type="button" disabled>Send the code again in 60s</button>
+  <p style="margin:10px 0 0"><button class="out" id="otpBack" type="button">Use a different number</button></p>
+</dialog>
 <dialog id="dPeople" class="sheet">
   <h3>People <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
   <div class="pills" id="peTabs"><button type="button" data-t="drivers" id="peTabD" aria-pressed="true">Drivers</button><button type="button" data-t="passengers" id="peTabP" aria-pressed="false">Passengers</button><button type="button" data-t="fleets" id="peTabF" aria-pressed="false">Fleet managers</button></div>
@@ -1565,6 +1575,51 @@ function tdStart(){
   function canEnter(r){ return r==='passenger'||(r==='driver'&&!!me.driver)||(r==='fleet manager'&&!!me.fleet); }
   function showRoles(){ show('done'); }
 
+  // ---------------- phone codes (OTP) ----------------
+  var OTP={phone:null,type:null,name:null,timer:null,left:0};
+  function otpTick(){
+    clearInterval(OTP.timer); OTP.left=60; $('otpResend').disabled=true;
+    OTP.timer=setInterval(function(){ OTP.left--; $('otpResend').textContent=OTP.left>0?'Send the code again in '+OTP.left+'s':'Send the code again'; if(OTP.left<=0){ clearInterval(OTP.timer); $('otpResend').disabled=false; } },1000);
+    $('otpResend').textContent='Send the code again in 60s';
+  }
+  async function otpSend(){
+    var r=OTP.type==='sms'?await sb.auth.signInWithOtp({phone:OTP.phone}):await sb.auth.updateUser({phone:OTP.phone});
+    if(r.error) throw r.error;
+    otpTick();
+  }
+  function otpOpen(){
+    $('otpTo').textContent=prettyPhone(OTP.phone); $('otpCode').value=''; $('otpErr').textContent='';
+    if(!$('dOtp').open) $('dOtp').showModal(); setTimeout(function(){ $('otpCode').focus(); },50);
+  }
+  async function afterVerified(){
+    var s=(await sb.auth.getSession()).data.session, uid=s.user.id;
+    var prof=await q(sb.from('profiles').select('*').eq('id',uid).maybeSingle());
+    if(!prof) await q(sb.from('profiles').insert({id:uid,full_name:OTP.name,phone:OTP.phone}));
+    else {
+      if(prof.phone!==OTP.phone) await q(sb.rpc('sync_phone'));
+      if(OTP.name&&prof.full_name!==OTP.name) await q(sb.from('profiles').update({full_name:OTP.name}).eq('id',uid));
+    }
+    await loadMe(uid);
+    var last=ls('td-role');
+    if(prof&&last&&canEnter(last)) goApp(last); else showRoles();
+  }
+  async function otpVerify(){
+    var code=$('otpCode').value.replace(/\D/g,'');
+    if(code.length!==6){ $('otpErr').textContent='Enter the 6-digit code from the SMS.'; return; }
+    $('otpGo').disabled=true; $('otpErr').textContent='';
+    try{
+      var r=await sb.auth.verifyOtp({phone:OTP.phone,token:code,type:OTP.type});
+      if(r.error) throw r.error;
+      clearInterval(OTP.timer); $('dOtp').close();
+      await afterVerified();
+    }catch(x){ $('otpErr').textContent=/invalid|expired/i.test(x.message||'')?'That code is wrong or has expired. Check the SMS or ask for a new code.':friendly(x); }
+    finally{ $('otpGo').disabled=false; }
+  }
+  $('otpCode').addEventListener('input',function(){ this.value=this.value.replace(/\D/g,'').slice(0,6); if(this.value.length===6) otpVerify(); });
+  $('otpGo').addEventListener('click',otpVerify);
+  $('otpResend').addEventListener('click',function(){ var b=this; act(b,async function(){ await otpSend(); toast('New code sent.'); }); });
+  $('otpBack').addEventListener('click',function(){ clearInterval(OTP.timer); $('dOtp').close(); update(); });
+
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var d=parse(tel.value);
@@ -1574,20 +1629,24 @@ function tdStart(){
     go.disabled=true; err.textContent='';
     (async function(){
       try{
-        var s=(await sb.auth.getSession()).data.session;
-        if(!s){ var r=await sb.auth.signInAnonymously(); if(r.error) throw r.error; s=r.data.session; }
-        var uid=s.user.id;
-        var prof=await q(sb.from('profiles').select('*').eq('id',uid).maybeSingle());
-        if(prof && prof.phone!==phone){
-          // a different person on this phone: start a fresh account for them
-          await sb.auth.signOut();
-          var r2=await sb.auth.signInAnonymously(); if(r2.error) throw r2.error;
-          uid=r2.data.session.user.id; prof=null;
+        var s=(await sb.auth.getSession()).data.session, u=s&&s.user;
+        OTP.phone=phone; OTP.name=name;
+        if(u&&u.phone&&'+'+String(u.phone).replace(/\D/g,'')===phone&&!u.is_anonymous){ OTP.name=name; await afterVerified(); return; }
+        var prof=u?await q(sb.from('profiles').select('phone').eq('id',u.id).maybeSingle()):null;
+        if(u&&u.is_anonymous&&prof&&prof.phone===phone){
+          // an account from before codes: confirm the number and keep everything
+          OTP.type='phone_change';
+          try{ await otpSend(); }
+          catch(x){
+            if(!/already|registered|exists/i.test(x.message||'')) throw x;
+            // this number was already confirmed on another account: sign in to that one
+            await sb.auth.signOut(); OTP.type='sms'; await otpSend();
+          }
+        } else {
+          if(u) await sb.auth.signOut();
+          OTP.type='sms'; await otpSend();
         }
-        if(!prof) await q(sb.from('profiles').insert({id:uid,full_name:name,phone:phone}));
-        else if(prof.full_name!==name) await q(sb.from('profiles').update({full_name:name}).eq('id',uid));
-        await loadMe(uid);
-        showRoles();
+        otpOpen();
       }catch(x){ err.textContent=friendly(x); }
       finally{ update(); }
     })();
@@ -3334,6 +3393,13 @@ function tdStart(){
       var s=(await sb.auth.getSession()).data.session;
       if(s){
         await loadMe(s.user.id);
+        if(me.profile&&(s.user.is_anonymous||!s.user.phone)){
+          // made before phone codes: confirm the number once to keep the account
+          lname.value=me.profile.full_name; tel.value=me.profile.phone.replace('+263','0'); agree.checked=true; update();
+          show('form'); hideSplash(250);
+          err.textContent='Tap Continue to confirm your number with a code. You keep your account.';
+          return;
+        }
         if(me.profile){
           var last=ls('td-role');
           if(last&&canEnter(last)) goApp(last); else showRoles();
