@@ -611,10 +611,9 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     <h2>Request a ride by SMS</h2>
     <p class="demo">No data? Your request goes as a normal SMS. A driver will call you on this phone.</p>
     <label class="f" for="oFrom">Pickup point</label>
-    <input class="txt" id="oFrom" type="text" maxlength="60" list="oPlaces" placeholder="e.g. Shaaz shops" autocomplete="off">
+    <input class="txt" id="oFrom" type="text" maxlength="60"  placeholder="e.g. Shaaz shops" autocomplete="off">
     <label class="f" for="oTo">Where to?</label>
-    <input class="txt" id="oTo" type="text" maxlength="60" list="oPlaces" placeholder="e.g. Mutoko Centre" autocomplete="off">
-    <datalist id="oPlaces"></datalist>
+    <input class="txt" id="oTo" type="text" maxlength="60"  placeholder="e.g. Mutoko Centre" autocomplete="off">
     <div class="grow">
       <div><label class="f" for="oPeople">People</label><input class="txt" id="oPeople" type="text" inputmode="numeric" value="1" maxlength="1"></div>
       <div><label class="f" for="oName">Your name</label><input class="txt" id="oName" type="text" maxlength="40"></div>
@@ -623,7 +622,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     <div class="tog" id="oPay"><button type="button" data-pay="Cash" aria-pressed="true">Cash</button><button type="button" data-pay="EcoCash" aria-pressed="false">EcoCash</button></div>
     <div class="err" id="oErr" role="alert"></div>
     <button class="go" id="oSend" type="button">Call for drivers by SMS</button>
-    <p class="hint" id="oNote">Normal SMS rates apply. The SMS goes to Tokyo Drive on <span id="oNum"></span>.</p>
+    <p class="hint" id="oNote">Normal SMS rates apply. The SMS is sent to Tokyo Drive.</p>
     <button class="go ghost" id="oRetry" type="button">Try again with data</button>
     <p style="margin:10px 0 0"><button class="out" id="oBack" type="button" hidden>Back to the app</button></p>
   </div>
@@ -764,7 +763,6 @@ setTimeout(function(){ hideSplash(0); }, 25000);
         <label for="agree">I agree to the <button type="button" id="open">Terms and Conditions</button> and <button type="button" id="openp">Privacy Policy</button></label>
       </div>
       <button class="go" id="go" type="submit" disabled><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" stroke="#5EEAD4" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Continue</button>
-      <p class="smslink"><button class="out" type="button" data-offline>No data? Request a ride by SMS</button></p>
     </div>
    </div>
   </form>
@@ -2476,7 +2474,7 @@ function tdStart(){
     if(!a){
       el.classList.add('addef');
       var ic=mk('span','adimg wa'); ic.innerHTML=WAICO; el.appendChild(ic);
-      var tx=mk('div'); tx.appendChild(mk('strong','','Your ad could be here')); tx.appendChild(mk('span','t','Tap to ask about advert packages on WhatsApp.')); el.appendChild(tx);
+      var tx=mk('div'); tx.appendChild(mk('strong','','Your ad could be here')); tx.appendChild(mk('span','t','Tap to ask about advertising packages.')); el.appendChild(tx);
       el.appendChild(mk('span','tagad','Ad'));
       el.onclick=function(){ window.open('https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(ADMIN_WA_TEXT),'_blank','noopener'); };
       return el;
@@ -3180,9 +3178,8 @@ function tdStart(){
   var SMS_DEFAULT='+263786863280', OF={pay:'Cash'};
   function smsNumber(){ return ls('td-sms-number')||SMS_DEFAULT; }
   function isNetErr(e){ var m=String(e&&e.message||e||''); return !navigator.onLine||/Failed to fetch|NetworkError|Load failed|network|ERR_INTERNET|timed out/i.test(m); }
-  (function(){ var dl=$('oPlaces'); PLACES.forEach(function(p){ var o=document.createElement('option'); o.value=p.n; dl.appendChild(o); }); })();
   function showOffline(canGoBack){
-    $('oNum').textContent=prettyPhone(smsNumber()); $('oErr').textContent='';
+    $('oErr').textContent='';
     if(!$('oName').value) $('oName').value=ls('td-name')||'';
     $('oBack').hidden=!canGoBack; $('offline').hidden=false; window.scrollTo(0,0);
   }
@@ -3271,7 +3268,7 @@ function tdStart(){
   function startBeat(){ clearInterval(HB.t); beat(); HB.t=setInterval(beat,60000); }
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&me.id) beat(); });
   function showBlocked(){
-    stopLive(); clearInterval(HB.t); shareOff();
+    stopLive(); clearInterval(HB.t); shareOff(); ls('td-signed',null);
     $('blocked').hidden=false;
   }
 
