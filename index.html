@@ -133,7 +133,7 @@ h3{font-weight:900;font-size:1.15rem;margin:22px 0 10px}
 .tog button{flex:1;padding:9px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
 .tog button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
 .pick{border:2px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px}
-.pick svg{width:100%;height:auto;display:block;touch-action:manipulation;cursor:crosshair}
+#psvg{width:100%;height:auto;display:block;touch-action:manipulation;cursor:crosshair}
 #pbg{fill:var(--bg)}
 .rd{fill:none;stroke:var(--line)}
 #mdlg.sat #pbg{fill:#34452e}
@@ -502,7 +502,9 @@ dialog.legal h4{margin:14px 0 4px;font-size:15px}dialog.legal p,dialog.legal li{
 /* live map */
 .tmap{position:relative;height:190px;border-radius:16px;overflow:hidden;background:var(--tint);border:1px solid var(--line);margin:12px 0 4px;color:var(--ink);cursor:pointer}
 .tmap.g{height:270px;cursor:default}
-.tmap svg{display:block;width:100%;height:100%}
+.tmap>svg{display:block;width:100%;height:100%}
+.leaflet-container svg{max-width:none}.leaflet-attribution-flag{display:none!important}
+.mtabs{margin:0 0 10px}
 .tmap .ln{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .tmap .ln.pick{stroke:#0EA5E9}.tmap .ln.dest{stroke:#14B8A6}.tmap .ln.done{stroke:#94A3B8}.tmap .ln.faded{stroke-opacity:.45;stroke-dasharray:2 9}
 .tmap .mk-pick{fill:#fff;stroke:#0EA5E9;stroke-width:4}.tmap .mk-dest{color:#0F766E}.tmap .mk-me{fill:#2563EB;stroke:#fff;stroke-width:3}
@@ -513,7 +515,7 @@ dialog.legal h4{margin:14px 0 4px;font-size:15px}dialog.legal p,dialog.legal li{
 .mapinfo{margin:0 0 10px;font-weight:700;font-size:14.5px}
 .gmk{background:none;border:0}
 .gmk.car{border-radius:50%;background:#0B1424;border:2px solid #fff;color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.35);box-sizing:border-box}.gmk.car svg{width:18px;height:18px}
-.gmk.pick{border-radius:50%;background:#fff;border:4px solid #0EA5E9;box-sizing:border-box}
+.gmk.mpick{border-radius:50%;background:#fff;border:4px solid #0EA5E9;box-sizing:border-box}
 .gmk.me{border-radius:50%;background:#2563EB;border:3px solid #fff;box-shadow:0 0 0 6px rgba(37,99,235,.25);box-sizing:border-box}
 .gmk.dest{color:#0F766E}.gmk.dest svg{width:28px;height:28px}
 .gmk.pin::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--red);transform:translate(0,-60%) rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);box-sizing:border-box}
@@ -985,7 +987,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
         <div><svg viewBox="0 0 24 24" aria-hidden="true" id="a3i"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z" fill="currentColor"/></svg><strong id="a3">0</strong><span id="a3l">Cancelled</span></div>
       </div>
       <div class="card menu">
-        <button type="button" class="mi" id="miMapKey" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg><span><strong>Map settings</strong><span>Admin: street map key</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" id="miMapKey" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg><span><strong>Map settings</strong><span id="miMapKeyS">Admin: street map key and credits</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miAdmin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10v-6z" fill="currentColor"/><path d="M8.5 12l2.4 2.4L15.8 9.5" stroke="var(--card)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Manage drivers</strong><span>Admin: verify, premium, ratings</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miAds" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Adverts and tips</strong><span>Admin: picture adverts, premium rings, tips</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" data-sheet="dInfo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span><strong>Personal information</strong><span>Name and phone number</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1156,6 +1158,9 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <div class="err" id="mkErr" role="alert"></div>
   <p class="hint" id="mkNote"></p>
   <button class="go" id="mkSave" type="button">Save key</button>
+  <div class="sl">Credits used</div>
+  <div id="mkUse"></div>
+  <p class="hint">Counted by the app: each map tile is a quarter credit, each place search or name lookup 1, each route 1. Geoapify gives 3,000 a day and the count restarts at 02:00 Zimbabwe time. If the app reaches 2,850, it switches back to the simple map until the next day. Your Geoapify dashboard has the exact figure.</p>
   <button class="go ghost" data-close type="button">Close</button>
 </dialog>
 <dialog id="dAds" class="sheet">
@@ -1251,7 +1256,8 @@ setTimeout(function(){ hideSplash(0); }, 25000);
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <dialog id="mdlg">
-  <h3 id="mTitle" style="margin-top:0">Choose on map</h3>
+  <h3 id="mTitle" style="margin-top:0">Choose on the map</h3>
+  <div class="tog mtabs" id="mTabs"><button type="button" data-w="from" aria-pressed="true">Pickup</button><button type="button" data-w="to" aria-pressed="false">Destination</button></div>
   <div class="tog" hidden>
     <button type="button" id="mMap" aria-pressed="true">Map</button>
     <button type="button" id="mSat" aria-pressed="false">Satellite</button>
@@ -1268,7 +1274,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     </svg>
   </div>
   <p class="demo" id="mHint">Tap the map to drop a pin.</p>
-  <p style="margin:0 0 10px"><button class="out" id="mDetail" type="button">Open the street map</button></p>
+  <p style="margin:0 0 10px" hidden><button class="out" id="mDetail" type="button">Open the street map</button></p>
   <button class="go" id="mOk" type="button" disabled>Confirm location</button>
   <p style="margin:12px 0 0"><button class="out" id="mCancel" type="button">Cancel</button></p>
 </dialog>
@@ -2201,7 +2207,7 @@ function tdStart(){
       $('a3').textContent=s.cancelled_count||0; $('a3l').textContent='Cancelled';
     }
     $('miPay').hidden=r==='fleet manager'; $('miPrefs').hidden=r==='fleet manager'; $('vEdit').hidden=r!=='driver';
-    $('miAdmin').hidden=!me.admin; $('miAds').hidden=!me.admin; $('miMapKey').hidden=!me.admin;
+    $('miAdmin').hidden=!me.admin; $('miAds').hidden=!me.admin; $('miMapKey').hidden=!me.admin; if(me.admin) creditsToday(true).then(function(u){ $('miMapKeyS').textContent='Credits left today: '+Math.max(0,Math.floor(DAILY-u)); }).catch(function(){});
     $('payPass').hidden=r!=='passenger'; $('payDrv').hidden=r!=='driver';
     $('prefPass').hidden=r!=='passenger'; $('prefDrv').hidden=r!=='driver';
     if(d){ $('accCash').checked=!!d.accepts_cash; $('accEco').checked=!!d.accepts_ecocash; }
@@ -2747,7 +2753,7 @@ function tdStart(){
   }
   ['from','to'].forEach(function(w){ $(w).addEventListener('input',function(){ $('rerr').textContent=''; selPt[w]=null; suggest(w); }); });
   PLACES.forEach(function(p){ var c=document.createElementNS(NS,'circle'); c.setAttribute('cx',p.x); c.setAttribute('cy',p.y); c.setAttribute('r',5); c.setAttribute('fill','var(--muted)'); $('pdots').appendChild(c); });
-  function openMap(w){ pickerReset(); pickFor=w; pin=null; $('mTitle').textContent=w==='from'?'Choose pickup point':'Choose destination'; $('ppin').style.display='none'; $('mOk').disabled=true; $('mHint').textContent='Tap the map to drop a pin.'; listFor(w).textContent=''; $('mdlg').showModal(); }
+  function openMap(w){ pickerReset(); listFor(w).textContent=''; $('mdlg').showModal(); pickTab(w); gKey().then(function(k){ if(k) pickerStreet(); }); }
   $('mFrom').addEventListener('click',function(){ openMap('from'); });
   $('mTo').addEventListener('click',function(){ openMap('to'); });
   $('psvg').addEventListener('click',function(e){
@@ -2763,11 +2769,13 @@ function tdStart(){
   $('mDetail').addEventListener('click',function(){ pickerStreet(); });
   $('psvg').addEventListener('touchstart',function(e){ if(e.touches.length>1) pickerStreet(); },{passive:true});
   $('mOk').addEventListener('click',function(){
-    if(GP.pt){ setPlace(pickFor,GP.name||'Pinned on the map'); selPt[pickFor]=GP.pt; }
-    else if(pin){ setPlace(pickFor,pin.name); selPt[pickFor]=null; }
-    $('mdlg').close();
+    var w=pickFor;
+    if(GP.street&&GP.pts[w]){ setPlace(w,GP.names[w]||'Pinned on the map'); selPt[w]=GP.pts[w]; }
+    else if(pin){ setPlace(w,pin.name); selPt[w]=null; }
+    if(w==='from'&&!sel.to){ pickTab('to'); toast('Pickup set. Now tap where you’re going.'); return; }
+    $('mdlg').close(); pickerReset();
   });
-  $('mCancel').addEventListener('click',function(){ $('mdlg').close(); });
+  $('mCancel').addEventListener('click',function(){ $('mdlg').close(); pickerReset(); });
 
   // ======================= LIVE MAP =======================
   // A free drawing shows first. The street map (Geoapify + OpenStreetMap) loads only when someone pinches or taps the map.
@@ -2779,9 +2787,28 @@ function tdStart(){
     try{ var r=await q(sb.from('app_settings').select('value').eq('key','map_key')); GM.key=(r[0]&&r[0].value)||null; GM.keyLoaded=true; }catch(e){ GM.key=null; }
     return GM.key;
   }
+  // count what the street map uses, so the admin can see credits left today
+  var USE={t:0,l:0,r:0,timer:null}, CAP={at:0,used:0};
+  var DAILY=3000;
+  function useAdd(k){ USE[k]++; if(!USE.timer) USE.timer=setTimeout(useFlush,20000); }
+  function useFlush(){
+    clearTimeout(USE.timer); USE.timer=null;
+    if(!USE.t&&!USE.l&&!USE.r) return;
+    var t=USE.t,l=USE.l,r=USE.r; USE.t=USE.l=USE.r=0;
+    sb.rpc('add_map_usage',{p_tiles:t,p_lookups:l,p_routes:r}).then(function(){},function(){});
+    CAP.used+=t/4+l+r;
+  }
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') useFlush(); });
+  async function creditsToday(force){
+    if(!force&&Date.now()-CAP.at<5*60000) return CAP.used;
+    try{ var d=new Date().toISOString().slice(0,10), r=await q(sb.from('map_usage').select('*').eq('day',d)); var x=r[0]; CAP.used=x?x.tiles/4+x.lookups+x.routes:0; CAP.at=Date.now(); }catch(e){}
+    return CAP.used;
+  }
+  async function mapAllowed(){ if(!(await gKey())) return false; return (await creditsToday())<DAILY*0.95; }
   function withTimeout(p,ms){ return Promise.race([p,new Promise(function(res){ setTimeout(function(){ res(null); },ms); })]); }
   async function lLoad(){
     var key=await gKey(); if(!key) return null;
+    if(!(await mapAllowed())){ toast('The street map has used today’s free allowance. It comes back tomorrow; the simple map still works.',true); return null; }
     if(!GM.p) GM.p=new Promise(function(res,rej){
       if(window.L&&L.map) return res();
       var css=document.createElement('link'); css.rel='stylesheet'; css.href=LEAFLET_CSS; document.head.appendChild(css);
@@ -2795,10 +2822,12 @@ function tdStart(){
   function tiles(Lx,map){
     var k=encodeURIComponent(GM.key), hi=(window.devicePixelRatio||1)>1.5?'@2x':'';
     Lx.tileLayer('https://maps.geoapify.com/v1/tile/osm-bright/{z}/{x}/{y}'+hi+'.png?apiKey='+k,{maxZoom:20,
-      attribution:'Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener">Geoapify</a> | © OpenMapTiles © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
+      attribution:'Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener">Geoapify</a> | © OpenMapTiles © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).on('tileload',function(){ useAdd('t'); }).addTo(map);
+    if(map.attributionControl) map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
   }
   async function gapi(path){
-    var key=await gKey(); if(!key) return null;
+    var key=await gKey(); if(!key||!(await mapAllowed())) return null;
+    useAdd(path.indexOf('routing')===0?'r':'l');
     var r=await fetch('https://api.geoapify.com/v1/'+path+(path.indexOf('?')>-1?'&':'?')+'apiKey='+encodeURIComponent(key));
     if(r.status===401||r.status===403){ toast('The map key was refused. An admin can check it under Profile, Map settings.',true); return null; }
     if(!r.ok) return null; return r.json();
@@ -2931,7 +2960,7 @@ function tdStart(){
         else { sline('destDone',g.dest,0,g.dest.length-1,'done'); sline('dest',null,0,0,'dest'); }
       }
       sline('pickDone',P?g.pick:null,0,g.ip,'done'); sline('pick',P?g.pick:null,g.ip,P?g.pick.length-1:0,'pick');
-      smark('pick',d.pick,'pick','',18); smark('dest',d.dest,'dest',FLAG,28);
+      smark('pick',d.pick,'mpick','',18); smark('dest',d.dest,'dest',FLAG,28);
       smark('pass',d.pass&&!(d.stage==='started'&&d.driver)?d.pass:null,'me','',16); smark('car',d.driver,'car',CAR,30);
       var key=d.stage+(g.pick?1:0)+(g.dest?1:0);
       if(st.fitted!==key){
@@ -2995,38 +3024,74 @@ function tdStart(){
     tm.set({side:side,stage:r.status,driver:drv,pass:pas,pick:pick,dest:dest,rPick:r.route_pick,rDest:r.route_dest});
   }
 
-  // ---------------- map picker: street map ----------------
-  var selPt={from:null,to:null}, GP={map:null,pin:null,pt:null};
+  // ---------------- map picker: street map with pickup / destination tabs ----------------
+  var selPt={from:null,to:null}, GP={map:null,L:null,pts:{from:null,to:null},names:{from:null,to:null},marks:{},street:false};
+  function pickTab(w){
+    pickFor=w;
+    each('#mTabs button',function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-w')===w)); });
+    $('mOk').textContent=w==='from'?'Confirm pickup':'Confirm destination';
+    if(GP.street){
+      $('mOk').disabled=!GP.pts[w];
+      $('mHint').textContent=GP.pts[w]?GP.names[w]||'Pinned on the map':(w==='from'?'Tap where you’ll be picked up.':'Tap where you’re going.');
+      if(GP.pts[w]) GP.map.panTo([GP.pts[w].lat,GP.pts[w].lng]);
+    } else { pin=null; $('ppin').style.display='none'; $('mOk').disabled=true; $('mHint').textContent='Tap the map to drop a pin.'; }
+  }
+  function pickMark(w){
+    var p=GP.pts[w], m=GP.marks[w]; if(!p) return;
+    if(!m) GP.marks[w]=GP.L.marker([p.lat,p.lng],{icon:w==='from'?icon(GP.L,'mpick','',20):icon(GP.L,'dest',FLAG,28),interactive:false}).addTo(GP.map);
+    else m.setLatLng([p.lat,p.lng]);
+  }
   async function pickerStreet(){
     if(GP.loading||GP.map) return; GP.loading=true;
     try{
-      var Lx=await lLoad(); if(!Lx){ toast('The street map isn’t switched on yet.',true); return; }
+      var Lx=await lLoad(); if(!Lx) return;
+      GP.L=Lx; GP.street=true;
       var box=$('mdlg').querySelector('.pick');
       box.classList.add('g'); $('psvg').style.display='none';
-      var div=$('gpick'); if(!div){ div=mk('div','tmg'); div.id='gpick'; box.appendChild(div); }
-      div.style.display='block';
-      var start=selPt[pickFor]||SHARE.me||MUTOKO;
+      var div=mk('div','tmg'); div.id='gpick'; box.appendChild(div);
+      ['from','to'].forEach(function(w){ GP.pts[w]=selPt[w]; GP.names[w]=selPt[w]?sel[w]:null; });
+      var start=GP.pts[pickFor]||GP.pts.from||SHARE.me||MUTOKO;
       GP.map=Lx.map(div,{zoomControl:true}).setView([start.lat,start.lng],16); tiles(Lx,GP.map);
+      ['from','to'].forEach(pickMark);
+      if(!GP.pts[pickFor]&&pickFor==='from'){ myPos().then(function(p){ if(p&&GP.map&&!GP.pts.from) GP.map.setView([p.lat,p.lng],17); }); }
       GP.map.on('click',async function(e){
-        GP.pt={lat:e.latlng.lat,lng:e.latlng.lng};
-        if(!GP.pin) GP.pin=Lx.marker(e.latlng,{icon:icon(Lx,'pin','',22),interactive:false}).addTo(GP.map); else GP.pin.setLatLng(e.latlng);
+        var w=pickFor; GP.pts[w]={lat:e.latlng.lat,lng:e.latlng.lng}; GP.names[w]=null; pickMark(w);
         $('mHint').textContent='Pin dropped. Finding the place name…'; $('mOk').disabled=false;
-        var nm=await withTimeout(placeName(GP.pt),5000); GP.name=nm||'Pinned on the map'; $('mHint').textContent=GP.name;
+        var nm=await withTimeout(placeName(GP.pts[w]),5000); GP.names[w]=nm||'Pinned on the map';
+        if(pickFor===w) $('mHint').textContent=GP.names[w];
       });
-      $('mHint').textContent='Tap the map to drop a pin. Pinch to zoom.'; $('mDetail').hidden=true;
+      pickTab(pickFor);
     }catch(e){ toast(friendly(e),true); }
     finally{ GP.loading=false; }
   }
   function pickerReset(){
     var box=$('mdlg').querySelector('.pick'); box.classList.remove('g'); $('psvg').style.display='';
     if(GP.map){ GP.map.remove(); } var d=$('gpick'); if(d){ d.parentNode.removeChild(d); }
-    GP.map=null; GP.pin=null; GP.pt=null; GP.name=null; $('mDetail').hidden=false;
+    GP.map=null; GP.marks={}; GP.street=false;
   }
+  each('#mTabs button',function(b){ b.addEventListener('click',function(){ pickTab(b.getAttribute('data-w')); }); });
 
   // ---------------- admin: map key ----------------
+  async function showUsage(){
+    useFlush(); await new Promise(function(r){ setTimeout(r,400); });
+    var rows=await q(sb.from('map_usage').select('*').order('day',{ascending:false}).limit(7)), box=$('mkUse'), today=new Date().toISOString().slice(0,10);
+    box.textContent='';
+    var t=rows.find(function(x){ return x.day===today; }), used=t?Math.ceil(t.tiles/4+t.lookups+t.routes):0;
+    CAP.used=used; CAP.at=Date.now();
+    var big=mk('div','estats'), a=mk('div'), b=mk('div');
+    a.appendChild(mk('strong','',String(Math.max(0,DAILY-used)))); a.appendChild(mk('span','','Credits left today'));
+    b.appendChild(mk('strong','',String(used))); b.appendChild(mk('span','','Used today (of 3,000)'));
+    big.appendChild(a); big.appendChild(b); box.appendChild(big);
+    rows.forEach(function(x){
+      if(x.day===today) return;
+      var r=mk('div','edrv'); r.appendChild(mk('span','',new Date(x.day+'T12:00:00Z').toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'})));
+      r.appendChild(mk('b','',Math.ceil(x.tiles/4+x.lookups+x.routes)+' credits')); box.appendChild(r);
+    });
+    $('miMapKeyS').textContent='Credits left today: '+Math.max(0,DAILY-used);
+  }
   $('miMapKey').addEventListener('click',function(){
     $('mkErr').textContent=''; $('mkNote').textContent='';
-    act(null,async function(){ GM.keyLoaded=false; var k=await gKey(); $('mkKey').value=k||''; $('mkNote').textContent=k?'A key is saved. The street map is on.':'No key yet. Everyone sees the simple map.'; });
+    act(null,async function(){ GM.keyLoaded=false; var k=await gKey(); $('mkKey').value=k||''; $('mkNote').textContent=k?'A key is saved. The street map is on.':'No key yet. Everyone sees the simple map.'; await showUsage(); });
     $('dMapKey').showModal();
   });
   $('mkSave').addEventListener('click',function(){
