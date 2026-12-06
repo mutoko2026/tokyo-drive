@@ -54,8 +54,21 @@ jobs:
               applicationId 'com.tokyodrive.app'
               minSdk 24
               targetSdk 34
-              versionCode 1
-              versionName '1.0'
+              versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+              versionName '1.0.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+            }
+            signingConfigs {
+              tokyo {
+                storeFile rootProject.file('tokyo.jks')
+                storePassword 'tokyodrive'
+                keyAlias 'tokyo'
+                keyPassword 'tokyodrive'
+              }
+            }
+            buildTypes {
+              debug {
+                if (rootProject.file('tokyo.jks').exists()) signingConfig signingConfigs.tokyo
+              }
             }
             compileOptions {
               sourceCompatibility JavaVersion.VERSION_17
@@ -183,6 +196,17 @@ jobs:
             }
           }
           EOF
+
+      - name: Add the Tokyo Drive signing key
+        env:
+          TD_KEYSTORE: ${{ secrets.TD_KEYSTORE }}
+        run: |
+          if [ -n "$TD_KEYSTORE" ]; then
+            echo "$TD_KEYSTORE" | tr -d ' \r\n' | base64 -d > android/tokyo.jks
+            echo "Signing with the Tokyo Drive key"
+          else
+            echo "::warning::The TD_KEYSTORE secret is missing, so this app won't install over an earlier one"
+          fi
 
       - name: Build the app
         working-directory: android
