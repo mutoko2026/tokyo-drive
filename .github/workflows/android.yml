@@ -32,6 +32,8 @@ jobs:
           curl -fsSL https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js -o android/app/src/main/assets/leaflet.js
           curl -fsSL https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css -o android/app/src/main/assets/leaflet.css
           sed -i 's#https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js#leaflet.js#; s#https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css#leaflet.css#' android/app/src/main/assets/index.html
+          # stamp the build number so the app can tell when a newer version is out
+          sed -i "s#__TD_BUILD__#${GITHUB_RUN_NUMBER}#" android/app/src/main/assets/index.html
 
           cat > android/settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
@@ -73,6 +75,14 @@ jobs:
               debug {
                 if (rootProject.file('tokyo.jks').exists()) signingConfig signingConfigs.tokyo
               }
+              release {
+                minifyEnabled false
+                if (rootProject.file('tokyo.jks').exists()) signingConfig signingConfigs.tokyo
+              }
+            }
+            lint {
+              checkReleaseBuilds false
+              abortOnError false
             }
             compileOptions {
               sourceCompatibility JavaVersion.VERSION_17
@@ -245,9 +255,9 @@ jobs:
 
       - name: Build the app
         working-directory: android
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleRelease --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: tokyo-drive-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/release/app-release.apk
