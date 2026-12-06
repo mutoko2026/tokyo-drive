@@ -6,7 +6,7 @@
 <title>Tokyo Drive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --bg:#EEF3F8; --ink:#0F172A; --muted:#5B6678; --card:#FFFFFF; --line:#CBD5E1;
@@ -1049,9 +1049,8 @@ dialog .txt{margin-bottom:10px}
   <button class="go" id="close" type="button">Close</button>
 </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
-(function(){
+function tdStart(){
   'use strict';
   // ---------------- Supabase connection ----------------
   var SB_URL='https://xyzhmjmntlnitljejqwe.supabase.co';
@@ -1921,8 +1920,20 @@ dialog .txt{margin-bottom:10px}
     show('form');
   })();
   sb.auth.onAuthStateChange(function(ev){ if(ev==='SIGNED_OUT'){ stopLive(); } });
-})();
+}
 
+
+</script>
+<script>
+(function(){
+  var ok=false;
+  function fail(){ if(ok) return; var e=document.getElementById('err'); if(e) e.textContent='Couldn\u2019t reach the app service. Check your internet connection, then refresh the page.'; }
+  var s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+  s.onload=function(){ ok=true; try{ tdStart(); }catch(x){ var e=document.getElementById('err'); if(e) e.textContent='Something went wrong starting the app: '+x.message; } };
+  s.onerror=fail; setTimeout(fail,20000);
+  document.head.appendChild(s);
+})();
 </script>
 </body>
 </html>
