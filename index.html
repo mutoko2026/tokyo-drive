@@ -521,6 +521,20 @@ dialog.legal h4{margin:14px 0 4px;font-size:15px}dialog.legal p,dialog.legal li{
 .gmk.pin::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--red);transform:translate(0,-60%) rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);box-sizing:border-box}
 .tmap .leaflet-control-attribution{font-size:9px}
 .pick.g{position:relative;height:300px}
+/* offline (SMS) mode */
+#offline{position:fixed;inset:0;z-index:900;overflow-y:auto;background:var(--bg,#F3F7F7);color:var(--ink)}
+html.dark #offline{background:#0B1424}
+.ofhead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:#0B1424;color:#fff}
+.ofhead strong{font-size:22px;font-weight:800}.ofhead b{color:#2DD4BF}
+.ofpill{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:#7F1D1D;color:#FECACA}
+.ofbody{max-width:480px;margin:0 auto;padding:18px 20px 40px}.ofbody h2{margin:6px 0 4px}
+.smslink{margin:10px 0 0;text-align:center}
+.smscard{border:2px solid #F59E0B}.smscard .k{font-size:12px;font-weight:800;color:#B45309;text-transform:uppercase;letter-spacing:.04em}
+.smscard .big{display:block;margin:4px 0}.smscard .btns{margin-top:10px}
+.smscard a.go{display:flex;align-items:center;justify-content:center;text-decoration:none}
+#blocked{position:fixed;inset:0;z-index:950;overflow-y:auto;background:var(--bg);color:var(--ink)}
+.adrow.isblocked{opacity:.75;border:2px solid #DC2626}.adrow .bad{color:#DC2626;font-weight:700}
+.go.danger{background:#DC2626;color:#fff;margin-top:8px}
 /* tips */
 .tipbox{display:flex;gap:12px;align-items:flex-start;margin:12px 0 0;padding:12px 14px;border-radius:16px;background:var(--tint);border:1px solid var(--line);cursor:pointer}
 .tipico{flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#F5B400,#F59E0B);display:grid;place-items:center;color:#fff}
@@ -579,6 +593,40 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <div class="spl-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#2DD4BF"/><path d="M8 46c14-6 30-10 50-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M26 10a9 9 0 0 1 9 9c0 7-9 16-9 16s-9-9-9-16a9 9 0 0 1 9-9z" fill="#0B1424"/><circle cx="26" cy="19" r="3.4" fill="#2DD4BF"/></svg></div>
   <div class="spl-name">Tokyo <b>Drive</b></div>
   <div class="spl-bar"><i></i></div>
+</div>
+<div id="blocked" hidden>
+  <div class="ofhead"><strong>Tokyo <b>Drive</b></strong></div>
+  <div class="ofbody">
+    <h2>Your account is blocked</h2>
+    <p>You can’t use Tokyo Drive right now. If you think this is a mistake, contact support.</p>
+    <div class="support">
+      <a href="tel:+263786863280">Call support</a>
+      <a class="wa" href="https://wa.me/263786863280?text=Hi%20Tokyo%20Drive%20support%2C%20my%20account%20is%20blocked." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</div>
+<div id="offline" hidden>
+  <div class="ofhead"><strong>Tokyo <b>Drive</b></strong><span class="ofpill">No internet</span></div>
+  <div class="ofbody">
+    <h2>Request a ride by SMS</h2>
+    <p class="demo">No data? Your request goes as a normal SMS. A driver will call you on this phone.</p>
+    <label class="f" for="oFrom">Pickup point</label>
+    <input class="txt" id="oFrom" type="text" maxlength="60" list="oPlaces" placeholder="e.g. Shaaz shops" autocomplete="off">
+    <label class="f" for="oTo">Where to?</label>
+    <input class="txt" id="oTo" type="text" maxlength="60" list="oPlaces" placeholder="e.g. Mutoko Centre" autocomplete="off">
+    <datalist id="oPlaces"></datalist>
+    <div class="grow">
+      <div><label class="f" for="oPeople">People</label><input class="txt" id="oPeople" type="text" inputmode="numeric" value="1" maxlength="1"></div>
+      <div><label class="f" for="oName">Your name</label><input class="txt" id="oName" type="text" maxlength="40"></div>
+    </div>
+    <label class="f">How will you pay?</label>
+    <div class="tog" id="oPay"><button type="button" data-pay="Cash" aria-pressed="true">Cash</button><button type="button" data-pay="EcoCash" aria-pressed="false">EcoCash</button></div>
+    <div class="err" id="oErr" role="alert"></div>
+    <button class="go" id="oSend" type="button">Call for drivers by SMS</button>
+    <p class="hint" id="oNote">Normal SMS rates apply. The SMS goes to Tokyo Drive on <span id="oNum"></span>.</p>
+    <button class="go ghost" id="oRetry" type="button">Try again with data</button>
+    <p style="margin:10px 0 0"><button class="out" id="oBack" type="button" hidden>Back to the app</button></p>
+  </div>
 </div>
 <div id="hero" aria-hidden="true">
   <svg class="lmap" viewBox="0 0 390 622.9" aria-hidden="true">
@@ -716,6 +764,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
         <label for="agree">I agree to the <button type="button" id="open">Terms and Conditions</button> and <button type="button" id="openp">Privacy Policy</button></label>
       </div>
       <button class="go" id="go" type="submit" disabled><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" stroke="#5EEAD4" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Continue</button>
+      <p class="smslink"><button class="out" type="button" data-offline>No data? Request a ride by SMS</button></p>
     </div>
    </div>
   </form>
@@ -821,6 +870,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
           </div>
           <div class="err" id="rerr" role="alert"></div>
           <button class="go big" id="find" type="button"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.6-4.3A2 2 0 0 1 8.5 5.4h7a2 2 0 0 1 1.9 1.3L19 11a2 2 0 0 1 1.5 1.9V17a1 1 0 0 1-1 1h-1v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18H8.5v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18h-1a1 1 0 0 1-1-1v-4.1A2 2 0 0 1 5 11zm2.2 0h9.6l-1.1-3.2a.6.6 0 0 0-.6-.4H8.9a.6.6 0 0 0-.6.4zM7 15.6a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zm10 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z" fill="currentColor"/></svg><span>Find a driver</span><svg class="gchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="smslink"><button class="out" type="button" data-offline>No data? Request a ride by SMS</button></p>
         </div>
         <div id="wait" class="panel" style="display:none">
           <h2>Looking for drivers</h2>
@@ -891,6 +941,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
           <p>Go online to get ride requests around Mutoko.</p>
           <button class="go big" id="dOn" type="button"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.4 6.6a8 8 0 1 0 11.2 0" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round"/></svg><span>Go online</span><svg class="gchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
+        <div id="dSms"></div>
         <div class="panel" id="d-wait" style="display:none">
           <h2>Looking for riders</h2>
           <p>You’re online. Requests will show up here.</p>
@@ -987,7 +1038,8 @@ setTimeout(function(){ hideSplash(0); }, 25000);
         <div><svg viewBox="0 0 24 24" aria-hidden="true" id="a3i"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z" fill="currentColor"/></svg><strong id="a3">0</strong><span id="a3l">Cancelled</span></div>
       </div>
       <div class="card menu">
-        <button type="button" class="mi" id="miMapKey" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg><span><strong>Map settings</strong><span id="miMapKeyS">Admin: street map key and credits</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" id="miPeople" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor"/><path d="M2.5 20c.5-3.8 3.2-6 6.5-6s6 2.2 6.5 6zM15.8 13.4c3 .2 5.2 2.2 5.7 5.6h-4.3" fill="currentColor"/></svg><span><strong>People</strong><span>Admin: who’s online, block people</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" id="miMapKey" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg><span><strong>Map and SMS settings</strong><span id="miMapKeyS">Admin: street map key and credits</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miAdmin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10v-6z" fill="currentColor"/><path d="M8.5 12l2.4 2.4L15.8 9.5" stroke="var(--card)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Manage drivers</strong><span>Admin: verify, premium, ratings</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miAds" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Adverts and tips</strong><span>Admin: picture adverts, premium rings, tips</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" data-sheet="dInfo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg><span><strong>Personal information</strong><span>Name and phone number</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1150,14 +1202,26 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <div id="ddaBody"></div>
   <button class="go ghost" data-close type="button">Close</button>
 </dialog>
+<dialog id="dPeople" class="sheet">
+  <h3>People <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <div class="pills" id="peTabs"><button type="button" data-t="drivers" id="peTabD" aria-pressed="true">Drivers</button><button type="button" data-t="passengers" id="peTabP" aria-pressed="false">Passengers</button><button type="button" data-t="fleets" id="peTabF" aria-pressed="false">Fleet managers</button></div>
+  <div class="tog" id="peMode"><button type="button" data-m="on" aria-pressed="true">Online now</button><button type="button" data-m="all" aria-pressed="false">Everyone</button></div>
+  <input class="txt" id="peSearch" type="search" placeholder="Search by name or phone" style="margin:10px 0">
+  <div id="peList"></div>
+  <button class="go ghost" id="peRefresh" type="button">Refresh</button>
+  <p class="hint">Online means the app was open in the last 2 minutes, in that role.</p>
+</dialog>
 <dialog id="dMapKey" class="sheet">
-  <h3>Map settings <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <h3>Map and SMS settings <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
   <p class="demo">Everyone sees a simple map first. The street map (Geoapify and OpenStreetMap) only loads when someone pinches or taps the map, which keeps you inside Geoapify’s free daily allowance.</p>
   <label class="f" for="mkKey">Geoapify API key</label>
   <input class="txt" id="mkKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the key from your Geoapify project">
   <div class="err" id="mkErr" role="alert"></div>
   <p class="hint" id="mkNote"></p>
-  <button class="go" id="mkSave" type="button">Save key</button>
+  <label class="f" for="mkSms">SMS number for offline requests</label>
+  <input class="txt" id="mkSms" type="tel" placeholder="+263786863280">
+  <p class="hint">Passengers without data send their request here. Phones pick up a new number the next time they open the app with data.</p>
+  <button class="go" id="mkSave" type="button">Save</button>
   <div class="sl">Credits used</div>
   <div id="mkUse"></div>
   <p class="hint">Counted by the app: each map tile is a quarter credit, each place search or name lookup 1, each route 1. Geoapify gives 3,000 a day and the count restarts at 02:00 Zimbabwe time. If the app reaches 2,850, it switches back to the simple map until the next day. Your Geoapify dashboard has the exact figure.</p>
@@ -1308,7 +1372,8 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     <li><b>Trips:</b> pickup points and destinations you type or pick on the map, times, prices offered and agreed, payment method (Cash or EcoCash), “I’ve paid” and “Payment received” taps, shared-ride details (number of people, luggage, pickup check-ins), cancellations, ratings and comments.</li>
     <li><b>Location:</b> the pickup and destination points of your trips. While a trip is under way, your phone’s location is shared with the other person on that trip so they can find you and follow the route. Sharing stops when the trip ends. Street maps, routes and place names come from Geoapify, using OpenStreetMap data.</li>
     <li><b>Adverts:</b> how many times adverts are seen and tapped (not who tapped them).</li>
-    <li><b>Technical:</b> a sign-in token stored on your phone, and basic logs kept by our hosting provider for security.</li>
+    <li><b>SMS requests:</b> if you request a ride by SMS, we keep your phone number, the name and places in your message, and the price agreed. The driver who takes the request sees your name and phone number so they can call you.</li>
+    <li><b>Technical:</b> a sign-in token stored on your phone, when you last had the app open and in which role (seen only by administrators), and basic logs kept by our hosting provider for security.</li>
   </ul>
   <p>We do not collect your EcoCash PIN, bank details or card numbers. Payments happen directly between passengers and drivers, outside the app.</p>
   <h4>2. Why we use it</h4>
@@ -1496,7 +1561,8 @@ function tdStart(){
     me.profile=r[0]; me.driver=r[1]; me.fleet=r[2]; me.admin=!!r[3];
     if(!r[4]) { me.idPath=null; me.idThumb=null; }
     else if(r[4].photo_path!==me.idPath){ me.idPath=r[4].photo_path; me.idThumb=null; }
-    if(me.profile) who.textContent=prettyPhone(me.profile.phone);
+    if(me.profile){ who.textContent=prettyPhone(me.profile.phone); ls('td-name',me.profile.full_name); ls('td-signed','1'); }
+    q(sb.from('app_settings').select('value').eq('key','sms_number')).then(function(r){ if(r[0]&&r[0].value) ls('td-sms-number',r[0].value); }).catch(function(){});
   }
   function canEnter(r){ return r==='passenger'||(r==='driver'&&!!me.driver)||(r==='fleet manager'&&!!me.fleet); }
   function showRoles(){ show('done'); }
@@ -1604,7 +1670,7 @@ function tdStart(){
       b.style.display=k===r?'none':'block';
       b.querySelector('span').textContent=k==='passenger'?'Book a ride around Mutoko':canEnter(k)?'Go to your '+k+' account':'First time: you’ll set up your '+k+' account';
     });
-    tab('home'); show('app');
+    tab('home'); show('app'); startBeat();
     if(r==='passenger') startPassenger();
     else if(r==='driver') startDriver();
     else startFleet();
@@ -1798,14 +1864,16 @@ function tdStart(){
     var t=trips[0];
     if(t && ls('td-done-trip')!==t.id && (t.status!=='completed' || !t.payment_received_at || D.trip&&D.trip.id===t.id)){
       D.trip=t; var k='t:'+t.id+t.status+!!t.passenger_paid_at+!!t.payment_received_at;
-      tripMapFor('d',t).catch(function(e){ console.warn(e); });
+      tripMapFor('d',t).catch(function(e){ console.warn(e); }); $('dSms').hidden=true;
       if(k!==D.key){ D.key=k; renderDTrip(t); } return;
     }
     D.trip=null; shareOff();
     var gt=await activeDriverGroup();
-    if(gt){ var kg='g:'+gt.id+gt.status+(gt.group_members||[]).map(function(m){ return (m.paid_at?1:0)+''+(m.received_at?1:0)+(m.at_pickup_at?1:0); }).join(''); if(kg!==D.key){ D.key=kg; renderDGroup(gt); } return; }
+    if(gt){ $('dSms').hidden=true; var kg='g:'+gt.id+gt.status+(gt.group_members||[]).map(function(m){ return (m.paid_at?1:0)+''+(m.received_at?1:0)+(m.at_pickup_at?1:0); }).join(''); if(kg!==D.key){ D.key=kg; renderDGroup(gt); } return; }
     loadGroups().catch(function(){});
-    if(!me.driver.online){ if(D.key!=='off'){ D.key='off'; dshow('off'); mapState('idle'); } return; }
+    $('dSms').hidden=false;
+    if(!me.driver.online){ $('dSms').textContent=''; SB.key=null; if(D.key!=='off'){ D.key='off'; dshow('off'); mapState('idle'); } return; }
+    refreshSms().catch(function(e){ console.warn(e); });
     // 2) my price waiting for the passenger, or their counter waiting for me
     var mine=await q(sb.from('ride_offers').select('*, rides(*, profiles(full_name,rating_avg))').eq('driver_id',me.id).eq('status','open').order('created_at',{ascending:false}).limit(1));
     var o=mine[0];
@@ -2207,7 +2275,7 @@ function tdStart(){
       $('a3').textContent=s.cancelled_count||0; $('a3l').textContent='Cancelled';
     }
     $('miPay').hidden=r==='fleet manager'; $('miPrefs').hidden=r==='fleet manager'; $('vEdit').hidden=r!=='driver';
-    $('miAdmin').hidden=!me.admin; $('miAds').hidden=!me.admin; $('miMapKey').hidden=!me.admin; if(me.admin) creditsToday(true).then(function(u){ $('miMapKeyS').textContent='Credits left today: '+Math.max(0,Math.floor(DAILY-u)); }).catch(function(){});
+    $('miAdmin').hidden=!me.admin; $('miAds').hidden=!me.admin; $('miMapKey').hidden=!me.admin; $('miPeople').hidden=!me.admin; if(me.admin) creditsToday(true).then(function(u){ $('miMapKeyS').textContent='Credits left today: '+Math.max(0,Math.floor(DAILY-u)); }).catch(function(){});
     $('payPass').hidden=r!=='passenger'; $('payDrv').hidden=r!=='driver';
     $('prefPass').hidden=r!=='passenger'; $('prefDrv').hidden=r!=='driver';
     if(d){ $('accCash').checked=!!d.accepts_cash; $('accEco').checked=!!d.accepts_ecocash; }
@@ -2722,7 +2790,7 @@ function tdStart(){
     var b=this;
     act(b,async function(){
       if(me.driver&&me.driver.online){ try{ await q(sb.from('drivers').update({online:false}).eq('id',me.id)); }catch(e){} }
-      stopLive(); await sb.auth.signOut();
+      stopLive(); ls('td-signed',null); await sb.auth.signOut();
       ['td-role','td-seen-ride','td-done-trip','td-v-prompted'].forEach(function(k){ ls(k,null); });
       me={id:null,profile:null,driver:null,fleet:null,idPath:null,idThumb:null,admin:false}; role='';
       $('dOut').close(); tel.value=''; lname.value=''; agree.checked=false; update(); show('form');
@@ -3091,18 +3159,164 @@ function tdStart(){
   }
   $('miMapKey').addEventListener('click',function(){
     $('mkErr').textContent=''; $('mkNote').textContent='';
-    act(null,async function(){ GM.keyLoaded=false; var k=await gKey(); $('mkKey').value=k||''; $('mkNote').textContent=k?'A key is saved. The street map is on.':'No key yet. Everyone sees the simple map.'; await showUsage(); });
+    act(null,async function(){ GM.keyLoaded=false; var k=await gKey(); $('mkKey').value=k||''; $('mkSms').value=smsNumber(); $('mkNote').textContent=k?'A key is saved. The street map is on.':'No key yet. Everyone sees the simple map.'; await showUsage(); });
     $('dMapKey').showModal();
   });
   $('mkSave').addEventListener('click',function(){
     var k=$('mkKey').value.trim(), btn=this; $('mkErr').textContent='';
     if(k&&!/^[0-9A-Za-z]{20,64}$/.test(k)){ $('mkErr').textContent='That doesn’t look like a Geoapify key. Copy it again from your Geoapify project.'; return; }
+    var sn=$('mkSms').value.replace(/[^\d+]/g,''); if(/^0\d{9}$/.test(sn)) sn='+263'+sn.slice(1);
+    if(sn&&!/^\+2637[1378]\d{7}$/.test(sn)){ $('mkErr').textContent='Enter the SMS number as +2637…'; return; }
     act(btn,async function(){
+      if(sn){ await q(sb.from('app_settings').upsert({key:'sms_number',value:sn,updated_at:new Date().toISOString()})); ls('td-sms-number',sn); }
       await q(sb.from('app_settings').upsert({key:'map_key',value:k||null,updated_at:new Date().toISOString()}));
       GM.key=k||null; GM.keyLoaded=true;
       $('mkNote').textContent=k?'Saved. The street map is now on for everyone.':'Removed. Everyone sees the simple map.';
     });
   });
+
+  // ======================= OFFLINE (SMS) MODE =======================
+  function openExt(u){ var a=document.createElement('a'); a.href=u; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+  var SMS_DEFAULT='+263786863280', OF={pay:'Cash'};
+  function smsNumber(){ return ls('td-sms-number')||SMS_DEFAULT; }
+  function isNetErr(e){ var m=String(e&&e.message||e||''); return !navigator.onLine||/Failed to fetch|NetworkError|Load failed|network|ERR_INTERNET|timed out/i.test(m); }
+  (function(){ var dl=$('oPlaces'); PLACES.forEach(function(p){ var o=document.createElement('option'); o.value=p.n; dl.appendChild(o); }); })();
+  function showOffline(canGoBack){
+    $('oNum').textContent=prettyPhone(smsNumber()); $('oErr').textContent='';
+    if(!$('oName').value) $('oName').value=ls('td-name')||'';
+    $('oBack').hidden=!canGoBack; $('offline').hidden=false; window.scrollTo(0,0);
+  }
+  each('[data-offline]',function(b){ b.addEventListener('click',function(){ showOffline(true); }); });
+  each('#oPay button',function(b){ b.addEventListener('click',function(){ OF.pay=b.getAttribute('data-pay'); each('#oPay button',function(x){ x.setAttribute('aria-pressed',String(x===b)); }); }); });
+  $('oPeople').addEventListener('input',function(){ this.value=this.value.replace(/[^1-6]/g,'').slice(0,1); });
+  function clean(t){ return String(t||'').replace(/["\\|\n\r]/g,' ').replace(/\s+/g,' ').trim().slice(0,60); }
+  $('oSend').addEventListener('click',function(){
+    var f=clean($('oFrom').value), t=clean($('oTo').value), n=$('oPeople').value||'1', nm=clean($('oName').value);
+    $('oErr').textContent='';
+    if(f.length<2){ $('oErr').textContent='Type your pickup point.'; return; }
+    if(t.length<2){ $('oErr').textContent='Type where you’re going.'; return; }
+    if(nm) ls('td-name',nm);
+    var body='TOKYO DRIVE | From: '+f+' | To: '+t+' | People: '+n+' | Pay: '+OF.pay+(nm?' | Name: '+nm:'');
+    $('oNote').textContent='Your SMS app is opening. Tap Send. A driver will call you on this phone.';
+    openExt('sms:'+smsNumber()+'?body='+encodeURIComponent(body));
+  });
+  $('oRetry').addEventListener('click',function(){ location.reload(); });
+  $('oBack').addEventListener('click',function(){ $('offline').hidden=true; });
+  window.addEventListener('offline',function(){ if(role==='passenger'&&$('offline').hidden) toast('You’re offline. Tap “No data? Request a ride by SMS” to call a driver by SMS.',true); });
+
+  // ---------------- driver: SMS requests ----------------
+  var SB={key:null};
+  function ago(t){ var m=Math.max(0,Math.round((Date.now()-Date.parse(t))/60000)); return m<1?'just now':m===1?'1 min ago':m+' min ago'; }
+  async function refreshSms(){
+    var box=$('dSms');
+    if(role!=='driver'||!me.driver||!me.driver.online){ box.textContent=''; SB.key=null; return; }
+    var rows=await q(sb.rpc('sms_board'));
+    var key=rows.map(function(r){ return r.id+r.status+(r.mine?1:0)+(r.mine?'':ago(r.created_at)); }).join('|');
+    if(key===SB.key) return; SB.key=key; box.textContent='';
+    var mine=rows.find(function(r){ return r.mine; });
+    if(mine){
+      var c=mk('div','card smscard'), agreed=mine.status==='agreed', d=me.driver||{}, prof=me.profile||{};
+      var ppl=(mine.people||1)+' '+((mine.people||1)>1?'people':'person');
+      c.appendChild(mk('span','k',agreed?'On your way to '+mine.pickup:'SMS passenger. Call them now'));
+      c.appendChild(mk('span','big',(mine.name||'Passenger')+', '+prettyPhone(mine.phone)));
+      c.appendChild(mk('span','',mine.pickup+' to '+mine.destination+'. '+ppl+(mine.pay_method?', pays by '+mine.pay_method:'')+'.'+(agreed?' Agreed price '+money(mine.fare)+'.':'')));
+      var confirmText='Tokyo Drive: Your driver is '+(prof.full_name||'')+'. Car: '+((d.colour||'')+' '+(d.car||'')).trim()+', plate '+(d.plate||'')+'. Fare '+money(mine.fare)+(mine.pay_method?' by '+mine.pay_method:'')+'. Coming to '+mine.pickup+'. Only get into this car.';
+      var smsHref='sms:'+mine.phone+'?body='+encodeURIComponent(confirmText);
+      var row=mk('div','btns'), call=mk('a',agreed?'go ghost':'go','Call'); call.href='tel:'+mine.phone; row.appendChild(call);
+      if(agreed){ var sm=mk('a','go','Send details by SMS'); sm.href=smsHref; row.appendChild(sm); }
+      c.appendChild(row);
+      if(!agreed){
+        var fr=mk('div','grow'), fa=mk('div'), fi=mk('input','txt'); fi.inputMode='decimal'; fi.placeholder='e.g. 2.00'; fi.setAttribute('aria-label','Price agreed in US dollars');
+        fi.addEventListener('input',function(){ fi.value=fi.value.replace(/[^0-9.]/g,''); });
+        fa.appendChild(mk('label','f','Price you agreed (USD)')); fa.appendChild(fi); fr.appendChild(fa); c.appendChild(fr);
+        var er=mk('div','err'), ok=mk('button','go','Agreement reached'), no=mk('button','go ghost','No agreement'), nr=mk('button','out','Couldn’t reach them'); ok.type=no.type=nr.type='button';
+        ok.onclick=function(){
+          var v=parseFloat(fi.value); er.textContent='';
+          if(!(v>0)){ er.textContent='Enter the price you agreed on the call.'; return; }
+          act(ok,async function(){
+            await q(sb.rpc('agree_sms_request',{p_id:mine.id,p_fare:v})); mine.fare=v;
+            toast('Now send your details. Your SMS app is opening.');
+            openExt('sms:'+mine.phone+'?body='+encodeURIComponent('Tokyo Drive: Your driver is '+(prof.full_name||'')+'. Car: '+((d.colour||'')+' '+(d.car||'')).trim()+', plate '+(d.plate||'')+'. Fare '+money(v)+(mine.pay_method?' by '+mine.pay_method:'')+'. Coming to '+mine.pickup+'. Only get into this car.'));
+            SB.key=null; await refreshSms();
+          });
+        };
+        var back=function(btn){ return function(){ act(btn,async function(){ await q(sb.rpc('release_sms_request',{p_id:mine.id})); toast('The request is back with the other drivers.'); SB.key=null; await refreshSms(); }); }; };
+        no.onclick=back(no); nr.onclick=back(nr);
+        c.appendChild(er); c.appendChild(ok); var r2=mk('div','btns'); r2.appendChild(no); c.appendChild(r2); c.appendChild(nr);
+      } else {
+        var done=mk('button','go','Trip done'), cx=mk('button','out','The passenger cancelled'); done.type=cx.type='button'; done.style.marginTop='10px';
+        done.onclick=function(){ act(done,async function(){ await q(sb.rpc('finish_sms_request',{p_id:mine.id})); toast('Trip saved: '+money(mine.fare)+'.'); SB.key=null; await refreshSms(); }); };
+        cx.onclick=function(){ act(cx,async function(){ await q(sb.rpc('cancel_sms_request',{p_id:mine.id})); SB.key=null; await refreshSms(); }); };
+        c.appendChild(done); c.appendChild(cx);
+      }
+      box.appendChild(c); return;
+    }
+    rows.filter(function(r){ return r.status==='open'; }).forEach(function(r){
+      var c=mk('div','card smscard');
+      c.appendChild(mk('span','k','SMS request, '+ago(r.created_at)));
+      c.appendChild(mk('span','big',r.pickup+' to '+r.destination));
+      c.appendChild(mk('span','',(r.name?r.name+'. ':'')+(r.people||1)+' '+((r.people||1)>1?'people':'person')+(r.pay_method?', pays by '+r.pay_method:'')+'. No data, so call them after you take it.'));
+      var tk=mk('button','go','Take this request'); tk.type='button'; tk.style.marginTop='10px';
+      tk.onclick=function(){ act(tk,async function(){ await q(sb.rpc('take_sms_request',{p_id:r.id})); SB.key=null; await refreshSms(); }); };
+      c.appendChild(tk); box.appendChild(c);
+    });
+  }
+
+  // ---------------- heartbeat and blocking ----------------
+  var HB={t:null};
+  async function beat(){
+    if(!me.id||document.visibilityState==='hidden') return;
+    try{ var b=await q(sb.rpc('heartbeat',{p_role:role||null})); if(b===true) showBlocked(); }catch(e){}
+  }
+  function startBeat(){ clearInterval(HB.t); beat(); HB.t=setInterval(beat,60000); }
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&me.id) beat(); });
+  function showBlocked(){
+    stopLive(); clearInterval(HB.t); shareOff();
+    $('blocked').hidden=false;
+  }
+
+  // ---------------- admin: people ----------------
+  var PE={tab:'drivers',online:true};
+  function seen(t){ if(!t) return 'Never opened the app since this update'; var m=Math.round((Date.now()-Date.parse(t))/60000); return m<2?'Online now':m<60?'Last seen '+m+' min ago':m<1440?'Last seen '+Math.round(m/60)+' h ago':'Last seen '+new Date(t).toLocaleDateString(); }
+  async function loadPeople(){
+    var list=$('peList'); list.textContent='Loading…';
+    var r=await Promise.all([
+      q(sb.rpc('admin_online_counts')),
+      q(sb.rpc('admin_people',{p_tab:PE.tab,p_online:PE.online,p_search:$('peSearch').value.trim()}))
+    ]);
+    var c=r[0][0]||{drivers:0,passengers:0,fleets:0};
+    $('peTabD').textContent='Drivers ('+c.drivers+')'; $('peTabP').textContent='Passengers ('+c.passengers+')'; $('peTabF').textContent='Fleet managers ('+c.fleets+')';
+    var rows=r[1]; list.textContent='';
+    if(!rows.length){ list.appendChild(mk('p','demo',PE.online?'Nobody here is online right now.':'No one found.')); return; }
+    rows.forEach(function(p){
+      var c2=mk('div','card adrow'+(p.blocked?' isblocked':''));
+      c2.appendChild(mk('strong','',p.full_name+(p.is_admin?' (admin)':'')));
+      c2.appendChild(mk('span','',prettyPhone(p.phone)+(p.plate?'. '+p.plate+(p.car?', '+p.car:''):'')+(p.fleet_name?'. Fleet: '+p.fleet_name:'')));
+      c2.appendChild(mk('span',p.online?'ok':'',seen(p.last_seen)+(p.last_role&&!PE.online?', as '+p.last_role:'')));
+      if(p.blocked) c2.appendChild(mk('span','bad','Blocked'+(p.blocked_reason?': '+p.blocked_reason:'')));
+      if(!p.is_admin&&p.id!==me.id){
+        if(p.blocked){
+          var ub=mk('button','go ghost','Unblock'); ub.type='button'; ub.style.marginTop='8px';
+          ub.onclick=function(){ act(ub,async function(){ await q(sb.rpc('set_blocked',{p_user:p.id,p_blocked:false})); toast(p.full_name+' is unblocked.'); await loadPeople(); }); };
+          c2.appendChild(ub);
+        } else {
+          var bb=mk('button','out','Block from Tokyo Drive'), box=mk('div'), why=mk('input','txt'), yes=mk('button','go danger','Block '+p.full_name.split(' ')[0]);
+          bb.type=yes.type='button'; box.hidden=true; why.placeholder='Reason (only admins see this)'; why.maxLength=200;
+          box.appendChild(mk('p','hint','They’re signed out within a minute, can’t request or accept rides, and their phone number can’t make a new account.'));
+          box.appendChild(why); box.appendChild(yes);
+          bb.onclick=function(){ box.hidden=!box.hidden; };
+          yes.onclick=function(){ act(yes,async function(){ await q(sb.rpc('set_blocked',{p_user:p.id,p_blocked:true,p_reason:why.value.trim()||null})); toast(p.full_name+' is blocked.'); await loadPeople(); }); };
+          c2.appendChild(bb); c2.appendChild(box);
+        }
+      }
+      list.appendChild(c2);
+    });
+  }
+  each('#peTabs button',function(b){ b.addEventListener('click',function(){ PE.tab=b.getAttribute('data-t'); each('#peTabs button',function(x){ x.setAttribute('aria-pressed',String(x===b)); }); act(null,loadPeople); }); });
+  each('#peMode button',function(b){ b.addEventListener('click',function(){ PE.online=b.getAttribute('data-m')==='on'; each('#peMode button',function(x){ x.setAttribute('aria-pressed',String(x===b)); }); act(null,loadPeople); }); });
+  var peT=null; $('peSearch').addEventListener('input',function(){ clearTimeout(peT); peT=setTimeout(function(){ act(null,loadPeople); },400); });
+  $('peRefresh').addEventListener('click',function(){ act(this,loadPeople); });
+  $('miPeople').addEventListener('click',function(){ $('dPeople').showModal(); act(null,loadPeople); });
 
   // ---------------- terms, privacy, light/dark ----------------
   $('open').addEventListener('click',function(){ $('dlg').showModal(); });
@@ -3118,6 +3332,7 @@ function tdStart(){
 
   // ---------------- start up: come back to where you were ----------------
   (async function boot(){
+    if(!navigator.onLine&&ls('td-signed')){ showOffline(false); hideSplash(250); return; }
     try{
       var s=(await sb.auth.getSession()).data.session;
       if(s){
@@ -3129,7 +3344,10 @@ function tdStart(){
           return;
         }
       }
-    }catch(e){ toast(friendly(e),true); }
+    }catch(e){
+      if(isNetErr(e)&&ls('td-signed')){ showOffline(false); hideSplash(250); return; }
+      toast(friendly(e),true);
+    }
     show('form'); hideSplash(250);
   })();
   sb.auth.onAuthStateChange(function(ev){ if(ev==='SIGNED_OUT'){ stopLive(); } });
