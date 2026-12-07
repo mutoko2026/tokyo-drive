@@ -524,6 +524,16 @@ dialog.legal h4{margin:14px 0 4px;font-size:15px}dialog.legal p,dialog.legal li{
 .gmk.pin::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--red);transform:translate(0,-60%) rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);box-sizing:border-box}
 .tmap .leaflet-control-attribution{font-size:9px}
 .pick.g{position:relative;height:300px}
+/* update 12: support messages */
+.hpthread{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;padding:6px 2px 10px}
+.hpthread .msg time{display:block}
+.msg.admin{background:#CCFBF1;border-color:#14B8A6;color:#042F2E}
+html.dark .msg.admin{background:#0F3B36;border-color:#14B8A6;color:#CCFBF1}
+.hpmsg{min-height:96px;resize:vertical;font:inherit;line-height:1.4;padding-top:12px}
+.sprow{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 8px;color:inherit;font:inherit;cursor:pointer}
+.sprow strong{display:flex;align-items:center;gap:8px}.sprow .dot{width:9px;height:9px;border-radius:50%;background:#EF4444;flex:none}
+.sprow span{display:block;color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbadge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#EF4444;color:#fff;font-size:12px;font-weight:800;margin-left:6px}
 /* update 10 */
 .pinnote{margin:6px 2px 0;font-size:13.5px;font-weight:600;color:var(--accent,#0F766E);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pinnote button{background:none;border:0;padding:0;color:var(--muted);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
@@ -1128,7 +1138,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
         <button type="button" class="mi" data-sheet="dPrefs" id="miPrefs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M3.8 11.2c2.8-1.2 5.5-1.8 8.2-1.8s5.4.6 8.2 1.8M10.2 13.6 8.6 20M13.8 13.6l1.6 6.4" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round"/></svg><span><strong>Ride preferences</strong><span>Set your preferences</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="vEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M8.5 6l1.5-2.5h4L15.5 6" stroke="currentColor" stroke-width="2.1" fill="none"/></svg><span><strong>My photos</strong><span>Profile, car and ID photos</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" data-sheet="dNotif"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z" fill="currentColor"/><path d="M10 20.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="2" fill="none"/></svg><span><strong>Notifications</strong><span>Manage alerts and updates</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button type="button" class="mi" data-sheet="dHelp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" stroke="currentColor" stroke-width="2.2" fill="none"/><rect x="3" y="13" width="4.5" height="6.5" rx="2" fill="currentColor"/><rect x="16.5" y="13" width="4.5" height="6.5" rx="2" fill="currentColor"/></svg><span><strong>Help and support</strong><span>Get help with rides and payments</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" id="miHelp" data-sheet="dHelp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" stroke="currentColor" stroke-width="2.2" fill="none"/><rect x="3" y="13" width="4.5" height="6.5" rx="2" fill="currentColor"/><rect x="16.5" y="13" width="4.5" height="6.5" rx="2" fill="currentColor"/></svg><span><strong id="miHelpT">Help and support</strong><span id="miHelpS">Get help with rides and payments</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" data-sheet="dlg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4 4v15H6z" fill="currentColor"/><path d="M9 11h6M9 14.5h6M9 18h4" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round"/></svg><span><strong>Terms and conditions</strong><span>Rules for using Tokyo Drive</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" data-sheet="pdlg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10v-6z" fill="currentColor"/><rect x="9" y="10.5" width="6" height="5" rx="1" fill="var(--card)"/><path d="M10.2 10.5V9a1.8 1.8 0 0 1 3.6 0v1.5" stroke="var(--card)" stroke-width="1.6" fill="none"/></svg><span><strong>Privacy policy</strong><span>What we collect and who sees it</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miShare"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.8" fill="currentColor"/><circle cx="6" cy="12" r="2.8" fill="currentColor"/><circle cx="18" cy="18.5" r="2.8" fill="currentColor"/><path d="M8.4 10.7 15.6 6.8M8.4 13.3l7.2 3.9" stroke="currentColor" stroke-width="2"/></svg><span><strong>Share Tokyo Drive</strong><span>Send the download link on WhatsApp</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1241,13 +1251,27 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     <li><b>How do I pay?</b>Pay the driver by cash or EcoCash, then tap “I’ve paid”. The driver confirms when the money arrives.</li>
     <li><b>I paid but the driver hasn’t confirmed</b>Show the driver your EcoCash message, or check the cash was handed over, then ask them to tap “Payment received”.</li>
   </ul>
-  <p style="margin:8px 0 0"><b>Still need help?</b> Contact Tokyo Drive support.</p>
-  <div class="support">
-    <a href="tel:+263786863280"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>Call</a>
-    <a class="wa" href="https://wa.me/263786863280?text=Hi%20Tokyo%20Drive%20support%2C%20I%20need%20help%20with%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="currentColor"/></svg>WhatsApp</a>
-  </div>
-  <p class="demo">+263 78 686 3280</p>
+  <p style="margin:8px 0 6px"><b>Still need help?</b> Send Tokyo Drive a message. We reply here in the app.</p>
+  <div class="hpthread" id="hpThread" hidden></div>
+  <label class="f" for="hpMsg">Your message</label>
+  <textarea class="txt hpmsg" id="hpMsg" maxlength="1000" rows="4" placeholder="Tell us what happened, for example the driver, the time and the place"></textarea>
+  <div class="err" id="hpErr" role="alert"></div>
+  <button class="go" id="hpSend" type="button">Send message</button>
   <button class="go" data-close type="button">Close</button>
+</dialog>
+<dialog id="dSupport" class="sheet">
+  <h3><span id="spTitle">Help and support messages</span> <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <div id="spList"></div>
+  <div id="spConv" hidden>
+    <button class="go ghost" id="spBack" type="button" style="width:auto;padding:0 16px;margin:0 0 10px">← All messages</button>
+    <p class="hint" id="spWho" style="margin:0 0 8px"></p>
+    <div class="hpthread" id="spThread"></div>
+    <label class="f" for="spMsg">Reply</label>
+    <textarea class="txt hpmsg" id="spMsg" maxlength="1000" rows="3" placeholder="Write your reply"></textarea>
+    <div class="err" id="spErr" role="alert"></div>
+    <button class="go" id="spSend" type="button">Send reply</button>
+  </div>
+  <button class="go ghost" data-close type="button">Close</button>
 </dialog>
 <dialog id="dAbout" class="sheet">
   <h3>About Tokyo Drive <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
@@ -2546,7 +2570,7 @@ function tdStart(){
       $('a3').textContent=s.cancelled_count||0; $('a3l').textContent='Cancelled';
     }
     $('miPay').hidden=r==='fleet manager'; $('miPrefs').hidden=r==='fleet manager'; $('vEdit').hidden=r!=='driver';
-    $('miAdmin').hidden=!me.admin; $('miAds').hidden=!me.admin; $('miMapKey').hidden=!me.admin; $('miPeople').hidden=!me.admin; $('miComm').hidden=!me.admin; $('miPublish').hidden=!me.admin; if(me.admin) creditsToday(true).then(function(u){ $('miMapKeyS').textContent='Credits left today: '+Math.max(0,Math.floor(DAILY-u)); }).catch(function(){});
+    $('miAdmin').hidden=!me.admin; $('miAds').hidden=!me.admin; $('miMapKey').hidden=!me.admin; supportBadge().catch(function(){}); $('miPeople').hidden=!me.admin; $('miComm').hidden=!me.admin; $('miPublish').hidden=!me.admin; if(me.admin) creditsToday(true).then(function(u){ $('miMapKeyS').textContent='Credits left today: '+Math.max(0,Math.floor(DAILY-u)); }).catch(function(){});
     $('payPass').hidden=r!=='passenger'; $('payDrv').hidden=r!=='driver';
     $('prefPass').hidden=r!=='passenger'; $('prefDrv').hidden=r!=='driver';
     if(d){ $('accCash').checked=!!d.accepts_cash; $('accEco').checked=!!d.accepts_ecocash; }
@@ -2557,7 +2581,7 @@ function tdStart(){
     $('iCarRow').hidden=!dr; if(dr){ $('iCar').value=me.driver.car||''; $('iCol').value=me.driver.colour||''; }
     $('iName').value=me.profile.full_name; $('iPhone').textContent=prettyPhone(me.profile.phone); $('iErr').textContent='';
   }
-  each('[data-sheet]',function(b){ b.addEventListener('click',function(){ if(b.getAttribute('data-sheet')==='dInfo') fillInfo(); $(b.getAttribute('data-sheet')).showModal(); }); });
+  each('[data-sheet]',function(b){ b.addEventListener('click',function(){ if(b.id==='miHelp'&&me.admin) return; if(b.getAttribute('data-sheet')==='dInfo') fillInfo(); $(b.getAttribute('data-sheet')).showModal(); }); });
   $('pEdit').addEventListener('click',function(){ fillInfo(); $('dInfo').showModal(); });
   each('.sheet [data-close]',function(b){ b.addEventListener('click',function(){ b.closest('dialog').close(); }); });
   $('iName').addEventListener('input',function(){ var c=this.value.replace(/[^A-Za-zÀ-ɏ' -]/g,'').replace(/\s{2,}/g,' '); if(c!==this.value) this.value=c; });
@@ -3360,6 +3384,80 @@ function tdStart(){
       AF.img=u; thumbs($('aImgThumb'),[u],function(){ AF.img=null; thumbs($('aImgThumb'),[],null); });
     });
   })();
+
+  // ---------------- help and support messages ----------------
+  var SP={user:null,t:null};
+  function msgBubble(m,mine,who,role){
+    var b=mk('div','msg '+(role==='admin'?'admin':'')+(mine?' me':'')), w=mk('div','who');
+    w.appendChild(mk('span','',who)); if(role==='admin') w.appendChild(mk('span','rb','Tokyo Drive'));
+    b.appendChild(w); b.appendChild(document.createTextNode(m.body));
+    var tm=document.createElement('time'); tm.textContent=new Date(m.created_at).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); b.appendChild(tm);
+    return b;
+  }
+  async function loadMyHelp(){
+    var rows=await q(sb.from('support_messages').select('*').eq('user_id',me.id).order('id').limit(100)), box=$('hpThread');
+    box.textContent=''; box.hidden=!rows.length;
+    rows.forEach(function(m){ box.appendChild(msgBubble(m,!m.from_admin,m.from_admin?'Tokyo Drive':'You',m.from_admin?'admin':'')); });
+    box.scrollTop=box.scrollHeight;
+    if(rows.some(function(m){ return m.from_admin&&!m.read_at; })) sb.rpc('read_support_replies').then(function(){},function(){});
+  }
+  $('miHelp').addEventListener('click',function(e){
+    if(me.admin){ e.stopImmediatePropagation(); openSupport(); return; }
+    $('hpErr').textContent=''; loadMyHelp().catch(function(){});
+  },true);
+  $('hpSend').addEventListener('click',function(){
+    var t=$('hpMsg').value.trim(), b=this; $('hpErr').textContent='';
+    if(t.length<3){ $('hpErr').textContent='Write your message first.'; return; }
+    act(b,async function(){ await q(sb.rpc('send_support_message',{p_body:t})); $('hpMsg').value=''; toast('Message sent. We’ll reply here in the app.'); await loadMyHelp(); });
+  });
+  // admin inbox
+  async function supportBadge(){
+    if(!me.admin) return;
+    var n=await q(sb.rpc('admin_support_unread'));
+    $('miHelpT').textContent='Help and support messages';
+    $('miHelpS').textContent=n?n+' unread message'+(n===1?'':'s'):'Read and reply to messages';
+    var old=$('miHelpT').querySelector('.mbadge'); if(old) old.remove();
+    if(n){ var bd=mk('span','mbadge',String(n)); $('miHelpT').appendChild(bd); }
+  }
+  async function spLoadList(){
+    var rows=await q(sb.rpc('admin_support_inbox')), list=$('spList'); list.textContent='';
+    if(!rows.length) list.appendChild(mk('p','demo','No messages yet.'));
+    rows.forEach(function(c){
+      var r=mk('button','sprow'); r.type='button'; var st=mk('strong');
+      if(Number(c.unread)) st.appendChild(mk('i','dot'));
+      st.appendChild(document.createTextNode((c.name||'Someone')+(c.role?' · '+c.role:'')));
+      r.appendChild(st);
+      r.appendChild(mk('span','',(c.last_from_admin?'You: ':'')+c.last_body));
+      r.appendChild(mk('span','',prettyPhone(c.phone)+' · '+new Date(c.last_at).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})));
+      r.onclick=function(){ spOpen(c); };
+      list.appendChild(r);
+    });
+  }
+  async function spLoadConv(){
+    if(!SP.user) return; var c=SP.user;
+    var rows=await q(sb.from('support_messages').select('*').eq('user_id',c.user_id).order('id').limit(200)), box=$('spThread'), atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<40;
+    box.textContent='';
+    rows.forEach(function(m){ box.appendChild(msgBubble(m,m.from_admin,m.from_admin?'You':(c.name||'Them'),m.from_admin?'admin':'')); });
+    if(atEnd||!SP.seen){ box.scrollTop=box.scrollHeight; SP.seen=true; }
+    if(rows.some(function(m){ return !m.from_admin&&!m.read_at; })){ await q(sb.rpc('admin_support_read',{p_user:c.user_id})); supportBadge().catch(function(){}); }
+  }
+  function spOpen(c){
+    SP.user=c; SP.seen=false; $('spList').hidden=true; $('spConv').hidden=false; $('spErr').textContent='';
+    $('spTitle').textContent=c.name||'Message';
+    $('spWho').textContent=prettyPhone(c.phone)+(c.role?'. Uses the app as a '+c.role+'.':'');
+    act(null,spLoadConv);
+  }
+  function spShowList(){ SP.user=null; $('spConv').hidden=true; $('spList').hidden=false; $('spTitle').textContent='Help and support messages'; act(null,spLoadList); }
+  function openSupport(){
+    if(!$('dSupport').open) $('dSupport').showModal(); spShowList();
+    clearInterval(SP.t); SP.t=setInterval(function(){ if(!$('dSupport').open){ clearInterval(SP.t); return; } (SP.user?spLoadConv():spLoadList()).catch(function(){}); },6000);
+  }
+  $('spBack').addEventListener('click',spShowList);
+  $('spSend').addEventListener('click',function(){
+    var t=$('spMsg').value.trim(), b=this; $('spErr').textContent=''; if(!SP.user) return;
+    if(!t){ $('spErr').textContent='Write your reply first.'; return; }
+    act(b,async function(){ await q(sb.rpc('admin_support_reply',{p_user:SP.user.user_id,p_body:t})); $('spMsg').value=''; toast('Reply sent.'); SP.seen=false; await spLoadConv(); });
+  });
 
   // ---------------- log out ----------------
   function askLogout(){ $('dOut').showModal(); }
