@@ -445,7 +445,10 @@ dialog .txt{margin-bottom:10px}
 /* adverts: sliding slides, premium rings */
 .ad{position:relative}
 .adbox{margin:18px 0 0}
-.adtrack{display:grid}
+.adtrack{display:grid;overflow:hidden;contain:layout paint;border-radius:16px}
+body{overflow-x:clip}
+.tipbox{min-height:76px;contain:layout}
+.tipbox p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .adtrack>.slide{grid-area:1/1;min-width:0}
 .adtrack .ad{margin:0}
 .slide.adin{animation:adin .45s ease both}.slide.adout{animation:adout .45s ease both;pointer-events:none}
@@ -2744,7 +2747,16 @@ function tdStart(){
     var due=L.filter(function(a){ return wait(a)>a.gap; });
     return best(due.length?due:L.filter(function(a){ return !AD.round[a.id]; }));
   }
-  function nextAd(){
+  // The ad and tip changes must never move the page
+  var KS={touch:false};
+  window.addEventListener('touchstart',function(){ KS.touch=true; },{passive:true});
+  window.addEventListener('touchend',function(){ setTimeout(function(){ KS.touch=false; },400); },{passive:true});
+  function keepScroll(fn){
+    var y=window.scrollY; fn();
+    [0,60,480].forEach(function(ms){ setTimeout(function(){ if(!KS.touch&&Math.abs(window.scrollY-y)>2) window.scrollTo(0,y); },ms); });
+  }
+  function nextAd(){ keepScroll(nextAd0); }
+  function nextAd0(){
     clearTimeout(AD.t);
     var a=pickAd(); if(a){ AD.last[a.id]=AD.n; AD.round[a.id]=1; } AD.n++;
     var box=$('adBox'), track=$('adTrack'), old=track.lastElementChild, secs=a?a.seconds:5;
@@ -2783,7 +2795,7 @@ function tdStart(){
     clearTimeout(TP.t); var box=$('tipBox');
     if(!TP.list.length||role==='fleet manager'){ box.hidden=true; return; }
     var t=TP.list[TP.i%TP.list.length]; TP.i++;
-    var p=$('tipText'); p.classList.remove('tipin'); void p.offsetWidth; p.textContent=t.body; p.classList.add('tipin');
+    var p=$('tipText'); keepScroll(function(){ p.classList.remove('tipin'); void p.offsetWidth; p.textContent=t.body; p.classList.add('tipin'); });
     $('tipN').textContent=TP.list.length>1?(((TP.i-1)%TP.list.length)+1)+' of '+TP.list.length:'';
     box.hidden=false; if(TP.list.length>1) TP.t=setTimeout(showTip,(t.seconds||5)*1000);
   }
@@ -3911,11 +3923,7 @@ function tdStart(){
   $('updGo').addEventListener('click',function(){ if(UPD.url) openExt(UPD.url); $('dUpdate').close(); toast('When the download finishes, tap it to install. Your account stays the same.'); });
   $('updLater').addEventListener('click',function(){ try{ sessionStorage.setItem('td-upd-later','1'); }catch(e){} $('dUpdate').close(); });
   $('miShare').addEventListener('click',function(){
-    act(null,async function(){
-      await loadUpd();
-      if(!UPD.url){ toast('The download link isn’t ready yet.',true); return; }
-      openExt('https://wa.me/?text='+encodeURIComponent('Get Tokyo Drive, rides around Mutoko. Download the app here: '+UPD.url));
-    });
+    openExt('https://wa.me/?text='+encodeURIComponent('Get Tokyo Drive, rides around Mutoko. Download the app here: https://mutoko2026.github.io'));
   });
   // admin: publish the version installed on this phone
   async function showPub(){
