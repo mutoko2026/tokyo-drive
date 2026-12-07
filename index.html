@@ -1128,6 +1128,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
       </div>
       <div class="card menu">
         <button type="button" class="mi" id="miPublish" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3.5h16V16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>App updates</strong><span>Admin: publish a new version</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" id="miLog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span><strong>Admin activity</strong><span>Who changed what, and when</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miComm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16.5" cy="16.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span><strong>Commission</strong><span id="miCommS">Admin: hidden until you switch it on</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miPeople" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor"/><path d="M2.5 20c.5-3.8 3.2-6 6.5-6s6 2.2 6.5 6zM15.8 13.4c3 .2 5.2 2.2 5.7 5.6h-4.3" fill="currentColor"/></svg><span><strong>People</strong><span>Admin: who’s online, block people</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miMapKey" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg><span><strong>Map and SMS settings</strong><span id="miMapKeyS">Admin: street map key and credits</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1258,6 +1259,21 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <div class="err" id="hpErr" role="alert"></div>
   <button class="go" id="hpSend" type="button">Send message</button>
   <button class="go" data-close type="button">Close</button>
+</dialog>
+<dialog id="dOwner" class="sheet">
+  <h3>Owner PIN <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <p id="owText" style="margin:0 0 10px">This changes money or the app for everyone, so it needs your owner PIN. It stays open for 10 minutes.</p>
+  <label class="f" for="owPin">Owner PIN</label>
+  <input class="txt" id="owPin" type="password" inputmode="numeric" maxlength="12" autocomplete="off" style="letter-spacing:.3em;font-weight:800">
+  <div class="err" id="owErr" role="alert"></div>
+  <button class="go" id="owGo" type="button">Continue</button>
+  <button class="go ghost" data-close type="button">Cancel</button>
+</dialog>
+<dialog id="dLog" class="sheet">
+  <h3>Admin activity <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <p class="hint" style="margin:0 0 8px">Every important admin change. If you see something you didn’t do, use the emergency steps in your setup notes straight away.</p>
+  <div id="lgList"></div>
+  <button class="go ghost" data-close type="button">Close</button>
 </dialog>
 <dialog id="dSupport" class="sheet">
   <h3><span id="spTitle">Help and support messages</span> <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
@@ -2570,7 +2586,7 @@ function tdStart(){
       $('a3').textContent=s.cancelled_count||0; $('a3l').textContent='Cancelled';
     }
     $('miPay').hidden=r==='fleet manager'; $('miPrefs').hidden=r==='fleet manager'; $('vEdit').hidden=r!=='driver';
-    $('miAdmin').hidden=!me.admin; $('miAds').hidden=!me.admin; $('miMapKey').hidden=!me.admin; supportBadge().catch(function(){}); $('miPeople').hidden=!me.admin; $('miComm').hidden=!me.admin; $('miPublish').hidden=!me.admin; if(me.admin) creditsToday(true).then(function(u){ $('miMapKeyS').textContent='Credits left today: '+Math.max(0,Math.floor(DAILY-u)); }).catch(function(){});
+    $('miAdmin').hidden=!me.admin; $('miAds').hidden=!me.admin; $('miMapKey').hidden=!me.admin; supportBadge().catch(function(){}); $('miPeople').hidden=!me.admin; $('miLog').hidden=!me.admin; $('miComm').hidden=!me.admin; $('miPublish').hidden=!me.admin; if(me.admin) creditsToday(true).then(function(u){ $('miMapKeyS').textContent='Credits left today: '+Math.max(0,Math.floor(DAILY-u)); }).catch(function(){});
     $('payPass').hidden=r!=='passenger'; $('payDrv').hidden=r!=='driver';
     $('prefPass').hidden=r!=='passenger'; $('prefDrv').hidden=r!=='driver';
     if(d){ $('accCash').checked=!!d.accepts_cash; $('accEco').checked=!!d.accepts_ecocash; }
@@ -3260,7 +3276,7 @@ function tdStart(){
     if(!(pct>=0&&pct<=50)){ $('caErr').textContent='Choose a percentage between 0 and 50.'; return; }
     if(to.charAt(0)==='0') to=to.slice(1); if(to.indexOf('263')===0) to=to.slice(3);
     if(!/^7\d{8}$/.test(to)){ $('caErr').textContent='Enter the EcoCash number like 0786863280.'; return; }
-    act(b,async function(){ await q(sb.rpc('admin_commission_set',{p_enabled:$('caOn').checked,p_pct:pct,p_pay_to:'+263'+to})); toast($('caOn').checked?'Commission is on.':'Commission is off. Drivers see nothing.'); await loadCommAdmin(); });
+    act(b,function(){ return ownerGate('Commission settings decide what drivers pay and where the money goes.',async function(){ await q(sb.rpc('admin_commission_set',{p_enabled:$('caOn').checked,p_pct:pct,p_pay_to:'+263'+to})); toast($('caOn').checked?'Commission is on.':'Commission is off. Drivers see nothing.'); await loadCommAdmin(); }); });
   });
 
   // ---------------- admin: everything about one person ----------------
@@ -3384,6 +3400,42 @@ function tdStart(){
       AF.img=u; thumbs($('aImgThumb'),[u],function(){ AF.img=null; thumbs($('aImgThumb'),[],null); });
     });
   })();
+
+  // ---------------- owner PIN for sensitive admin tools ----------------
+  var OW={next:null};
+  async function ownerGate(why,fn){
+    var st=await q(sb.rpc('owner_status'));
+    if(st&&st.locked){ toast('Admin tools are locked. Unlock them from the Supabase dashboard.',true); return; }
+    if(!st||!st.has_pin){ toast('Set your owner PIN in the Supabase dashboard first. It’s in your setup notes.',true); return; }
+    if(st.until&&Date.parse(st.until)>Date.now()+15000) return fn();
+    OW.next=fn; $('owPin').value=''; $('owErr').textContent='';
+    $('owText').textContent=why+' This needs your owner PIN. It stays open for 10 minutes.';
+    $('dOwner').showModal(); setTimeout(function(){ $('owPin').focus(); },100);
+  }
+  $('owPin').addEventListener('input',function(){ this.value=this.value.replace(/\D/g,''); $('owErr').textContent=''; });
+  $('owPin').addEventListener('keydown',function(e){ if(e.key==='Enter') $('owGo').click(); });
+  $('owGo').addEventListener('click',function(){
+    var pin=$('owPin').value, b=this; if(pin.length<6){ $('owErr').textContent='Type your 6 to 12 digit PIN.'; return; }
+    act(b,async function(){
+      var r=await q(sb.rpc('owner_unlock',{p_pin:pin})); $('owPin').value='';
+      if(r!=='ok'){ $('owErr').textContent=r; return; }
+      $('dOwner').close(); var f=OW.next; OW.next=null; if(f) await f();
+    });
+  });
+  $('miLog').addEventListener('click',function(){
+    $('dLog').showModal();
+    act(null,async function(){
+      var rows=await q(sb.from('admin_log').select('*').order('id',{ascending:false}).limit(150)), box=$('lgList'); box.textContent='';
+      if(!rows.length) box.appendChild(mk('p','demo','Nothing yet.'));
+      rows.forEach(function(x){
+        var r=mk('div','billrow'), a=mk('div');
+        a.appendChild(mk('strong',/Wrong|Emergency|Admin added|Admin removed|PIN changed/.test(x.action)?'bad':'',x.action)); a.appendChild(document.createElement('br'));
+        a.appendChild(mk('span','hint',(x.detail?x.detail+'. ':'')+'By '+(x.admin_name||'someone')+'.'));
+        r.appendChild(a); r.appendChild(mk('span','hint',new Date(x.created_at).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})));
+        box.appendChild(r);
+      });
+    });
+  });
 
   // ---------------- help and support messages ----------------
   var SP={user:null,t:null};
@@ -3873,12 +3925,12 @@ function tdStart(){
     if(k&&!/^[0-9A-Za-z]{20,64}$/.test(k)){ $('mkErr').textContent='That doesn’t look like a Geoapify key. Copy it again from your Geoapify project.'; return; }
     var sn=$('mkSms').value.replace(/[^\d+]/g,''); if(/^0\d{9}$/.test(sn)) sn='+263'+sn.slice(1);
     if(sn&&!/^\+2637[1378]\d{7}$/.test(sn)){ $('mkErr').textContent='Enter the SMS number as +2637…'; return; }
-    act(btn,async function(){
+    act(btn,function(){ return ownerGate('The map key and SMS number are used by everyone.',async function(){
       if(sn){ await q(sb.from('app_settings').upsert({key:'sms_number',value:sn,updated_at:new Date().toISOString()})); ls('td-sms-number',sn); }
       await q(sb.from('app_settings').upsert({key:'map_key',value:k||null,updated_at:new Date().toISOString()}));
       GM.key=k||null; GM.keyLoaded=true;
       $('mkNote').textContent=k?'Saved. The street map is now on for everyone.':'Removed. Everyone sees the simple map.';
-    });
+    }); });
   });
 
   // ======================= OFFLINE (SMS) MODE =======================
@@ -4066,14 +4118,14 @@ function tdStart(){
     var f=this.files[0]; this.value=''; if(!f) return;
     if(!/\.apk$/i.test(f.name)){ $('pubErr').textContent='Choose the .apk file (take it out of the zip first).'; return; }
     if(f.size<500000){ $('pubErr').textContent='That file looks too small to be the app.'; return; }
-    act($('pubPick'),async function(){
+    act($('pubPick'),function(){ return ownerGate('Publishing changes the app everyone downloads.',async function(){
       $('pubNote').textContent='Uploading '+(f.size/1048576).toFixed(1)+' MB… keep this page open.';
       var up=await sb.storage.from('downloads').upload('tokyo-drive.apk',f,{upsert:true,contentType:'application/vnd.android.package-archive',cacheControl:'60'});
       if(up.error) throw up.error;
       var url=sb.storage.from('downloads').getPublicUrl('tokyo-drive.apk').data.publicUrl;
       await q(sb.from('app_settings').upsert([{key:'latest_build',value:String(APP_BUILD),updated_at:new Date().toISOString()},{key:'apk_url',value:url,updated_at:new Date().toISOString()}]));
       await showPub(); $('pubNote').textContent='Published. Everyone on an older version will be asked to update.';
-    });
+    }); });
   });
 
   // ---------------- terms, privacy, light/dark ----------------
