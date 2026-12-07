@@ -43,7 +43,10 @@ jobs:
           EOF
 
           cat > android/build.gradle <<'EOF'
-          plugins { id 'com.android.application' version '8.5.2' apply false }
+          plugins {
+            id 'com.android.application' version '8.5.2' apply false
+            id 'com.google.gms.google-services' version '4.4.2' apply false
+          }
           EOF
 
           cat > android/gradle.properties <<'EOF'
@@ -89,7 +92,13 @@ jobs:
               targetCompatibility JavaVersion.VERSION_17
             }
           }
-          dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
+          dependencies {
+            implementation 'androidx.webkit:webkit:1.11.0'
+            implementation platform('com.google.firebase:firebase-bom:33.7.0')
+            implementation 'com.google.firebase:firebase-messaging'
+          }
+          // phone notifications switch on when the Firebase file is present
+          if (file('google-services.json').exists()) { apply plugin: 'com.google.gms.google-services' }
           EOF
 
           cat > android/app/src/main/AndroidManifest.xml <<'EOF'
@@ -98,6 +107,7 @@ jobs:
             <uses-permission android:name="android.permission.INTERNET" />
             <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
             <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+            <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
             <application
                 android:label="Tokyo Drive"
                 android:icon="@drawable/ic_launcher"
@@ -106,6 +116,7 @@ jobs:
               <activity
                   android:name=".MainActivity"
                   android:exported="true"
+                  android:launchMode="singleTask"
                   android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
                   android:windowSoftInputMode="adjustResize">
                 <intent-filter>
@@ -113,6 +124,14 @@ jobs:
                   <category android:name="android.intent.category.LAUNCHER" />
                 </intent-filter>
               </activity>
+              <service android:name=".PushService" android:exported="false">
+                <intent-filter>
+                  <action android:name="com.google.firebase.MESSAGING_EVENT" />
+                </intent-filter>
+              </service>
+              <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="rides" />
+              <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat" />
+              <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/td_teal" />
             </application>
           </manifest>
           EOF
@@ -128,6 +147,66 @@ jobs:
           </vector>
           EOF
 
+          cat > android/app/src/main/res/drawable/ic_stat.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+            <path android:fillColor="#FFFFFFFF" android:pathData="M12,2a7,7 0 0,1 7,7c0,5.2 -7,13 -7,13s-7,-7.8 -7,-13a7,7 0 0,1 7,-7zM12,6.5a2.5,2.5 0 1,0 0.01,0z" />
+          </vector>
+          EOF
+
+          mkdir -p android/app/src/main/res/values
+          cat > android/app/src/main/res/values/colors.xml <<'EOF'
+          <resources><color name="td_teal">#FF2DD4BF</color></resources>
+          EOF
+
+          cat > android/app/src/main/java/com/tokyodrive/app/PushService.java <<'EOF'
+          package com.tokyodrive.app;
+
+          import android.app.Notification;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.content.Intent;
+          import android.os.Build;
+          import com.google.firebase.messaging.FirebaseMessagingService;
+          import com.google.firebase.messaging.RemoteMessage;
+          import java.util.Map;
+
+          public class PushService extends FirebaseMessagingService {
+            @Override
+            public void onNewToken(String token) {
+              MainActivity.saveToken(this, token);
+            }
+
+            @Override
+            public void onMessageReceived(RemoteMessage m) {
+              Map<String, String> d = m.getData();
+              String title = null, body = null;
+              if (m.getNotification() != null) { title = m.getNotification().getTitle(); body = m.getNotification().getBody(); }
+              if (title == null) title = d.get("title");
+              if (body == null) body = d.get("body");
+              if (title == null) return;
+              if (body == null) body = "";
+              MainActivity.makeChannel(this);
+              Intent open = new Intent(this, MainActivity.class);
+              open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+              PendingIntent pi = PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+              Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, "rides") : new Notification.Builder(this);
+              b.setSmallIcon(R.drawable.ic_stat)
+               .setColor(0xFF2DD4BF)
+               .setContentTitle(title)
+               .setContentText(body)
+               .setStyle(new Notification.BigTextStyle().bigText(body))
+               .setAutoCancel(true)
+               .setContentIntent(pi);
+              if (Build.VERSION.SDK_INT < 26) { b.setPriority(Notification.PRIORITY_HIGH); b.setDefaults(Notification.DEFAULT_ALL); }
+              String tag = d.get("id");
+              NotificationManager nm = getSystemService(NotificationManager.class);
+              if (nm != null) nm.notify(tag != null ? tag : "tokyo", 1, b.build());
+            }
+          }
+          EOF
+
           cat > android/app/src/main/java/com/tokyodrive/app/MainActivity.java <<'EOF'
           package com.tokyodrive.app;
 
@@ -135,6 +214,13 @@ jobs:
           import android.app.Activity;
           import android.content.pm.PackageManager;
           import android.webkit.GeolocationPermissions;
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.content.Context;
+          import android.os.Build;
+          import android.webkit.JavascriptInterface;
+          import org.json.JSONObject;
+          import com.google.firebase.messaging.FirebaseMessaging;
           import android.content.Intent;
           import android.net.Uri;
           import android.os.Bundle;
@@ -155,6 +241,46 @@ jobs:
             private static final int LOC = 2;
             private GeolocationPermissions.Callback geoCb;
             private String geoOrigin;
+            private static final int NOTE = 3;
+
+            static void makeChannel(Context c) {
+              if (Build.VERSION.SDK_INT >= 26) {
+                NotificationChannel ch = new NotificationChannel("rides", "Ride requests", NotificationManager.IMPORTANCE_HIGH);
+                ch.setDescription("New ride requests, shared rides and SMS requests");
+                ch.enableVibration(true);
+                NotificationManager nm = c.getSystemService(NotificationManager.class);
+                if (nm != null) nm.createNotificationChannel(ch);
+              }
+            }
+
+            static void saveToken(Context c, String t) {
+              c.getSharedPreferences("td", Context.MODE_PRIVATE).edit().putString("push", t).apply();
+            }
+
+            private void sendToken(final String t) {
+              runOnUiThread(new Runnable() { public void run() {
+                if (web != null) web.evaluateJavascript("window.tdOnPushToken&&window.tdOnPushToken(" + JSONObject.quote(t) + ")", null);
+              } });
+            }
+
+            public class Bridge {
+              @JavascriptInterface
+              public String pushToken() {
+                return getSharedPreferences("td", Context.MODE_PRIVATE).getString("push", "");
+              }
+              @JavascriptInterface
+              public boolean canNotify() {
+                return Build.VERSION.SDK_INT < 33 || checkSelfPermission("android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED;
+              }
+              @JavascriptInterface
+              public void askNotify() {
+                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+                  runOnUiThread(new Runnable() { public void run() {
+                    requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, NOTE);
+                  } });
+                }
+              }
+            }
 
             @Override
             protected void onCreate(Bundle saved) {
@@ -168,6 +294,16 @@ jobs:
               s.setDatabaseEnabled(true);
               s.setAllowFileAccess(false);
               s.setGeolocationEnabled(true);
+              makeChannel(this);
+              web.addJavascriptInterface(new Bridge(), "TDAndroid");
+              try {
+                FirebaseMessaging.getInstance().getToken().addOnCompleteListener(task -> {
+                  if (task.isSuccessful() && task.getResult() != null) {
+                    saveToken(MainActivity.this, task.getResult());
+                    sendToken(task.getResult());
+                  }
+                });
+              } catch (Exception e) { }
               final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                   .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                   .build();
@@ -251,6 +387,17 @@ jobs:
             echo "Signing with the Tokyo Drive key"
           else
             echo "::warning::The TD_KEYSTORE secret is missing, so this app won't install over an earlier one"
+          fi
+
+      - name: Add the Firebase settings for phone notifications
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+            echo "Phone notifications are on"
+          else
+            echo "::warning::The GOOGLE_SERVICES_JSON secret is missing, so this app can't receive notifications"
           fi
 
       - name: Build the app
