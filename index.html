@@ -524,6 +524,12 @@ dialog.legal h4{margin:14px 0 4px;font-size:15px}dialog.legal p,dialog.legal li{
 .gmk.pin::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--red);transform:translate(0,-60%) rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);box-sizing:border-box}
 .tmap .leaflet-control-attribution{font-size:9px}
 .pick.g{position:relative;height:300px}
+/* update 14: video adverts */
+.ad.vid{position:relative;background:#000}
+.ad.vid video{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px;background:#000}
+.adsnd{position:absolute;left:10px;bottom:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2}
+.adsnd svg{width:20px;height:20px}
+.vidprev{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:14px;background:#000;margin:0 0 8px}
 /* update 12: support messages */
 .hpthread{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;padding:6px 2px 10px}
 .hpthread .msg time{display:block}
@@ -1424,11 +1430,19 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <h4 class="subh">Add an advert</h4>
   <div class="card adform">
     <label class="f">Advert type</label>
-    <div class="tog" id="aKind"><button type="button" data-k="picture" aria-pressed="true">Picture</button><button type="button" data-k="text" aria-pressed="false">Text</button></div>
+    <div class="tog" id="aKind"><button type="button" data-k="picture" aria-pressed="true">Picture</button><button type="button" data-k="video" aria-pressed="false">Video</button><button type="button" data-k="text" aria-pressed="false">Text</button></div>
+    <div id="aVidWrap" hidden>
+      <label class="f">Video (needed for a video advert)</label>
+      <video id="aVidPrev" class="vidprev" muted playsinline controls hidden></video>
+      <button class="go ghost" id="aVidBtn" type="button">Choose video</button><input type="file" id="aVidFile" accept="video/mp4,video/webm,video/quicktime,video/3gpp,video/*" hidden>
+      <p class="hint" id="aVidNote">Up to 60 seconds and 25 MB. It plays from start to finish, without sound unless people tap the speaker. The advert frame is wide (16:7), so film sideways: the top and bottom of upright phone videos get cut off. Keep it short and small, because viewers pay for the data: 15–30 seconds and under 5 MB is ideal.</p>
+    </div>
+    <div id="aPicWrap">
     <label class="f" id="aPicNote">Picture (needed for a picture advert)</label>
     <div class="thumbs" id="aImgThumb"></div>
     <button class="go ghost" id="aImgBtn" type="button">Choose picture</button><input type="file" id="aImgFile" accept="image/*" hidden>
     <p class="hint">After you choose a picture you’ll fit it into the advert frame with grid lines. To design one that fits exactly, make it 1600 × 700 pixels (16:7).</p>
+    </div>
     <label class="f" for="aTitle" id="aTitleLbl">Business name (shown in your list)</label>
     <input class="txt" id="aTitle" type="text" maxlength="60" placeholder="Mutoko Hardware">
     <div id="aBodyWrap" hidden><label class="f" for="aBody">Short text</label>
@@ -1438,8 +1452,9 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     <label class="f" for="aMsg">Message people send when they tap (WhatsApp)</label>
     <input class="txt" id="aMsg" type="text" maxlength="200" placeholder="Hi, I saw your advert on Tokyo Drive.">
     <p class="hint">Starts their WhatsApp chat with the advertiser. Leave empty to use the example above.</p>
-    <label class="f">Stays on screen for</label>
-    <div class="pills" id="aSec"><button type="button" data-s="5" aria-pressed="true">5s</button><button type="button" data-s="10" aria-pressed="false">10s</button><button type="button" data-s="15" aria-pressed="false">15s</button><button type="button" data-s="20" aria-pressed="false">20s</button></div>
+    <div id="aSecWrap"><label class="f">Stays on screen for</label>
+    <div class="pills" id="aSec"><button type="button" data-s="5" aria-pressed="true">5s</button><button type="button" data-s="10" aria-pressed="false">10s</button><button type="button" data-s="15" aria-pressed="false">15s</button><button type="button" data-s="20" aria-pressed="false">20s</button></div></div>
+    <p class="hint" id="aVidLen" hidden></p>
     <label class="f">Repeats after</label>
     <div class="pills" id="aGap"><button type="button" data-g="5" aria-pressed="true">5 ads</button><button type="button" data-g="6" aria-pressed="false">6 ads</button><button type="button" data-g="7" aria-pressed="false">7 ads</button><button type="button" data-g="10" aria-pressed="false">10 ads</button></div>
     <p class="hint" id="aGapHint">Shows again after 5 other slides.</p>
@@ -1456,6 +1471,15 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     </div>
     <div class="err" id="aErr" role="alert"></div>
     <button class="go" id="aSave" type="button">Publish advert</button>
+  </div>
+  <h4 class="subh">“Your ad could be here” slide</h4>
+  <div class="card adform">
+    <p class="hint" style="margin:0 0 8px">The slide that asks businesses to advertise with you. Tapping it opens your WhatsApp.</p>
+    <label class="f">Stays on screen for</label>
+    <div class="pills" id="hSec"><button type="button" data-v="5" aria-pressed="true">5s</button><button type="button" data-v="10" aria-pressed="false">10s</button><button type="button" data-v="15" aria-pressed="false">15s</button><button type="button" data-v="20" aria-pressed="false">20s</button></div>
+    <label class="f">Shows after</label>
+    <div class="pills" id="hEvery"><button type="button" data-v="2" aria-pressed="false">2 ads</button><button type="button" data-v="3" aria-pressed="false">3 ads</button><button type="button" data-v="5" aria-pressed="false">5 ads</button><button type="button" data-v="7" aria-pressed="false">7 ads</button><button type="button" data-v="10" aria-pressed="false">10 ads</button><button type="button" data-v="round" aria-pressed="true">Every advert once</button></div>
+    <p class="hint" id="hNote" style="margin:6px 0 0"></p>
   </div>
   <div class="sl">Your adverts</div>
   <div id="aList"></div>
@@ -2680,12 +2704,14 @@ function tdStart(){
 
   // ---------------- adverts and tips (admin) ----------------
   var ADMIN_WA='263786863280', ADMIN_WA_TEXT='What packages do you have available for advertisement on Tokyo Drive?';
-  var AF={kind:'picture',tier:'normal',img:null,sec:5,gap:5,ring:'purple',anim:'flash'}, TF={to:'both',sec:5};
+  var AF={kind:'picture',tier:'normal',img:null,sec:5,gap:5,ring:'purple',anim:'flash',vid:null,vidSecs:0}, TF={to:'both',sec:5};
   function pick(sel,attr,on){ each(sel+' button',function(b){ b.addEventListener('click',function(){ each(sel+' button',function(x){ x.setAttribute('aria-pressed',String(x===b)); }); on(b.getAttribute(attr)); }); }); }
   function adForm(){
-    var pic=AF.kind==='picture', prem=AF.tier==='premium';
-    $('aBodyWrap').hidden=pic; $('aPicNote').textContent=pic?'Picture (needed for a picture advert)':'Picture (optional)';
-    $('aTitleLbl').textContent=pic?'Business name (shown in your list)':'Business name or headline';
+    var pic=AF.kind==='picture', vid=AF.kind==='video', prem=AF.tier==='premium';
+    $('aBodyWrap').hidden=pic||vid; $('aPicNote').textContent=pic?'Picture (needed for a picture advert)':'Picture (optional)';
+    $('aPicWrap').hidden=vid; $('aVidWrap').hidden=!vid; $('aSecWrap').hidden=vid; $('aVidLen').hidden=!vid;
+    $('aVidLen').textContent=AF.vidSecs?'Plays the whole video: '+AF.vidSecs+' seconds.':'Plays the whole video, however long it is.';
+    $('aTitleLbl').textContent=pic||vid?'Business name (shown in your list)':'Business name or headline';
     $('aPremWrap').hidden=!prem;
     $('aGapHint').textContent='Shows again after '+AF.gap+' other slides.';
     var pv=$('aPrev'); pv.className='ad adprev premium ring-'+AF.ring+' anim-'+AF.anim;
@@ -2713,7 +2739,7 @@ function tdStart(){
       var c=mk('div','card adrow'), live=a.active&&(!a.ends_at||Date.parse(a.ends_at)>Date.now());
       if(a.image_url){ var im=document.createElement('img'); im.src=a.image_url; im.alt=''; im.className='adthumb'; c.appendChild(im); }
       c.appendChild(mk('strong','',a.title+(a.tier==='premium'?' (premium)':'')));
-      c.appendChild(mk('span','',(a.kind==='picture'?'Picture':'Text')+' advert, '+a.seconds+' seconds, repeats after '+a.gap+' slides'+(a.tier==='premium'?'. '+RING_N[a.ring]+' ring, '+ANIM_N[a.anim]+'.':'.')));
+      c.appendChild(mk('span','',(a.kind==='picture'?'Picture':a.kind==='video'?'Video':'Text')+' advert, '+(a.kind==='video'?'plays all '+a.seconds+' seconds':a.seconds+' seconds')+', repeats after '+a.gap+' slides'+(a.tier==='premium'?'. '+RING_N[a.ring]+' ring, '+ANIM_N[a.anim]+'.':'.')));
       c.appendChild(mk('span','',(live?'Running':'Stopped')+(a.ends_at?', until '+new Date(a.ends_at).toLocaleDateString():'')+'. '+a.views+' views, '+a.taps+' taps.'));
       var row=mk('div','btns'), tg=mk('button','go ghost',a.active?'Pause':'Resume'), del=mk('button','go ghost','Delete');
       tg.type=del.type='button'; row.style.marginTop='10px';
@@ -2742,16 +2768,58 @@ function tdStart(){
     var t=$('aTitle').value.trim(), days=parseInt($('aDays').value,10)||0, btn=this; $('aErr').textContent='';
     if(t.length<2){ $('aErr').textContent='Add the business name.'; return; }
     if(AF.kind==='picture'&&!AF.img){ $('aErr').textContent='Add the advert picture.'; return; }
+    if(AF.kind==='video'&&!AF.vid){ $('aErr').textContent='Add the advert video.'; return; }
     if(days<1||days>365){ $('aErr').textContent='Choose between 1 and 365 days.'; return; }
     act(btn,async function(){
-      var url=null; if(AF.img) url=pub(await upload('photos','ad',AF.img));
-      await q(sb.from('ads').insert({title:t,body:AF.kind==='text'?($('aBody').value.trim()||null):null,link:$('aLink').value.trim()||null,image_url:url,
-        msg:$('aMsg').value.trim()||null,kind:AF.kind,seconds:AF.sec,gap:AF.gap,tier:AF.tier,ring:AF.ring,anim:AF.anim,show_to:['passenger','driver','fleet manager'],
+      var url=null, vurl=null, isV=AF.kind==='video';
+      if(isV){
+        var f=AF.vid, ext=(f.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4', path=me.id+'/'+Date.now()+'.'+ext;
+        btn.textContent='Uploading the video…';
+        var up=await sb.storage.from('adverts').upload(path,f,{contentType:f.type||'video/mp4',cacheControl:'31536000'});
+        btn.textContent='Publish advert'; if(up.error) throw up.error;
+        vurl=sb.storage.from('adverts').getPublicUrl(path).data.publicUrl;
+      }
+      if(AF.img) url=pub(await upload('photos','ad',AF.img));
+      await q(sb.from('ads').insert({title:t,body:AF.kind==='text'?($('aBody').value.trim()||null):null,link:$('aLink').value.trim()||null,image_url:url,video_url:vurl,
+        msg:$('aMsg').value.trim()||null,kind:AF.kind,seconds:isV?AF.vidSecs:AF.sec,gap:AF.gap,tier:AF.tier,ring:AF.ring,anim:AF.anim,show_to:['passenger','driver','fleet manager'],
         ends_at:new Date(Date.now()+days*864e5).toISOString()}));
       $('aTitle').value=''; $('aBody').value=''; $('aLink').value=''; $('aMsg').value=''; AF.img=null; thumbs($('aImgThumb'),[],null);
+      AF.vid=null; AF.vidSecs=0; var vp=$('aVidPrev'); vp.hidden=true; vp.removeAttribute('src'); adForm();
       toast('Advert published.'); await loadAdsAdmin(); loadAd();
     });
   });
+  // choosing the advert video: check length and size, and take a still from it to show while it loads
+  $('aVidBtn').addEventListener('click',function(){ $('aVidFile').click(); });
+  $('aVidFile').addEventListener('change',function(){
+    var f=this.files[0]; this.value=''; if(!f) return; $('aErr').textContent='';
+    if(f.size>25*1048576){ $('aErr').textContent='That video is '+(f.size/1048576).toFixed(1)+' MB. The limit is 25 MB, so shorten or compress it first.'; return; }
+    var u=URL.createObjectURL(f), v=$('aVidPrev'), done=false;
+    v.onloadedmetadata=function(){
+      var d=v.duration;
+      if(!isFinite(d)||d<=0){ $('aErr').textContent='This video can’t be played on phones. Save it as MP4 and try again.'; return; }
+      if(d>60.5){ $('aErr').textContent='That video is '+Math.round(d)+' seconds. Keep advert videos to 60 seconds or less.'; v.hidden=true; return; }
+      AF.vid=f; AF.vidSecs=Math.max(1,Math.round(d)); v.hidden=false; adForm();
+      try{ v.currentTime=Math.min(1,d/2); }catch(e){}
+    };
+    v.onseeked=function(){
+      if(done) return; done=true;
+      try{ var c=document.createElement('canvas'); c.width=1280; c.height=560; var g=c.getContext('2d'), vw=v.videoWidth, vh=v.videoHeight, sc=Math.max(1280/vw,560/vh);
+        g.drawImage(v,(1280-vw*sc)/2,(560-vh*sc)/2,vw*sc,vh*sc); AF.img=c.toDataURL('image/jpeg',0.8); }catch(e){}
+    };
+    v.onerror=function(){ $('aErr').textContent='This video can’t be played on phones. Save it as MP4 and try again.'; };
+    v.src=u; v.load();
+    $('aVidNote').textContent=f.name+', '+(f.size/1048576).toFixed(1)+' MB. '+(f.size>5*1048576?'That’s quite big for people on mobile data. Under 5 MB is better. ':'')+'Plays without sound unless people tap the speaker.';
+  });
+  function houseForm(){
+    each('#hSec button',function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-v')===String(HOUSE.secs))); });
+    each('#hEvery button',function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-v')===String(HOUSE.every))); });
+    $('hNote').textContent='Shows for '+HOUSE.secs+' seconds, '+(HOUSE.every==='round'?'after every advert has had a turn.':'after every '+HOUSE.every+' adverts.')+' When there are no adverts, it’s the only slide.';
+  }
+  function houseSave(key,val){
+    act(null,async function(){ await q(sb.from('app_settings').upsert({key:key,value:String(val),updated_at:new Date().toISOString()})); toast('Saved.'); loadAd(); });
+  }
+  each('#hSec button',function(b){ b.addEventListener('click',function(){ HOUSE.secs=+b.getAttribute('data-v'); houseForm(); houseSave('house_ad_seconds',HOUSE.secs); }); });
+  each('#hEvery button',function(b){ b.addEventListener('click',function(){ var v=b.getAttribute('data-v'); HOUSE.every=v==='round'?'round':+v; houseForm(); houseSave('house_ad_every',HOUSE.every); }); });
   $('tSave').addEventListener('click',function(){
     var b=$('tBody').value.trim(), btn=this; $('tErr').textContent='';
     if(b.length<5){ $('tErr').textContent='Write the tip (at least 5 letters).'; return; }
@@ -2762,7 +2830,9 @@ function tdStart(){
   });
 
   // ---------------- adverts: sliding pictures ----------------
-  var seenAds={}, AD={list:[],t:null,n:0,last:{},round:{},cur:null};
+  var seenAds={}, AD={list:[],t:null,n:0,last:{},round:{},cur:null,since:0}, HOUSE={secs:5,every:'round'};
+  var SNDOFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var SNDON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
   var AD_MSG='Hi, I saw your advert on Tokyo Drive.';
   function adLink(l,msg){
     l=(l||'').trim(); if(!l) return '';
@@ -2787,7 +2857,15 @@ function tdStart(){
       return el;
     }
     if(a.tier==='premium') el.className+=' premium ring-'+(a.ring||'purple')+' anim-'+(a.anim||'flash');
-    if(a.kind==='picture'&&a.image_url){
+    if(a.kind==='video'&&a.video_url){
+      el.classList.add('pic','vid'); var v=document.createElement('video');
+      v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.setAttribute('muted','');
+      v.preload='auto'; if(a.image_url) v.poster=a.image_url; v.src=a.video_url; v.setAttribute('aria-label',a.title);
+      el.appendChild(v);
+      var sn=mk('button','adsnd'); sn.type='button'; sn.innerHTML=SNDOFF; sn.setAttribute('aria-label','Turn sound on');
+      sn.onclick=function(e){ e.stopPropagation(); v.muted=!v.muted; sn.innerHTML=v.muted?SNDOFF:SNDON; sn.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off'); };
+      el.appendChild(sn);
+    } else if(a.kind==='picture'&&a.image_url){
       el.classList.add('pic'); var im=document.createElement('img'); im.src=a.image_url; im.alt=a.title; el.appendChild(im);
     } else {
       var ia=mk('span','adimg');
@@ -2803,7 +2881,8 @@ function tdStart(){
   // and once every advert has had a turn the "Your ad could be here" slide closes the round
   function pickAd(){
     var L=AD.list; if(!L.length) return null;
-    if(L.every(function(a){ return AD.round[a.id]; })){ AD.round={}; return null; }
+    if(HOUSE.every!=='round'&&AD.since>=HOUSE.every){ AD.since=0; return null; }
+    if(L.every(function(a){ return AD.round[a.id]; })){ AD.round={}; if(HOUSE.every==='round') return null; }
     function wait(a){ return AD.last[a.id]===undefined?1e9:AD.n-AD.last[a.id]; }
     function best(arr){ return arr.slice().sort(function(x,y){ return (wait(y)-wait(x))||((y.tier==='premium')-(x.tier==='premium')); })[0]; }
     var due=L.filter(function(a){ return wait(a)>a.gap; });
@@ -2820,24 +2899,47 @@ function tdStart(){
   function nextAd(){ keepScroll(nextAd0); }
   function nextAd0(){
     clearTimeout(AD.t);
-    var a=pickAd(); if(a){ AD.last[a.id]=AD.n; AD.round[a.id]=1; } AD.n++;
-    var box=$('adBox'), track=$('adTrack'), old=track.lastElementChild, secs=a?a.seconds:5;
+    var a=pickAd(); if(a){ AD.last[a.id]=AD.n; AD.round[a.id]=1; AD.since++; } else AD.since=0; AD.n++;
+    var box=$('adBox'), track=$('adTrack'), old=track.lastElementChild, secs=a?a.seconds:HOUSE.secs;
     if(!a&&!AD.list.length&&old&&old.getAttribute('data-def')){ box.hidden=false; return; }
     var el=mk('div','slide'); el.appendChild(slideEl(a)); if(!a) el.setAttribute('data-def','1');
-    if(old){ old.classList.remove('adin'); old.classList.add('adout'); setTimeout(function(){ if(old.parentNode) old.parentNode.removeChild(old); },450); el.classList.add('adin'); }
+    if(old){ var ov=old.querySelector('video'); if(ov){ try{ ov.pause(); }catch(e){} }
+      old.classList.remove('adin'); old.classList.add('adout'); setTimeout(function(){ if(old.parentNode){ var v2=old.querySelector('video'); if(v2){ v2.removeAttribute('src'); try{ v2.load(); }catch(e){} } old.parentNode.removeChild(old); } },450); el.classList.add('adin'); }
     track.appendChild(el); box.hidden=false; AD.cur=a;
-    var bar=$('adBar'); bar.style.transition='none'; bar.style.width='0%'; void bar.offsetWidth; bar.style.transition='width '+secs+'s linear'; bar.style.width='100%';
+    var bar=$('adBar'); bar.style.transition='none'; bar.style.width='0%'; void bar.offsetWidth;
     if(a&&!seenAds[a.id]){ seenAds[a.id]=1; sb.rpc('ad_event',{p_ad:a.id,p_kind:'view'}).then(function(){},function(){}); }
+    var vid=el.querySelector('video');
+    if(vid){
+      // a video advert plays to the end; if it can't start within 10 seconds it's skipped
+      var tok={}, started=false; AD.tok=tok;
+      var go=function(){ if(AD.tok===tok){ AD.tok=null; nextAd(); } };
+      vid.addEventListener('playing',function(){ started=true; });
+      vid.addEventListener('timeupdate',function(){ if(vid.duration) bar.style.width=(100*vid.currentTime/vid.duration)+'%'; });
+      vid.addEventListener('ended',go);
+      vid.addEventListener('error',function(){ setTimeout(go,1500); });
+      var pr=vid.play(); if(pr&&pr.catch) pr.catch(function(){});
+      setTimeout(function(){ if(!started) go(); },10000);
+      AD.t=setTimeout(go,((a.seconds||30)+20)*1000);
+      return;
+    }
+    AD.tok=null;
+    bar.style.transition='width '+secs+'s linear'; bar.style.width='100%';
     AD.t=setTimeout(nextAd,secs*1000);
   }
   async function loadAd(){
     try{
       var ads=await q(sb.from('ads').select('*').eq('active',true)), now=Date.now();
       ads=ads.filter(function(a){ return (a.show_to||[]).indexOf(role)>-1 && (!a.ends_at||Date.parse(a.ends_at)>now) && (!a.starts_at||Date.parse(a.starts_at)<=now); });
+      ads=ads.filter(function(a){ return a.kind!=='video'||a.video_url; });
       ads.forEach(function(a){ a.seconds=a.seconds||5; a.gap=a.gap||5; });
       AD.list=ads;
+      try{
+        var hs=await q(sb.from('app_settings').select('key,value').in('key',['house_ad_seconds','house_ad_every']));
+        hs.forEach(function(r){ if(r.key==='house_ad_seconds'&&[5,10,15,20].indexOf(+r.value)>-1) HOUSE.secs=+r.value; if(r.key==='house_ad_every') HOUSE.every=r.value==='round'?'round':(+r.value>=1?+r.value:'round'); });
+      }catch(e){}
+      if(me.admin) houseForm();
     }catch(e){ AD.list=[]; }
-    AD.n=0; AD.last={}; AD.round={}; $('adTrack').textContent=''; nextAd();
+    AD.tok=null; AD.n=0; AD.last={}; AD.round={}; AD.since=0; $('adTrack').textContent=''; nextAd();
   }
   (function(){ var x0=null, box=$('adBox');
     box.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
