@@ -521,6 +521,48 @@ dialog.legal h4{margin:14px 0 4px;font-size:15px}dialog.legal p,dialog.legal li{
 .gmk.pin::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--red);transform:translate(0,-60%) rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);box-sizing:border-box}
 .tmap .leaflet-control-attribution{font-size:9px}
 .pick.g{position:relative;height:300px}
+/* update 10 */
+.pinnote{margin:6px 2px 0;font-size:13.5px;font-weight:600;color:var(--accent,#0F766E);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pinnote button{background:none;border:0;padding:0;color:var(--muted);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.swapbox p{margin:0 0 10px}
+.commbar{border-radius:16px;padding:12px 14px;margin:0 0 12px;background:#FEF3C7;color:#78350F;font-size:14.5px;line-height:1.4}
+html.dark .commbar{background:#3B2A06;color:#FDE68A}
+.commbar.bad{background:#FEE2E2;color:#7F1D1D}html.dark .commbar.bad{background:#3F1010;color:#FECACA}
+.commbar button{margin-top:8px;background:none;border:0;padding:0;font:inherit;font-weight:800;color:inherit;text-decoration:underline;cursor:pointer}
+.chat{margin:12px 0}
+.chat h2{font-size:18px;margin:0 0 2px}
+.chatlist{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px 2px;scroll-behavior:smooth}
+.msg{max-width:84%;padding:8px 12px;border-radius:14px;background:var(--tint);border:1px solid var(--line);align-self:flex-start;font-size:14.5px;line-height:1.35;word-wrap:break-word}
+.msg.me{align-self:flex-end}
+.msg.driver{background:#FEF3C7;border-color:#F59E0B;color:#422006}
+html.dark .msg.driver{background:#3B2A06;border-color:#B45309;color:#FDE68A}
+.msg .who{display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:800;margin:0 0 2px}
+.msg .rb{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#DBEAFE;color:#1E3A8A}
+.msg.driver .rb{background:#F59E0B;color:#1C1302}
+.msg time{display:block;font-size:11px;opacity:.6;margin-top:3px}
+.chatform{display:flex;gap:8px;align-items:center}
+.chatform .txt{flex:1;margin:0}
+.chatform .go{width:auto;padding:0 18px;margin:0;min-height:48px}
+.codebox{margin:12px 0}
+.coderow{display:flex;gap:8px}.coderow .txt{flex:1;margin:0;letter-spacing:.3em;font-weight:800}.coderow .go{width:auto;margin:0;padding:0 20px}
+.codechip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;border:2px dashed var(--line);margin:10px 0}
+.codechip strong{font-size:26px;letter-spacing:.25em}
+.livecard{display:grid;gap:2px}
+.livecard .st{font-weight:800}.livecard .st.pick{color:#0EA5E9}.livecard .st.run{color:#16A34A}
+.evrow{display:flex;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.evrow b{min-width:66px;white-space:nowrap}
+.adcrop{position:relative;width:100%;aspect-ratio:16/7;overflow:hidden;border-radius:14px;background:#111;touch-action:none;cursor:grab}
+.adcrop img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.acgrid{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px #fff;
+  background-image:linear-gradient(to right,transparent calc(33.333% - 1px),rgba(255,255,255,.75) calc(33.333% - 1px),rgba(255,255,255,.75) 33.333%,transparent 33.333%,transparent calc(66.666% - 1px),rgba(255,255,255,.75) calc(66.666% - 1px),rgba(255,255,255,.75) 66.666%,transparent 66.666%),
+  linear-gradient(to bottom,transparent calc(33.333% - 1px),rgba(255,255,255,.75) calc(33.333% - 1px),rgba(255,255,255,.75) 33.333%,transparent 33.333%,transparent calc(66.666% - 1px),rgba(255,255,255,.75) calc(66.666% - 1px),rgba(255,255,255,.75) 66.666%,transparent 66.666%)}
+.acgrid .safe{position:absolute;inset:8% 5%;border:2px dashed rgba(255,255,255,.9);border-radius:8px}
+.pstat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.pstat div{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px}
+.pstat strong{display:block;font-size:18px}.pstat span{font-size:12.5px;color:var(--muted)}
+.carpics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.carpics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;cursor:pointer}
+.billrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 /* offline (SMS) mode */
 #offline{position:fixed;inset:0;z-index:900;overflow-y:auto;background:var(--bg,#F3F7F7);color:var(--ink)}
 html.dark #offline{background:#0B1424}
@@ -855,12 +897,15 @@ setTimeout(function(){ hideSplash(0); }, 25000);
           </svg>
         </div>
         <div id="myGroup"></div>
+        <div id="myChat"></div>
         <div id="req">
           <label class="sl" for="from"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z" fill="currentColor"/></svg></span>Pickup</label>
-          <div class="pf"><svg class="lead" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7.6 2.9L13.5 21z" fill="currentColor"/></svg><input class="txt" id="from" type="text" value="My current location" autocomplete="off"><button class="mapbtn" id="mFrom" type="button" aria-label="Choose pickup on the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg>Map</button></div>
+          <div class="pf"><svg class="lead" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7.6 2.9L13.5 21z" fill="currentColor"/></svg><input class="txt" id="from" type="text" placeholder="My current location" autocomplete="off"><button class="mapbtn" id="mFrom" type="button" aria-label="Choose pickup on the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg>Map</button></div>
+          <p class="pinnote" id="pinFrom" hidden></p>
           <ul class="sugg" id="sgFrom"></ul>
           <label class="sl" for="to"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21V3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6.5 4h12l-2.5 4 2.5 4h-12z" fill="currentColor"/><path d="M9.5 4v4h3V4zM12.5 8v4h3V8zM6.5 8v4h3V8z" fill="var(--chip)" opacity=".55"/></svg></span>Where to?</label>
           <div class="pf"><svg class="lead" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z" fill="currentColor"/></svg><input class="txt" id="to" type="text" placeholder="Destination" autocomplete="off"><button class="mapbtn" id="mTo" type="button" aria-label="Choose destination on the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg>Map</button></div>
+          <p class="pinnote" id="pinTo" hidden></p>
           <ul class="sugg" id="sgTo"></ul>
           <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M3 10h18M6.5 15h4" stroke="currentColor" stroke-width="2.1"/></svg></span>How will you pay?</div>
           <div class="tog" id="payTog">
@@ -900,6 +945,13 @@ setTimeout(function(){ hideSplash(0); }, 25000);
           </div>
           <div class="rate" id="pRate" hidden><strong>Rate your driver</strong><div class="stars" id="pStars"><button type="button" data-v="1" aria-label="1 star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" data-v="2" aria-label="2 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" data-v="3" aria-label="3 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" data-v="4" aria-label="4 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" data-v="5" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button></div><textarea class="txt rcom" id="pCom" maxlength="200" rows="2" placeholder="Add a comment (optional)" hidden></textarea><button class="go" id="pRateSend" type="button" hidden>Send rating</button><p class="demo" id="pRateNote"></p></div>
           <button class="go ghost" id="pDone" type="button" hidden>Back to home</button>
+          <div id="pSwapWrap" hidden>
+            <button class="go ghost" id="pSwap" type="button">Choose another driver</button>
+            <div class="card swapbox" id="pSwapBox" hidden>
+              <p id="pSwapText"></p>
+              <div class="btns"><button class="go" id="pSwapYes" type="button">Yes, find another driver</button><button class="go ghost" id="pSwapNo" type="button">Keep this driver</button></div>
+            </div>
+          </div>
           <button class="out" id="pCancelTrip" type="button" hidden>Cancel ride</button>
         </div>
       </div>
@@ -935,6 +987,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
           <div class="card"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3" stroke="currentColor" stroke-width="2" fill="none"/><rect x="3.5" y="7.5" width="17" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="13.5" r="1.5" fill="currentColor"/></svg></span><div><strong id="dEarn">$0.00</strong><span>Earned today</span></div></div>
         </div>
         <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.4 6.6a8 8 0 1 0 11.2 0" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round"/></svg></span>Status</div>
+        <div class="commbar" id="dCommBar" hidden></div>
         <div class="panel" id="d-off">
           <h2>You’re offline</h2>
           <p>Go online to get ride requests around Mutoko.</p>
@@ -948,6 +1001,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
         </div>
         <div class="panel" id="d-req" style="display:none">
           <h2>New ride request</h2>
+          <div id="rMapWrap" hidden><div class="tmap" id="rMap"></div><p class="mapinfo" id="rMapInfo"></p></div>
           <p id="rWho"></p>
           <div class="card"><strong id="rFrom"></strong> to <strong id="rTo"></strong><br><span id="rPay"></span></div>
           <p class="err" id="rPayWarn"></p>
@@ -966,6 +1020,11 @@ setTimeout(function(){ hideSplash(0); }, 25000);
         <div class="panel" id="d-sent" style="display:none">
           <h2>Price sent</h2>
           <p>You asked for <span class="num" id="sentFare"></span>. Waiting for the passenger to answer.</p>
+          <button class="go ghost" id="sEdit" type="button">Change my price</button>
+          <div class="cbox" id="sBox" hidden>
+            <div class="fare"><button type="button" id="sm" aria-label="Lower price">−</button><input class="txt" id="sfare" type="text" inputmode="decimal" aria-label="Your new price in US dollars"><button type="button" id="sp" aria-label="Raise price">+</button></div>
+            <button class="go" id="sSend" type="button">Send new price</button>
+          </div>
           <button class="out" id="dWithdraw" type="button">Withdraw my price</button>
         </div>
         <div class="panel" id="d-counter" style="display:none">
@@ -976,9 +1035,22 @@ setTimeout(function(){ hideSplash(0); }, 25000);
             <button class="go" id="kAccept" type="button">Accept</button>
             <button class="go ghost" id="kKeep" type="button">Keep my price</button>
           </div>
+          <button class="go ghost" id="kEdit" type="button" style="margin-top:10px">Send a new price</button>
+          <div class="cbox" id="kBox" hidden>
+            <p class="hint" style="margin:0 0 8px">Change your price and send it back to the passenger.</p>
+            <div class="fare"><button type="button" id="km" aria-label="Lower price">−</button><input class="txt" id="kfare" type="text" inputmode="decimal" aria-label="Your new price in US dollars"><button type="button" id="kp" aria-label="Raise price">+</button></div>
+            <button class="go" id="kSend" type="button">Send new price</button>
+          </div>
           <button class="out" id="kDecline" type="button">Decline</button>
         </div>
         <div class="panel" id="d-group" style="display:none"></div>
+        <div class="panel" id="d-frozen" style="display:none">
+          <h2>Your account is paused</h2>
+          <p id="fzText"></p>
+          <button class="go" id="fzPay" type="button">Pay now</button>
+          <p class="hint" id="fzNote"></p>
+        </div>
+        <div id="dChat"></div>
         <div class="panel" id="d-trip" style="display:none">
           <h2 id="tStage">Pick up your passenger</h2>
           <div class="tmap" id="tMap"></div><p class="mapinfo" id="tMapInfo"></p>
@@ -1015,6 +1087,10 @@ setTimeout(function(){ hideSplash(0); }, 25000);
           <div id="eDrivers"></div>
           <p class="hint" style="margin:8px 0 0">Income is the agreed price of every finished trip, including shared rides, by drivers now in your fleet.</p>
         </div>
+        <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>Trips right now</div>
+        <div id="fLive"></div>
+        <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>Last 24 hours</div>
+        <div id="fEvents"></div>
         <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z" fill="currentColor"/><path d="M10 20.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="2" fill="none"/></svg></span>Requests</div>
         <div id="fReq"></div>
         <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor"/><path d="M2.5 20c.5-3.8 3.2-6 6.5-6s6 2.2 6.5 6zM15.8 13.4c3 .2 5.2 2.2 5.7 5.6h-4.3" fill="currentColor"/></svg></span>Drivers in your fleet</div>
@@ -1038,6 +1114,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
       </div>
       <div class="card menu">
         <button type="button" class="mi" id="miPublish" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3.5h16V16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>App updates</strong><span>Admin: publish a new version</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" id="miComm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16.5" cy="16.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span><strong>Commission</strong><span id="miCommS">Admin: hidden until you switch it on</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miPeople" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor"/><path d="M2.5 20c.5-3.8 3.2-6 6.5-6s6 2.2 6.5 6zM15.8 13.4c3 .2 5.2 2.2 5.7 5.6h-4.3" fill="currentColor"/></svg><span><strong>People</strong><span>Admin: who’s online, block people</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miMapKey" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg><span><strong>Map and SMS settings</strong><span id="miMapKeyS">Admin: street map key and credits</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miAdmin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10v-6z" fill="currentColor"/><path d="M8.5 12l2.4 2.4L15.8 9.5" stroke="var(--card)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Manage drivers</strong><span>Admin: verify, premium, ratings</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1243,6 +1320,45 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <button class="go ghost" id="peRefresh" type="button">Refresh</button>
   <p class="hint">Online means the app was open in the last 2 minutes, in that role.</p>
 </dialog>
+<dialog id="dComm" class="sheet">
+  <h3>Tokyo Drive commission <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <div id="cmBody"></div>
+  <div class="card adform" id="cmForm">
+    <p id="cmHow" style="margin:0 0 10px"></p>
+    <label class="f" for="cmAmt">Amount you sent (USD)</label>
+    <input class="txt" id="cmAmt" type="text" inputmode="decimal">
+    <label class="f" for="cmRef">EcoCash reference</label>
+    <input class="txt" id="cmRef" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="e.g. MP261207.1432.A12345">
+    <div class="err" id="cmErr" role="alert"></div>
+    <button class="go" id="cmSend" type="button">I’ve paid</button>
+  </div>
+  <div id="cmHist"></div>
+  <button class="go ghost" data-close type="button">Close</button>
+</dialog>
+<dialog id="dCommAdmin" class="sheet">
+  <h3>Commission <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <div class="card adform">
+    <label class="row"><span><strong>Charge commission</strong></span><input type="checkbox" class="sw" id="caOn"></label>
+    <p class="hint" id="caState" style="margin:0 0 10px"></p>
+    <label class="f" for="caPct">Percentage of each finished trip</label><input class="txt" id="caPct" type="text" inputmode="decimal" value="10">
+    <label class="f" for="caTo">EcoCash number drivers pay to</label><input class="txt" id="caTo" type="tel" placeholder="0786863280">
+    <div class="err" id="caErr" role="alert"></div>
+    <button class="go" id="caSave" type="button">Save</button>
+    <p class="hint" style="margin:10px 0 0">While it’s off, drivers see nothing about commission. When you switch it on, only trips finished from that moment count, including shared rides (SMS trips are free). Every Sunday each driver gets a bill for the 7 days before. A driver who still hasn’t paid a bill 4 weeks after it came is paused: they can finish a trip in progress but can’t take new rides until they pay. A payment waiting for you to check keeps them going for up to 3 days.</p>
+  </div>
+  <div id="caBody"></div>
+  <button class="go ghost" data-close type="button">Close</button>
+</dialog>
+<dialog id="dAdCrop" class="sheet">
+  <h3>Fit the picture <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <p class="hint" style="margin:0 0 10px">Drag and zoom. Everything inside the frame shows on the advert, exactly this shape. Keep words and logos inside the dashed safe area.</p>
+  <div class="adcrop" id="acBox"><img id="acImg" alt=""><div class="acgrid" aria-hidden="true"><i class="safe"></i></div></div>
+  <label class="f" for="acZoom">Zoom</label>
+  <input type="range" id="acZoom" min="1" max="4" step="0.01" value="1" style="width:100%">
+  <p class="hint" id="acSize"></p>
+  <button class="go" id="acOk" type="button">Use this picture</button>
+  <button class="go ghost" data-close type="button">Cancel</button>
+</dialog>
 <dialog id="dMapKey" class="sheet">
   <h3>Map and SMS settings <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
   <p class="demo">Everyone sees a simple map first. The street map (Geoapify and OpenStreetMap) only loads when someone pinches or taps the map, which keeps you inside Geoapify’s free daily allowance.</p>
@@ -1268,7 +1384,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     <label class="f" id="aPicNote">Picture (needed for a picture advert)</label>
     <div class="thumbs" id="aImgThumb"></div>
     <button class="go ghost" id="aImgBtn" type="button">Choose picture</button><input type="file" id="aImgFile" accept="image/*" hidden>
-    <p class="hint">A wide picture works best, about twice as wide as it is tall.</p>
+    <p class="hint">After you choose a picture you’ll fit it into the advert frame with grid lines. To design one that fits exactly, make it 1600 × 700 pixels (16:7).</p>
     <label class="f" for="aTitle" id="aTitleLbl">Business name (shown in your list)</label>
     <input class="txt" id="aTitle" type="text" maxlength="60" placeholder="Mutoko Hardware">
     <div id="aBodyWrap" hidden><label class="f" for="aBody">Short text</label>
@@ -1318,6 +1434,12 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <h3>Shared rides <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
   <p class="demo" style="margin:0 0 12px" id="gIntro"></p>
   <button class="go" id="gNewBtn" type="button">Start a shared ride</button>
+  <div class="codebox" id="gCodeBox" hidden>
+    <label class="f" for="gCode">Have a join code for a private ride?</label>
+    <div class="coderow"><input class="txt" id="gCode" type="text" inputmode="numeric" maxlength="4" placeholder="4821" autocomplete="off"><button class="go" id="gCodeGo" type="button">Find</button></div>
+    <div class="err" id="gCodeErr" role="alert"></div>
+    <div id="gCodeHit"></div>
+  </div>
   <div class="card gform" id="gNew" hidden>
     <label class="f" for="gFrom">Pickup point (where everyone meets)</label>
     <input class="txt" id="gFrom" type="text" maxlength="80" placeholder="Shaaz shops">
@@ -1332,6 +1454,8 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     <label class="row"><span>I have luggage</span><input type="checkbox" class="sw" id="gLug"></label>
     <div class="tog" id="gPay"><button type="button" data-pay="Cash" aria-pressed="true">Cash</button><button type="button" data-pay="EcoCash" aria-pressed="false">EcoCash</button></div>
     <div class="err" id="gErr" role="alert"></div>
+    <label class="row"><span>Private ride</span><input type="checkbox" class="sw" id="gPriv"></label>
+    <p class="hint" id="gPrivNote" style="margin:-4px 0 10px">Public: every passenger can see and join it.</p>
     <button class="go" id="gCreate" type="button">Post shared ride</button>
   </div>
   <div id="gList"></div>
@@ -1464,6 +1588,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     <li>Drivers must hold a valid driver’s licence, use a roadworthy, licensed and insured vehicle, and have every permit the law requires to carry passengers.</li>
     <li>Drivers must obey all road and transport laws and drive safely.</li>
     <li>“Verified” or “Premium” on a driver only means we looked at the details they sent. It is not a background check, a guarantee or an endorsement.</li>
+    <li>Tokyo Drive may charge drivers a service commission on completed trips. Before it starts, we will tell drivers in the app the rate, how bills work and how to pay. A driver whose commission stays unpaid may have their account paused until it is paid.</li>
   </ul>
   <h4>5. Your safety and conduct</h4>
   <ul>
@@ -1741,6 +1866,7 @@ function tdStart(){
 
   // ---------------- app shell ----------------
   function goApp(r){
+    if(typeof chatStop==='function') chatStop();
     role=r; ls('td-role',r);
     $('home-passenger').style.display=r==='passenger'?'block':'none';
     $('home-driver').style.display=r==='driver'?'block':'none';
@@ -1876,19 +2002,25 @@ function tdStart(){
     else { note.textContent=(r.status==='completed'?'Please pay ':'Pay any time during the trip: ')+amt+'. Then tap I’ve paid.'; $('pPaid').hidden=false; $('pPaid').textContent='I’ve paid '+amt; }
     var fin=r.status==='completed';
     $('pRate').hidden=!fin; $('pDone').hidden=!fin; $('pCancelTrip').hidden=r.status!=='accepted';
+    $('pSwapWrap').hidden=r.status!=='accepted'; $('pSwapBox').hidden=true; $('pSwap').hidden=false;
+    $('pSwapText').textContent='Not happy with '+dd.name.split(' ')[0]+' or the car? Your request opens again so other drivers can send prices. '+dd.name.split(' ')[0]+' won’t be able to take it.';
     if(!fin) resetRate('p');
     pshow('ptrip');
   }
   $('pPaid').addEventListener('click',function(){ var b=this; act(b,async function(){ await q(sb.rpc('mark_paid',{p_ride:P.ride.id})); P.key=''; await refreshP(); }); });
   $('pDone').addEventListener('click',function(){ if(P.ride) ls('td-seen-ride',P.ride.id); P.key=''; refreshP(); });
+  $('pSwap').addEventListener('click',function(){ $('pSwapBox').hidden=false; this.hidden=true; });
+  $('pSwapNo').addEventListener('click',function(){ $('pSwapBox').hidden=true; $('pSwap').hidden=false; });
+  $('pSwapYes').addEventListener('click',function(){ var b=this; act(b,async function(){ await q(sb.rpc('drop_driver',{p_ride:P.ride.id})); shareOff(); P.key=''; toast('Your request is open again. Other drivers can now send their prices.'); await refreshP(); }); });
   $('pCancelTrip').addEventListener('click',function(){ var b=this; act(b,async function(){ await q(sb.rpc('cancel_ride',{p_ride:P.ride.id})); ls('td-seen-ride',P.ride.id); P.key=''; await refreshP(); }); });
   ['cancel','oCancel'].forEach(function(id){
     $(id).addEventListener('click',function(){ var b=this; act(b,async function(){ if(P.ride) await q(sb.rpc('cancel_ride',{p_ride:P.ride.id})); P.key=''; searchMap(false); await refreshP(); }); });
   });
 
   $('find').addEventListener('click',function(){
-    if(!sel.from){ $('rerr').textContent='Type your pickup point.'; return; }
-    if(!sel.to){ $('rerr').textContent='Type where you\u2019re going.'; return; }
+    if(selPt.from&&!$('from').value.trim()){ $('rerr').textContent='Type the name of the pickup point you pinned.'; $('from').focus(); return; }
+    if(!sel.from) sel.from='My current location';
+    if(!sel.to){ $('rerr').textContent=selPt.to?'Type the name of the place you pinned.':'Type where you\u2019re going.'; $('to').focus(); return; }
     act($('find'),async function(){
       var fp=selPt.from||(sel.from==='My current location'?await myPos():await withTimeout(geocode(sel.from),7000));
       var tp=selPt.to||await withTimeout(geocode(sel.to),7000);
@@ -1918,7 +2050,17 @@ function tdStart(){
 
   // ======================= DRIVER =======================
   var D={key:'',trip:null,offer:null,req:null,skipped:{},claimHidden:{},lastAsk:{},seenDecline:{}};
-  function dshow(n){ ['off','wait','req','sent','counter','trip','group'].forEach(function(k){ $('d-'+k).style.display=k===n?'block':'none'; }); }
+  function lostRide(id){
+    return q(sb.from('ride_refusals').select('ride_id').eq('ride_id',id).eq('driver_id',me.id)).then(function(x){
+      if(x.length){ D.skipped[id]=1; toast('The passenger chose another driver for that ride. You’re free for the next request.',true); }
+    }).catch(function(){});
+  }
+  function lostGroup(id){
+    q(sb.from('group_refusals').select('group_id').eq('group_id',id).eq('driver_id',me.id)).then(function(x){
+      if(x.length) toast('The passengers chose another driver for that shared ride.',true);
+    }).catch(function(){});
+  }
+  function dshow(n){ $('sBox').hidden=true; $('kBox').hidden=true; ['off','wait','req','sent','counter','trip','group','frozen'].forEach(function(k){ $('d-'+k).style.display=k===n?'block':'none'; }); }
   function mapState(s){
     $('world').style.transform=s==='pan'?'translate(-120px,40px)':'none';
     $('pax').style.opacity=s==='pan'?'1':'0';
@@ -1940,18 +2082,24 @@ function tdStart(){
     me.driver=await q(sb.from('drivers').select('*').eq('id',me.id).maybeSingle());
     if(!me.driver) return;
     todayStats().catch(function(){});
+    commCheck().catch(function(e){ console.warn(e); });
     // 1) a trip in progress (or just finished and not yet closed)
     var trips=await q(sb.from('rides').select('*, profiles(full_name,rating_avg)').eq('driver_id',me.id).in('status',['accepted','started','completed']).order('accepted_at',{ascending:false}).limit(1));
     var t=trips[0];
     if(t && ls('td-done-trip')!==t.id && (t.status!=='completed' || !t.payment_received_at || D.trip&&D.trip.id===t.id)){
       D.trip=t; var k='t:'+t.id+t.status+!!t.passenger_paid_at+!!t.payment_received_at;
-      tripMapFor('d',t).catch(function(e){ console.warn(e); }); $('dSms').hidden=true;
+      tripMapFor('d',t).catch(function(e){ console.warn(e); }); $('dSms').hidden=true; chatFor('dChat',null);
       if(k!==D.key){ D.key=k; renderDTrip(t); } return;
     }
+    if(D.trip&&D.trip.status!=='completed'){ await lostRide(D.trip.id); }
     D.trip=null; shareOff();
     var gt=await activeDriverGroup();
+    if(!gt&&D.gid){ lostGroup(D.gid); }
+    D.gid=gt&&gt.status!=='completed'?gt.id:null;
+    chatFor('dChat',gt);
     if(gt){ $('dSms').hidden=true; var kg='g:'+gt.id+gt.status+(gt.group_members||[]).map(function(m){ return (m.paid_at?1:0)+''+(m.received_at?1:0)+(m.at_pickup_at?1:0); }).join(''); if(kg!==D.key){ D.key=kg; renderDGroup(gt); } return; }
     loadGroups().catch(function(){});
+    if(CM.s&&CM.s.frozen){ $('dSms').hidden=true; if(me.driver.online){ sb.from('drivers').update({online:false}).eq('id',me.id).then(function(){},function(){}); me.driver.online=false; } if(D.key!=='frozen'){ D.key='frozen'; dshow('frozen'); mapState('idle'); } return; }
     $('dSms').hidden=false;
     if(!me.driver.online){ $('dSms').textContent=''; SB.key=null; if(D.key!=='off'){ D.key='off'; dshow('off'); mapState('idle'); } return; }
     refreshSms().catch(function(e){ console.warn(e); });
@@ -1961,19 +2109,20 @@ function tdStart(){
     if(o && o.rides && o.rides.status==='requested'){
       D.offer=o; var k2='o:'+o.id;
       if(k2===D.key) return; D.key=k2;
-      if(o.by_role==='driver'){ D.lastAsk[o.ride_id]=Number(o.amount); $('sentFare').textContent=money(o.amount); dshow('sent'); mapState('pan'); return; }
+      if(o.by_role==='driver'){ D.lastAsk[o.ride_id]=Number(o.amount); $('sentFare').textContent=money(o.amount); dshow('sent'); mapState('pan'); reqMap(o.rides,'d-sent'); return; }
       var ask=D.lastAsk[o.ride_id];
       if(ask==null){ var prev=await q(sb.from('ride_offers').select('amount').eq('ride_id',o.ride_id).eq('driver_id',me.id).eq('by_role','driver').order('created_at',{ascending:false}).limit(1)); ask=prev[0]?Number(prev[0].amount):null; D.lastAsk[o.ride_id]=ask; }
       $('kOld').textContent=ask==null?'—':money(ask); $('kNew').textContent=money(o.amount);
       $('kWho').textContent=(one(o.rides.profiles)||{}).full_name||'The passenger';
-      dshow('counter'); mapState('pan'); return;
+      dshow('counter'); mapState('pan'); reqMap(o.rides,'d-counter'); return;
     }
     D.offer=null;
     // tell the driver once if the passenger turned their price down
     var last=await q(sb.from('ride_offers').select('id,ride_id,status').eq('driver_id',me.id).order('created_at',{ascending:false}).limit(1));
-    if(last[0] && last[0].status==='declined' && !D.seenDecline[last[0].id]){ D.seenDecline[last[0].id]=1; D.skipped[last[0].ride_id]=1; toast('The passenger declined your price.'); }
+    if(last[0] && last[0].status==='declined' && !D.seenDecline[last[0].id] && !D.skipped[last[0].ride_id]){ D.seenDecline[last[0].id]=1; D.skipped[last[0].ride_id]=1; toast('The passenger declined your price.'); }
     // 3) open requests
     var reqs=await q(sb.from('rides').select('*, profiles(full_name,rating_avg)').eq('status','requested').neq('passenger_id',me.id).order('created_at').limit(15));
+    try{ (await q(sb.from('ride_refusals').select('ride_id').eq('driver_id',me.id))).forEach(function(x){ D.skipped[x.ride_id]=1; }); }catch(e){}
     if(reqs.length){
       var done=await q(sb.from('ride_offers').select('ride_id,status').eq('driver_id',me.id).in('ride_id',reqs.map(function(x){return x.id;})));
       done.forEach(function(x){ if(x.status==='declined'||x.status==='withdrawn') D.skipped[x.ride_id]=1; });
@@ -1989,7 +2138,7 @@ function tdStart(){
     $('rWho').textContent=(p.full_name||'Passenger')+', rating '+rating(p.rating_avg);
     $('rMore').textContent=open.length>1?(open.length-1)+' more request'+(open.length>2?'s':'')+' waiting':'';
     if(!same) $('cfare').value='1.50';
-    dshow('req'); mapState('pan');
+    dshow('req'); mapState('pan'); reqMap(r,'d-req');
     var ok=(r.pay_method==='Cash'&&me.driver.accepts_cash)||(r.pay_method==='EcoCash'&&me.driver.accepts_ecocash);
     $('rPayWarn').textContent=ok?'':'You don’t accept '+r.pay_method+'. Turn it on under Profile, Payment methods.';
   }
@@ -2032,6 +2181,21 @@ function tdStart(){
   $('dWithdraw').addEventListener('click',function(){ var b=this; act(b,async function(){ if(D.offer){ D.skipped[D.offer.ride_id]=1; await q(sb.rpc('decline_offer',{p_offer:D.offer.id})); } await dRefreshNow(); }); });
   $('kAccept').addEventListener('click',function(){ var b=this; act(b,async function(){ await q(sb.rpc('accept_offer',{p_offer:D.offer.id})); await dRefreshNow(); }); });
   $('kKeep').addEventListener('click',function(){ var b=this; act(b,async function(){ var a=D.lastAsk[D.offer.ride_id]; if(a==null) throw new Error('Send your price again from the request.'); await q(sb.rpc('make_offer',{p_ride:D.offer.ride_id,p_amount:a})); await dRefreshNow(); }); });
+  function priceBox(pre){
+    var inp=$(pre+'fare');
+    inp.addEventListener('input',function(){ inp.value=inp.value.replace(/[^0-9.]/g,''); });
+    $(pre+'m').addEventListener('click',function(){ inp.value=Math.max(0.5,(parseFloat(inp.value)||0)-0.5).toFixed(2); });
+    $(pre+'p').addEventListener('click',function(){ inp.value=Math.max(0.5,(parseFloat(inp.value)||0)+0.5).toFixed(2); });
+  }
+  priceBox('s'); priceBox('k');
+  $('sEdit').addEventListener('click',function(){ var b=$('sBox'); b.hidden=!b.hidden; if(!b.hidden&&D.offer) $('sfare').value=Number(D.offer.amount).toFixed(2); });
+  $('kEdit').addEventListener('click',function(){ var b=$('kBox'); b.hidden=!b.hidden; if(!b.hidden&&D.offer){ var a=D.lastAsk[D.offer.ride_id]; $('kfare').value=Number(a!=null?a:D.offer.amount).toFixed(2); } });
+  ['s','k'].forEach(function(pre){
+    $(pre+'Send').addEventListener('click',function(){
+      var v=parseFloat($(pre+'fare').value), b=this; if(!(v>0)||!D.offer) return;
+      act(b,async function(){ var rid=D.offer.ride_id; await q(sb.rpc('make_offer',{p_ride:rid,p_amount:v})); D.lastAsk[rid]=v; $(pre+'Box').hidden=true; toast('New price sent: '+money(v)+'.'); await dRefreshNow(); });
+    });
+  });
   $('kDecline').addEventListener('click',function(){ var b=this; act(b,async function(){ D.skipped[D.offer.ride_id]=1; await q(sb.rpc('decline_offer',{p_offer:D.offer.id})); await dRefreshNow(); }); });
 
   async function setOnline(on){
@@ -2220,6 +2384,7 @@ function tdStart(){
     });
     if(!dl.firstChild) dl.appendChild(mk('p','demo','No drivers yet. Share your fleet ID with them.'));
     loadEarn().catch(function(){});
+    loadFleetLive().catch(function(e){ console.warn(e); });
     if($('tab-profile').style.display==='block') renderProfile();
   }
 
@@ -2356,7 +2521,7 @@ function tdStart(){
       $('a3').textContent=s.cancelled_count||0; $('a3l').textContent='Cancelled';
     }
     $('miPay').hidden=r==='fleet manager'; $('miPrefs').hidden=r==='fleet manager'; $('vEdit').hidden=r!=='driver';
-    $('miAdmin').hidden=!me.admin; $('miAds').hidden=!me.admin; $('miMapKey').hidden=!me.admin; $('miPeople').hidden=!me.admin; $('miPublish').hidden=!me.admin; if(me.admin) creditsToday(true).then(function(u){ $('miMapKeyS').textContent='Credits left today: '+Math.max(0,Math.floor(DAILY-u)); }).catch(function(){});
+    $('miAdmin').hidden=!me.admin; $('miAds').hidden=!me.admin; $('miMapKey').hidden=!me.admin; $('miPeople').hidden=!me.admin; $('miComm').hidden=!me.admin; $('miPublish').hidden=!me.admin; if(me.admin) creditsToday(true).then(function(u){ $('miMapKeyS').textContent='Credits left today: '+Math.max(0,Math.floor(DAILY-u)); }).catch(function(){});
     $('payPass').hidden=r!=='passenger'; $('payDrv').hidden=r!=='driver';
     $('prefPass').hidden=r!=='passenger'; $('prefDrv').hidden=r!=='driver';
     if(d){ $('accCash').checked=!!d.accepts_cash; $('accEco').checked=!!d.accepts_ecocash; }
@@ -2419,7 +2584,7 @@ function tdStart(){
     });
   }
   async function openDrvAdmin(id){
-    var body=$('ddaBody'); body.textContent='Loading…'; if(!$('dDrvAdmin').open) $('dDrvAdmin').showModal();
+    var body=$('ddaBody'); body.textContent='Loading…'; $('dDrvAdmin').querySelector('h3 span').textContent='Driver details'; if(!$('dDrvAdmin').open) $('dDrvAdmin').showModal();
     var r=await Promise.all([
       q(sb.from('drivers').select('*,profiles(full_name,phone),driver_ids(photo_path)').eq('id',id).maybeSingle()),
       q(sb.from('ratings').select('stars,comment,created_at').eq('to_id',id).eq('to_role','driver').order('created_at',{ascending:false}).limit(30))
@@ -2443,13 +2608,7 @@ function tdStart(){
     var pr=mk('button','go'+(d.premium?' ghost':''),d.premium?'Remove premium':'Make premium driver'); pr.type='button'; pr.style.marginTop='10px';
     pr.onclick=function(){ act(pr,async function(){ await q(sb.rpc('set_driver_premium',{p_driver:d.id,p_premium:!d.premium})); toast(d.premium?'Premium removed.':'Now a premium driver.'); await openDrvAdmin(id); loadAdmin(); }); };
     body.appendChild(pr);
-    body.appendChild(mk('div','sl','Ratings and comments'));
-    if(!rs.length) body.appendChild(mk('p','demo','No ratings yet.'));
-    rs.forEach(function(x){
-      var v=mk('div','rv'); v.appendChild(mk('b','','★'.repeat(x.stars)+'☆'.repeat(5-x.stars)));
-      v.appendChild(document.createTextNode(' '+(x.comment||'No comment')));
-      v.appendChild(mk('small','',new Date(x.created_at).toLocaleDateString())); body.appendChild(v);
-    });
+    await personExtra(body,id);
   }
   $('miAdmin').addEventListener('click',function(){ $('dAdmin').showModal(); act(null,loadAdmin); });
   each('#adFilter button',function(b){ b.addEventListener('click',function(){ A.f=b.getAttribute('data-f'); each('#adFilter button',function(x){ x.setAttribute('aria-pressed',String(x===b)); }); act(null,loadAdmin); }); });
@@ -2476,8 +2635,8 @@ function tdStart(){
   pick('#tSec','data-s',function(v){ TF.sec=+v; });
   $('aImgBtn').addEventListener('click',function(){ $('aImgFile').click(); });
   $('aImgFile').addEventListener('change',function(){
-    var f=this.files[0]; this.value=''; if(!f) return; f.maxSide=1200;
-    readImg(f,function(u){ AF.img=u; thumbs($('aImgThumb'),[u],function(){ AF.img=null; thumbs($('aImgThumb'),[],null); }); });
+    var f=this.files[0]; this.value=''; if(!f) return; f.maxSide=2400;
+    readImg(f,function(u){ openAdCrop(u); });
   });
   $('aDays').addEventListener('input',function(){ this.value=this.value.replace(/\D/g,'').slice(0,3); });
   var RING_N={purple:'Purple',gold:'Gold',rainbow:'Rainbow',teal:'Teal'}, ANIM_N={flash:'Flash',pulse:'Pulse',shine:'Shine',spin:'Spin'}, TO_N={passenger:'Passengers',driver:'Drivers',both:'Passengers and drivers'};
@@ -2648,6 +2807,7 @@ function tdStart(){
   function cleanMoney(el){ el.addEventListener('input',function(){ el.value=el.value.replace(/[^0-9.]/g,''); }); }
   async function loadGroups(){
     var rows=await q(sb.from('ride_groups').select('*, group_members(passenger_id,seats,luggage,at_pickup_at), group_offers(driver_id,price_head,status)').eq('status','open').gte('pickup_time',new Date(Date.now()-60*60000).toISOString()).order('pickup_time'));
+    if(role==='driver'){ try{ var rf=(await q(sb.from('group_refusals').select('group_id').eq('driver_id',me.id))).map(function(x){ return x.group_id; }); rows=rows.filter(function(g){ return rf.indexOf(g.id)<0; }); }catch(e){} }
     G.list=rows; $('fabN').textContent=rows.length; return rows;
   }
   function payToggle(cur,on){
@@ -2657,7 +2817,7 @@ function tdStart(){
   }
   function renderGroups(){
     var list=$('gList'); list.textContent='';
-    $('gNewBtn').hidden=role!=='passenger';
+    $('gNewBtn').hidden=role!=='passenger'; $('gCodeBox').hidden=role!=='passenger';
     $('gIntro').textContent=role==='driver'?'People going the same way, waiting for one car. Accept their price per head, or counter with a higher one.':'People going to the same place share one car and each pays the same price per head.';
     if(!G.list.length){ list.appendChild(mk('p','demo','No shared rides yet.'+(role==='passenger'?' Start one and others going the same way can join.':''))); return; }
     G.list.forEach(function(g){
@@ -2668,6 +2828,7 @@ function tdStart(){
       var meta=mk('div','gmeta');
       meta.appendChild(chip(s.here?s.here+' at the pickup point':'Nobody at the pickup point yet',s.here?'here':''));
       meta.appendChild(chip(s.lug?s.lug+' with luggage':'No luggage'));
+      if(g.is_private) meta.appendChild(chip('Private'));
       if(role==='driver'){ meta.appendChild(chip(money(ph)+' per head','price')); meta.appendChild(chip('Total '+money(ph*s.people),'price')); }
       c.appendChild(meta);
       if(role==='driver') driverGroupActions(c,g,s,ph);
@@ -2702,7 +2863,7 @@ function tdStart(){
     };
     c.appendChild(cb); c.appendChild(box);
   }
-  function joinBox(g,left,ph){
+  function joinBox(g,left,ph,code){
     var wrap=mk('div'), jb=mk('button','go ghost','Join'), f=mk('div','gjoin'); jb.type='button'; f.hidden=true;
     var pr=mk('div','phead-price'); pr.appendChild(mk('strong','',money(ph))); pr.appendChild(mk('span','','per head. Everyone in this ride pays the same.'));
     f.appendChild(pr);
@@ -2719,19 +2880,35 @@ function tdStart(){
     go2.onclick=function(){
       var n=parseInt(si.value,10); er.textContent='';
       if(!(n>=1&&n<=left)){ er.textContent='Choose between 1 and '+left+' people.'; return; }
-      act(go2,async function(){ await q(sb.rpc('join_group',{p_group:g.id,p_seats:n,p_luggage:lc.checked,p_pay:pay})); $('dGroups').close(); toast('You joined. Tap “I’m at the pickup point” when you get to '+g.pickup+'.'); G.my=null; await loadGroups(); refreshMyGroup(); });
+      act(go2,async function(){ var ja={p_group:g.id,p_seats:n,p_luggage:lc.checked,p_pay:pay}; if(code) ja.p_code=code; await q(sb.rpc('join_group',ja)); $('dGroups').close(); toast('You joined. Tap “I’m at the pickup point” when you get to '+g.pickup+'.'); G.my=null; await loadGroups(); refreshMyGroup(); });
     };
     f.appendChild(er); f.appendChild(go2);
     wrap.appendChild(jb); wrap.appendChild(f); return wrap;
   }
   function localInput(d){ var p=function(n){ return (n<10?'0':'')+n; }; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes()); }
   $('fabGroups').addEventListener('click',function(){
-    $('gNew').hidden=true; $('gErr').textContent=''; renderGroups(); $('dGroups').showModal();
+    $('gNew').hidden=true; $('gErr').textContent=''; $('gCode').value=''; $('gCodeErr').textContent=''; $('gCodeHit').textContent=''; renderGroups(); $('dGroups').showModal();
     act(null,async function(){ await loadGroups(); renderGroups(); });
   });
   $('gNewBtn').addEventListener('click',function(){ var n=$('gNew'); n.hidden=!n.hidden; if(!n.hidden&&!$('gTime').value) $('gTime').value=localInput(new Date(Date.now()+30*60000)); });
   each('#gPay button',function(b){ b.addEventListener('click',function(){ G.pay=b.getAttribute('data-pay'); each('#gPay button',function(x){ x.setAttribute('aria-pressed',String(x===b)); }); }); });
   cleanMoney($('gPrice'));
+  function gPrivNote(){ $('gPrivNote').textContent=$('gPriv').checked?'Private: only people you give the join code to can see and join it. Drivers can still see it to pick you up.':'Public: every passenger can see and join it.'; }
+  $('gPriv').addEventListener('change',gPrivNote);
+  $('gCode').addEventListener('input',function(){ this.value=this.value.replace(/\D/g,'').slice(0,4); $('gCodeErr').textContent=''; });
+  $('gCodeGo').addEventListener('click',function(){
+    var c=$('gCode').value, hit=$('gCodeHit'), b=this; hit.textContent=''; $('gCodeErr').textContent='';
+    if(c.length!==4){ $('gCodeErr').textContent='Type the 4-digit join code.'; return; }
+    act(b,async function(){
+      var r=await q(sb.rpc('group_by_code',{p_code:c})); var g=r[0];
+      if(!g){ $('gCodeErr').textContent='No open ride with that code. Check it with the person who started it.'; return; }
+      var card=mk('div','card gcard'), ph=Number(g.price_head);
+      card.appendChild(mk('span','big',ppl(g.people)+' going to '+g.destination));
+      card.appendChild(mk('span','dl','From '+g.pickup+'. Pickup '+fmtTime(g.pickup_time)+'. Private ride.'));
+      if(g.people<6) card.appendChild(joinBox(g,6-g.people,ph,c)); else card.appendChild(mk('p','demo','This ride is full.'));
+      hit.appendChild(card);
+    });
+  });
   $('gSeats').addEventListener('input',function(){ this.value=this.value.replace(/\D/g,'').slice(0,1); });
   $('gCreate').addEventListener('click',function(){
     var from=$('gFrom').value.trim(), to=$('gTo').value.trim(), t=$('gTime').value, p=parseFloat($('gPrice').value), n=parseInt($('gSeats').value,10), btn=this;
@@ -2741,8 +2918,9 @@ function tdStart(){
     if(!(p>0)){ $('gErr').textContent='Enter the price per head.'; return; }
     if(!(n>=1&&n<=6)){ $('gErr').textContent='Choose between 1 and 6 people.'; return; }
     act(btn,async function(){
-      await q(sb.rpc('create_group',{p_pickup:from,p_destination:to,p_time:new Date(t).toISOString(),p_price_head:p,p_seats:n,p_luggage:$('gLug').checked,p_pay:G.pay}));
-      toast('Shared ride posted. Others going to '+to+' can now join.'); $('gNew').hidden=true; $('gFrom').value=''; $('gTo').value=''; $('gTime').value='';
+      var priv=$('gPriv').checked;
+      await q(sb.rpc('create_group',{p_pickup:from,p_destination:to,p_time:new Date(t).toISOString(),p_price_head:p,p_seats:n,p_luggage:$('gLug').checked,p_pay:G.pay,p_private:priv}));
+      toast(priv?'Private shared ride posted. Share its join code from your home page.':'Shared ride posted. Others going to '+to+' can now join.'); $('gPriv').checked=false; gPrivNote(); $('gNew').hidden=true; $('gFrom').value=''; $('gTo').value=''; $('gTime').value='';
       $('dGroups').close(); G.my=null; await loadGroups(); refreshMyGroup();
     });
   });
@@ -2753,7 +2931,7 @@ function tdStart(){
     var rows=await q(sb.from('group_members').select('*, ride_groups(*)').eq('passenger_id',me.id).order('joined_at',{ascending:false}).limit(5));
     var seen=ls('td-seen-group'), box=$('myGroup');
     var m=rows.find(function(x){ var g=x.ride_groups; return g&&(['open','taken','started'].indexOf(g.status)>-1||(g.status==='completed'&&seen!==g.id)); });
-    if(!m){ box.textContent=''; G.my=null; return; }
+    if(!m){ box.textContent=''; G.my=null; chatFor('myChat',null); return; }
     var g=m.ride_groups, starter=g.created_by===me.id;
     var ms=await q(sb.from('group_members').select('seats,luggage,at_pickup_at').eq('group_id',g.id));
     var offers=g.status==='open'?await q(sb.from('group_offers').select('*').eq('group_id',g.id).eq('status','pending')):[];
@@ -2761,7 +2939,8 @@ function tdStart(){
     var drv=ids.length?await q(sb.from('drivers').select('*, profiles(full_name)').in('id',ids)):[];
     function dOf(id){ return drv.find(function(x){ return x.id===id; }); }
     var s=sumUp(ms), ph=Number(g.price_head), share=ph*m.seats;
-    var key=[g.id,g.status,ph,!!m.paid_at,!!m.received_at,!!m.at_pickup_at,s.people,s.here,offers.map(function(o){ return o.driver_id+o.price_head; }).join(','),drv.map(function(d){ return d.id+d.rating_avg; }).join(',')].join('|');
+    chatFor('myChat',g);
+    var key=[g.id,g.status,ph,!!m.paid_at,!!m.received_at,!!m.at_pickup_at,s.people,s.here,g.is_private,g.join_code,g.driver_id,offers.map(function(o){ return o.driver_id+o.price_head; }).join(','),drv.map(function(d){ return d.id+d.rating_avg; }).join(',')].join('|');
     if(G.my===key) return; G.my=key;
     var c=mk('div','panel'); box.textContent='';
     var stage={open:'Waiting for a driver',taken:'A driver is coming to the pickup point',started:'On your way',completed:'You’ve arrived'}[g.status];
@@ -2800,7 +2979,28 @@ function tdStart(){
         c.appendChild(oc);
       });
     }
+    if(starter&&(g.status==='open'||g.status==='taken')){
+      if(g.is_private&&g.join_code){
+        var cc=mk('div','codechip'), cl=mk('div'); cl.appendChild(mk('span','k','Join code')); cl.appendChild(mk('strong','',g.join_code)); cc.appendChild(cl);
+        var sh=mk('button','go ghost','Share'); sh.type='button'; sh.style.width='auto'; sh.style.padding='0 16px';
+        sh.onclick=function(){ openExt('https://wa.me/?text='+encodeURIComponent('Join my Tokyo Drive shared ride to '+g.destination+' from '+g.pickup+', '+fmtTime(g.pickup_time)+'. Open Shared rides in Tokyo Drive and use join code '+g.join_code+'.')); };
+        cc.appendChild(sh); c.appendChild(cc);
+        c.appendChild(mk('p','hint','Private ride. Only people with this code can see and join it.'));
+      }
+      var pv=mk('button','out',g.is_private?'Make it public':'Make it private'); pv.type='button';
+      pv.onclick=function(){ act(pv,async function(){ await q(sb.rpc('set_group_private',{p_group:g.id,p_private:!g.is_private})); toast(g.is_private?'Your ride is now public.':'Your ride is now private. Share the join code.'); G.my=null; await refreshMyGroup(); }); };
+      c.appendChild(pv);
+    }
     if(g.driver_id&&dOf(g.driver_id)) c.appendChild(driverCard(driverView(dOf(g.driver_id))));
+    if(starter&&g.status==='taken'&&g.driver_id){
+      var dn0=(one((dOf(g.driver_id)||{}).profiles)||{}).full_name||'this driver', sw=mk('button','go ghost','Choose another driver'), sb2=mk('div','card swapbox'); sw.type='button'; sb2.hidden=true;
+      sb2.appendChild(mk('p','','Not happy with '+dn0.split(' ')[0]+' or the car? The ride opens again for other drivers, and '+dn0.split(' ')[0]+' won’t be able to take it.'));
+      var r2=mk('div','btns'), y2=mk('button','go','Yes, find another'), n2=mk('button','go ghost','Keep this driver'); y2.type=n2.type='button';
+      y2.onclick=function(){ act(y2,async function(){ await q(sb.rpc('drop_group_driver',{p_group:g.id})); toast('The ride is open again. Other drivers can now take it.'); G.my=null; await refreshMyGroup(); }); };
+      n2.onclick=function(){ sb2.hidden=true; sw.hidden=false; };
+      sw.onclick=function(){ sb2.hidden=false; sw.hidden=true; };
+      r2.appendChild(y2); r2.appendChild(n2); sb2.appendChild(r2); c.appendChild(sw); c.appendChild(sb2);
+    }
     if(g.status!=='open'){
       var pb=mk('div','paybox'), note=mk('p');
       if(m.received_at) note.appendChild(mk('span','ok','Payment confirmed by the driver.'));
@@ -2863,6 +3063,270 @@ function tdStart(){
     dshow('group'); mapState('pan');
   }
 
+  // ---------------- shared ride chat ----------------
+  var CH={gid:null,box:null,last:0,t:null,list:null,busy:false};
+  function chatStop(){ clearInterval(CH.t); if(CH.box) CH.box.textContent=''; CH={gid:null,box:null,last:0,t:null,list:null,busy:false}; }
+  function chatFor(boxId,g){
+    var box=$(boxId);
+    if(!g||['open','taken','started'].indexOf(g.status)<0){ if(CH.box===box) chatStop(); else box.textContent=''; return; }
+    if(CH.gid===g.id&&CH.box===box) return;
+    chatStop(); CH.gid=g.id; CH.box=box;
+    var c=mk('div','panel chat');
+    c.appendChild(mk('h2','','Ride chat'));
+    c.appendChild(mk('p','hint','Only the people in this ride and their driver see these messages.'));
+    CH.list=mk('div','chatlist'); CH.list.setAttribute('aria-live','polite'); c.appendChild(CH.list);
+    var f=mk('div','chatform'), inp=mk('input','txt'), go=mk('button','go','Send');
+    inp.type='text'; inp.maxLength=300; inp.placeholder='Write a message'; inp.setAttribute('aria-label','Message'); go.type='button';
+    function send(){
+      var t=inp.value.trim(), gid=CH.gid; if(!t||!gid) return;
+      act(go,async function(){ await q(sb.rpc('send_group_message',{p_group:gid,p_body:t})); inp.value=''; await chatPoll(); });
+    }
+    go.onclick=send; inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); send(); } });
+    f.appendChild(inp); f.appendChild(go); c.appendChild(f); box.appendChild(c);
+    CH.list.appendChild(mk('p','demo','No messages yet. Say where you are or what you’re wearing.'));
+    chatPoll(); CH.t=setInterval(chatPoll,4000);
+  }
+  async function chatPoll(){
+    if(!CH.gid||CH.busy||document.visibilityState==='hidden') return; CH.busy=true; var gid=CH.gid;
+    try{
+      var rows=await q(sb.from('group_messages').select('*').eq('group_id',gid).gt('id',CH.last).order('id').limit(100));
+      if(gid!==CH.gid) return;
+      if(rows.length&&CH.last===0) CH.list.textContent='';
+      rows.forEach(function(m){
+        CH.last=Math.max(CH.last,m.id);
+        var b=mk('div','msg '+m.sender_role+(m.sender_id===me.id?' me':'')), who=mk('div','who');
+        who.appendChild(mk('span','',m.sender_id===me.id?'You':m.sender_name));
+        who.appendChild(mk('span','rb',m.sender_role==='driver'?'Driver':'Passenger'));
+        b.appendChild(who); b.appendChild(document.createTextNode(m.body));
+        var tm=document.createElement('time'); tm.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); b.appendChild(tm);
+        CH.list.appendChild(b);
+      });
+      if(rows.length) CH.list.scrollTop=CH.list.scrollHeight;
+    }catch(e){ console.warn(e); }
+    finally{ CH.busy=false; }
+  }
+
+  // ---------------- commission: driver side (nothing shows while it's off) ----------------
+  var CM={t:0,s:null,shown:false};
+  function dayName(t){ return new Date(t).toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'}); }
+  async function commCheck(force){
+    if(!force&&Date.now()-CM.t<60000) return; CM.t=Date.now();
+    var s=await q(sb.rpc('my_commission')); CM.s=s&&s.enabled?s:null;
+    var bar=$('dCommBar'); bar.textContent=''; bar.className='commbar';
+    if(!CM.s){ bar.hidden=true; return; }
+    s=CM.s;
+    if(!CM.shown&&ls('td-comm-intro')!==String(s.since)){ CM.shown=true; ls('td-comm-intro',String(s.since)); openComm(true); }
+    var owed=Number(s.owed), pend=Number(s.pending);
+    if(s.frozen){
+      $('fzText').textContent='You owe Tokyo Drive '+money(s.overdue)+' in commission from bills more than 4 weeks old. Pay it to start taking rides again.';
+      $('fzNote').textContent='Total due now: '+money(owed)+'.';
+    }
+    if(owed<=0&&pend<=0){ bar.hidden=true; return; }
+    if(owed>0) bar.appendChild(document.createTextNode('Tokyo Drive commission due: '+money(owed)+'. '+(s.due?(Date.parse(s.due)<Date.now()?'Overdue since '+dayName(s.due)+'.':'Pay by '+dayName(s.due)+' to keep driving.'):'')));
+    if(pend>0) bar.appendChild(document.createTextNode((owed>0?' ':'')+'We’re checking your payment of '+money(pend)+'.'));
+    if(s.frozen) bar.classList.add('bad');
+    var b=mk('button','',owed>0?'Pay now':'See my bills'); b.type='button'; b.onclick=function(){ openComm(); };
+    bar.appendChild(document.createElement('br')); bar.appendChild(b); bar.hidden=false;
+  }
+  function openComm(intro){
+    var s=CM.s; if(!s) return;
+    var body=$('cmBody'), hist=$('cmHist'); body.textContent=''; hist.textContent=''; $('cmErr').textContent='';
+    if(intro) body.appendChild(mk('p','','From '+dayName(s.since)+', Tokyo Drive charges '+Number(s.pct)+'% commission on trips you finish, including shared rides. SMS trips are free.'));
+    body.appendChild(mk('p','hint','Every Sunday you get a bill for the 7 days before. Pay it within 4 weeks, or your account is paused until you do.'));
+    var st=mk('div','pstat');
+    [[money(s.owed),'Due now'],[money(s.overdue),'Over 4 weeks old']].forEach(function(x){ var d=mk('div'); d.appendChild(mk('strong','',x[0])); d.appendChild(mk('span','',x[1])); st.appendChild(d); });
+    body.appendChild(st);
+    var num=String(s.pay_to||'').replace('+263','0');
+    $('cmHow').textContent='Send the amount by EcoCash to '+num+', then type the amount and the EcoCash reference from your confirmation SMS.';
+    $('cmAmt').value=Number(s.owed)>0?Number(s.owed).toFixed(2):'';
+    $('cmForm').hidden=Number(s.owed)<=0;
+    if((s.bills||[]).length){
+      hist.appendChild(mk('div','sl','Your weekly bills'));
+      s.bills.forEach(function(b){
+        var r=mk('div','billrow'), a=mk('div');
+        a.appendChild(mk('strong','',dayName(b.week_start)+' to '+dayName(new Date(Date.parse(b.week_end)-864e5)))); a.appendChild(document.createElement('br'));
+        a.appendChild(mk('span','hint',b.rides+' trip'+(b.rides===1?'':'s')+', '+money(b.gross)+' × '+Number(b.pct)+'%'));
+        r.appendChild(a); r.appendChild(mk('b',b.paid_at?'ok':'',money(b.amount)+(b.paid_at?' paid':''))); hist.appendChild(r);
+      });
+    }
+    if((s.payments||[]).length){
+      hist.appendChild(mk('div','sl','Your payments'));
+      s.payments.forEach(function(p){
+        var r=mk('div','billrow'); r.appendChild(mk('span','',dayName(p.created_at)+', ref '+p.reference));
+        r.appendChild(mk('b',p.status==='confirmed'?'ok':p.status==='rejected'?'bad':'',money(p.amount)+' '+({pending:'being checked',confirmed:'confirmed',rejected:'not found'})[p.status])); hist.appendChild(r);
+      });
+    }
+    if(!$('dComm').open) $('dComm').showModal();
+  }
+  $('cmAmt').addEventListener('input',function(){ this.value=this.value.replace(/[^0-9.]/g,''); });
+  $('cmSend').addEventListener('click',function(){
+    var a=parseFloat($('cmAmt').value), r=$('cmRef').value.trim(), b=this; $('cmErr').textContent='';
+    if(!(a>0)){ $('cmErr').textContent='Type the amount you sent.'; return; }
+    if(r.length<3){ $('cmErr').textContent='Type the EcoCash reference from your confirmation SMS.'; return; }
+    act(b,async function(){ await q(sb.rpc('pay_commission',{p_amount:a,p_reference:r})); $('cmRef').value=''; toast('Thanks. We’ll check your payment soon.'); await commCheck(true); openComm(); D.key=''; dRefreshNow(); });
+  });
+  $('fzPay').addEventListener('click',function(){ openComm(); });
+
+  // ---------------- commission: admin ----------------
+  async function loadCommAdmin(){
+    var a=await q(sb.rpc('admin_commission')), body=$('caBody'); body.textContent='';
+    $('caOn').checked=!!a.enabled; $('caPct').value=Number(a.pct); $('caTo').value=String(a.pay_to||'').replace('+263','0');
+    $('caState').textContent=a.enabled?'On since '+dayName(a.since)+'. Drivers can see their bills.':'Off. Drivers see nothing about commission.';
+    $('miCommS').textContent=a.enabled?'On, '+Number(a.pct)+'%':'Admin: hidden until you switch it on';
+    if(!a.enabled) return;
+    body.appendChild(mk('p','hint','Collected so far: '+money(a.collected)+'.'));
+    body.appendChild(mk('div','sl','Payments to check'));
+    if(!a.waiting.length) body.appendChild(mk('p','demo','Nothing waiting.'));
+    a.waiting.forEach(function(p){
+      var c=mk('div','card adrow'); c.appendChild(mk('strong','',p.name+', '+money(p.amount)));
+      c.appendChild(mk('span','',prettyPhone(p.phone)+'. EcoCash reference '+p.reference+'. Sent '+dayName(p.created_at)+'.'));
+      var row=mk('div','btns'), y=mk('button','go','Received'), n=mk('button','go ghost','Not found'); y.type=n.type='button'; row.style.marginTop='10px';
+      y.onclick=function(){ act(y,async function(){ await q(sb.rpc('admin_commission_decide',{p_payment:p.id,p_ok:true})); toast('Payment confirmed.'); await loadCommAdmin(); }); };
+      n.onclick=function(){ act(n,async function(){ await q(sb.rpc('admin_commission_decide',{p_payment:p.id,p_ok:false})); toast('Marked as not found.'); await loadCommAdmin(); }); };
+      row.appendChild(y); row.appendChild(n); c.appendChild(row); body.appendChild(c);
+    });
+    body.appendChild(mk('div','sl','Drivers who owe'));
+    var owing=a.drivers.filter(function(d){ return Number(d.owed)>0; }).sort(function(x,y){ return Number(y.overdue)-Number(x.overdue)||Number(y.owed)-Number(x.owed); });
+    if(!owing.length) body.appendChild(mk('p','demo','Nobody owes anything right now.'));
+    owing.forEach(function(d){
+      var c=mk('div','card adrow'); c.appendChild(mk('strong','',d.name+' ('+d.plate+')'));
+      c.appendChild(mk('span','',prettyPhone(d.phone)+'. Owes '+money(d.owed)+(Number(d.overdue)>0?', '+money(d.overdue)+' overdue':'')+(d.due?'. Oldest bill due '+dayName(d.due):'')+'.'));
+      if(d.frozen) c.appendChild(mk('span','bad','Paused until they pay'));
+      body.appendChild(c);
+    });
+  }
+  $('miComm').addEventListener('click',function(){ $('caErr').textContent=''; $('dCommAdmin').showModal(); act(null,loadCommAdmin); });
+  $('caPct').addEventListener('input',function(){ this.value=this.value.replace(/[^0-9.]/g,''); });
+  $('caSave').addEventListener('click',function(){
+    var pct=parseFloat($('caPct').value), to=$('caTo').value.replace(/\D/g,''), b=this; $('caErr').textContent='';
+    if(!(pct>=0&&pct<=50)){ $('caErr').textContent='Choose a percentage between 0 and 50.'; return; }
+    if(to.charAt(0)==='0') to=to.slice(1); if(to.indexOf('263')===0) to=to.slice(3);
+    if(!/^7\d{8}$/.test(to)){ $('caErr').textContent='Enter the EcoCash number like 0786863280.'; return; }
+    act(b,async function(){ await q(sb.rpc('admin_commission_set',{p_enabled:$('caOn').checked,p_pct:pct,p_pay_to:'+263'+to})); toast($('caOn').checked?'Commission is on.':'Commission is off. Drivers see nothing.'); await loadCommAdmin(); });
+  });
+
+  // ---------------- admin: everything about one person ----------------
+  function statGrid(body,items){ var g=mk('div','pstat'); items.forEach(function(x){ var d=mk('div'); d.appendChild(mk('strong','',String(x[0]))); d.appendChild(mk('span','',x[1])); g.appendChild(d); }); body.appendChild(g); }
+  function ratingList(body,list,toWho){
+    if(!list.length){ body.appendChild(mk('p','demo','None yet.')); return; }
+    list.forEach(function(x){
+      var v=mk('div','rv'); v.appendChild(mk('b','','★'.repeat(x.stars)+'☆'.repeat(5-x.stars)));
+      v.appendChild(document.createTextNode(' '+(x.comment||'No comment')));
+      v.appendChild(mk('small','',(toWho?'To '+(x.to_name||'someone'):'From '+(x.from_name||'someone'))+' as '+x.to_role+', '+new Date(x.created_at).toLocaleDateString()));
+      body.appendChild(v);
+    });
+  }
+  async function personExtra(body,id){
+    var x=await q(sb.rpc('admin_person',{p_user:id})); if(!x) return;
+    var d=x.driver, ad=x.as_driver, ap=x.as_passenger, pr=x.profile||{};
+    if(d){
+      body.appendChild(mk('div','sl','Car they posted'));
+      body.appendChild(mk('p','',d.colour+' '+d.car+', number plate '+d.plate+(d.fleet?'. Fleet: '+d.fleet+' ('+d.fleet_code+')':'. Not in a fleet')+'.'));
+      var cp=mk('div','carpics');
+      (d.car_photo_urls||[]).forEach(function(u){ var i=document.createElement('img'); i.src=u; i.alt='Car photo'; i.onclick=function(){ openExt(u); }; cp.appendChild(i); });
+      if(cp.firstChild) body.appendChild(cp); else body.appendChild(mk('p','demo','No car photos.'));
+      body.appendChild(mk('p','hint','Accepts '+[d.accepts_cash?'cash':null,d.accepts_ecocash?'EcoCash':null].filter(Boolean).join(' and ')+'. Driver since '+new Date(d.created_at).toLocaleDateString()+'. '+(d.online?'Online now.':'Offline.')));
+      body.appendChild(mk('div','sl','As a driver'));
+      var inc=Number(ad.rides_income)+Number(ad.shared_income)+Number(ad.sms_income);
+      statGrid(body,[[money(inc),'Total earnings'],[Number(ad.rides)+Number(ad.shared)+Number(ad.sms),'Trips completed'],
+        [ad.rides+' · '+money(ad.rides_income),'App rides'],[ad.shared+' · '+money(ad.shared_income),'Shared rides'],
+        [ad.sms+' · '+money(ad.sms_income),'SMS trips'],[ad.cancelled+' / '+ad.refused,'Cancelled / passengers swapped']]);
+      if(x.commission&&x.commission.enabled) body.appendChild(mk('p',x.commission.frozen?'bad':'hint','Commission: owes '+money(x.commission.owed)+(Number(x.commission.overdue)>0?', '+money(x.commission.overdue)+' overdue':'')+(x.commission.frozen?'. Paused.':'.')));
+    }
+    if(Number(ap.rides)||Number(ap.shared)||!d){
+      body.appendChild(mk('div','sl','As a passenger'));
+      statGrid(body,[[ap.rides,'Rides'],[money(ap.spent),'Spent on rides'],[ap.shared,'Shared rides'],[ap.cancelled,'Cancelled'],[rating(pr.rating_avg)+' ('+(pr.rating_count||0)+')','Rating from drivers'],[new Date(pr.created_at).toLocaleDateString(),'Joined']]);
+    }
+    if(x.fleet){ body.appendChild(mk('div','sl','Fleet they manage')); body.appendChild(mk('p','',x.fleet.name+', fleet ID '+x.fleet.code+', '+x.fleet.drivers+' driver'+(x.fleet.drivers===1?'':'s')+'.')); }
+    body.appendChild(mk('div','sl','Ratings and comments they got'));
+    ratingList(body,x.got||[],false);
+    body.appendChild(mk('div','sl','Ratings and comments they gave'));
+    ratingList(body,x.gave||[],true);
+    if((x.recent||[]).length){
+      body.appendChild(mk('div','sl','Recent trips'));
+      x.recent.forEach(function(t){ var r=mk('div','billrow'); r.appendChild(mk('span','',new Date(t.at).toLocaleDateString()+', as '+t.role_+': '+t.pickup+' to '+t.destination)); r.appendChild(mk('b','',(t.amount!=null?money(t.amount)+' ':'')+t.status)); body.appendChild(r); });
+    }
+  }
+  async function openPerson(id){
+    var body=$('ddaBody'); body.textContent='Loading…'; $('dDrvAdmin').querySelector('h3 span').textContent='Profile';
+    if(!$('dDrvAdmin').open) $('dDrvAdmin').showModal();
+    var x=await q(sb.rpc('admin_person',{p_user:id})); body.textContent='';
+    var pr=(x&&x.profile)||{}, st=(x&&x.status)||{};
+    var top=mk('div','adtop'), pic=mk('div','dpic'); picInto(pic,{name:pr.full_name,photo:pr.photo_url||''});
+    var info=mk('div','dinfo'); info.appendChild(mk('strong','',pr.full_name||'Person'));
+    info.appendChild(mk('span','dl',prettyPhone(pr.phone)+'. '+seen(st.last_seen)));
+    if(st.blocked) info.appendChild(mk('span','bad','Blocked'+(st.reason?': '+st.reason:'')));
+    top.appendChild(pic); top.appendChild(info); body.appendChild(top);
+    await personExtra(body,id);
+  }
+
+  // ---------------- fleet: what each driver is doing now ----------------
+  function hm(t){ return new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); }
+  async function loadFleetLive(){
+    var a=await q(sb.rpc('fleet_activity')), live=$('fLive'), ev=$('fEvents'); live.textContent=''; ev.textContent='';
+    function nm(id){ var d=F.drivers.find(function(x){ return x.id===id; }); return d?((one(d.profiles)||{}).full_name||'Driver')+' ('+d.plate+')':'A driver'; }
+    if(!a.now.length) live.appendChild(mk('p','demo','No one is on a trip right now.'));
+    a.now.forEach(function(t){
+      var c=mk('div','card livecard'), what=t.kind==='shared'?'shared ride ('+ppl(t.people)+')':t.kind==='sms'?'SMS trip':'trip';
+      c.appendChild(mk('strong','',nm(t.driver_id)));
+      if(t.status==='started') c.appendChild(mk('span','st run','On a '+what+', started '+hm(t.started_at)));
+      else if(t.status==='calling') c.appendChild(mk('span','st pick','Calling an SMS passenger'));
+      else c.appendChild(mk('span','st pick','Going to the pickup'+(t.kind==='shared'?' for a shared ride ('+ppl(t.people)+')':t.kind==='sms'?' for an SMS passenger':'')+(t.accepted_at?', accepted '+hm(t.accepted_at):'')));
+      c.appendChild(mk('span','dl',t.pickup+' to '+t.destination));
+      live.appendChild(c);
+    });
+    if(!a.events.length) ev.appendChild(mk('p','demo','No trips started or ended in the last 24 hours.'));
+    a.events.forEach(function(e){
+      var r=mk('div','evrow'); r.appendChild(mk('b','',hm(e.at)));
+      r.appendChild(mk('span','',nm(e.driver_id)+(e.ev==='started'?' started a ':' ended a ')+(e.kind==='shared'?'shared ride':e.kind==='sms'?'SMS trip':'trip')+': '+e.pickup+' to '+e.destination+(e.ev==='ended'&&e.amount!=null?', '+money(e.amount):'')+'.'));
+      ev.appendChild(r);
+    });
+  }
+
+  // ---------------- adverts: fit the picture into the advert frame ----------------
+  var AC={img:null,x:0,y:0,z:1,base:1,W:0,H:0,pts:{}};
+  function acLayout(){
+    var im=$('acImg'), s=AC.base*AC.z, w=im.naturalWidth*s, h=im.naturalHeight*s;
+    AC.x=Math.min(0,Math.max(AC.W-w,AC.x)); AC.y=Math.min(0,Math.max(AC.H-h,AC.y));
+    im.style.transform='translate('+AC.x+'px,'+AC.y+'px) scale('+s+')';
+  }
+  function acZoom(z,cx,cy){
+    z=Math.max(1,Math.min(4,z)); if(cx==null){ cx=AC.W/2; cy=AC.H/2; }
+    var s0=AC.base*AC.z, s1=AC.base*z; AC.x=cx-(cx-AC.x)*s1/s0; AC.y=cy-(cy-AC.y)*s1/s0; AC.z=z; $('acZoom').value=z; acLayout();
+  }
+  function openAdCrop(url){
+    var im=$('acImg'); $('dAdCrop').showModal();
+    im.onload=function(){
+      var r=$('acBox').getBoundingClientRect(); AC.W=r.width; AC.H=r.height;
+      AC.base=Math.max(AC.W/im.naturalWidth,AC.H/im.naturalHeight); AC.z=1; $('acZoom').value=1;
+      AC.x=(AC.W-im.naturalWidth*AC.base)/2; AC.y=(AC.H-im.naturalHeight*AC.base)/2; acLayout();
+      var fits=Math.abs(im.naturalWidth/im.naturalHeight-16/7)<0.03;
+      $('acSize').textContent='Your picture is '+im.naturalWidth+' × '+im.naturalHeight+' pixels. '+(fits?'It already fits the advert shape.':'The advert shape is 16:7 (for example 1600 × 700), so the parts outside the frame are cut off.');
+    };
+    im.src=url;
+  }
+  (function(){
+    var box=$('acBox');
+    box.addEventListener('pointerdown',function(e){ box.setPointerCapture(e.pointerId); AC.pts[e.pointerId]={x:e.clientX,y:e.clientY}; });
+    box.addEventListener('pointermove',function(e){
+      var p=AC.pts[e.pointerId]; if(!p) return; var ids=Object.keys(AC.pts);
+      if(ids.length===2){
+        var o=AC.pts[ids[0]==String(e.pointerId)?ids[1]:ids[0]], d0=Math.hypot(p.x-o.x,p.y-o.y), d1=Math.hypot(e.clientX-o.x,e.clientY-o.y), r=box.getBoundingClientRect();
+        if(d0>0) acZoom(AC.z*d1/d0,(e.clientX+o.x)/2-r.left,(e.clientY+o.y)/2-r.top);
+      } else { AC.x+=e.clientX-p.x; AC.y+=e.clientY-p.y; acLayout(); }
+      p.x=e.clientX; p.y=e.clientY;
+    });
+    ['pointerup','pointercancel'].forEach(function(t){ box.addEventListener(t,function(e){ delete AC.pts[e.pointerId]; }); });
+    box.addEventListener('wheel',function(e){ e.preventDefault(); var r=box.getBoundingClientRect(); acZoom(AC.z*(e.deltaY<0?1.08:1/1.08),e.clientX-r.left,e.clientY-r.top); },{passive:false});
+    $('acZoom').addEventListener('input',function(){ acZoom(+this.value); });
+    $('acOk').addEventListener('click',function(){
+      var im=$('acImg'), s=AC.base*AC.z, c=document.createElement('canvas'); c.width=1600; c.height=700;
+      c.getContext('2d').drawImage(im,-AC.x/s,-AC.y/s,AC.W/s,AC.H/s,0,0,1600,700);
+      var u=c.toDataURL('image/jpeg',0.85); $('dAdCrop').close();
+      AF.img=u; thumbs($('aImgThumb'),[u],function(){ AF.img=null; thumbs($('aImgThumb'),[],null); });
+    });
+  })();
+
   // ---------------- log out ----------------
   function askLogout(){ $('dOut').showModal(); }
   $('out').addEventListener('click',askLogout);
@@ -2890,7 +3354,7 @@ function tdStart(){
   function setPlace(w,name){ sel[w]=name; $(w).value=name; listFor(w).textContent=''; $('rerr').textContent=''; }
   function suggest(w){
     var q2=$(w).value.trim().toLowerCase(), ul=listFor(w), li, b;
-    ul.textContent=''; sel[w]=$(w).value.trim().length>=2?$(w).value.trim():null;
+    ul.textContent=''; sel[w]=$(w).value.trim().length>=2?$(w).value.trim():(w==='from'&&!$(w).value.trim()?'My current location':null);
     if(q2.length<2) return;
     var hits=PLACES.filter(function(p){ return p.n.toLowerCase().indexOf(q2)>-1; }).slice(0,5);
     hits.forEach(function(p){ li=mk('li'); b=mk('button','pl',p.n); b.type='button'; b.onclick=function(){ setPlace(w,p.n); }; li.appendChild(b); ul.appendChild(li); });
@@ -2900,7 +3364,15 @@ function tdStart(){
       li.appendChild(b); ul.appendChild(li);
     }
   }
-  ['from','to'].forEach(function(w){ $(w).addEventListener('input',function(){ $('rerr').textContent=''; selPt[w]=null; suggest(w); }); });
+  ['from','to'].forEach(function(w){ $(w).addEventListener('input',function(){ $('rerr').textContent=''; suggest(w); }); });
+  // a pin keeps its spot on the map; the person names the place themselves
+  function pinNote(w){
+    var el=$(w==='from'?'pinFrom':'pinTo'); el.textContent='';
+    if(!selPt[w]){ el.hidden=true; return; }
+    el.appendChild(document.createTextNode('📍 Pinned on the map'+($(w).value.trim()?'':'. Now type the name of this place.')));
+    var x=mk('button','','Remove pin'); x.type='button'; x.onclick=function(){ selPt[w]=null; pinNote(w); }; el.appendChild(x); el.hidden=false;
+  }
+  ['from','to'].forEach(function(w){ $(w).addEventListener('input',function(){ pinNote(w); }); });
   PLACES.forEach(function(p){ var c=document.createElementNS(NS,'circle'); c.setAttribute('cx',p.x); c.setAttribute('cy',p.y); c.setAttribute('r',5); c.setAttribute('fill','var(--muted)'); $('pdots').appendChild(c); });
   function openMap(w){ pickerReset(); listFor(w).textContent=''; $('mdlg').showModal(); pickTab(w); gKey().then(function(k){ if(k) pickerStreet(); }); }
   $('mFrom').addEventListener('click',function(){ openMap('from'); });
@@ -2919,10 +3391,12 @@ function tdStart(){
   $('psvg').addEventListener('touchstart',function(e){ if(e.touches.length>1) pickerStreet(); },{passive:true});
   $('mOk').addEventListener('click',function(){
     var w=pickFor;
-    if(GP.street&&GP.pts[w]){ setPlace(w,GP.names[w]||'Pinned on the map'); selPt[w]=GP.pts[w]; }
-    else if(pin){ setPlace(w,pin.name); selPt[w]=null; }
-    if(w==='from'&&!sel.to){ pickTab('to'); toast('Pickup set. Now tap where you’re going.'); return; }
+    if(GP.street){ ['from','to'].forEach(function(k){ if(GP.pts[k]){ selPt[k]=GP.pts[k]; pinNote(k); } }); }
+    else if(pin){ setPlace(w,pin.name); selPt[w]=null; pinNote(w); }
+    if(GP.street&&w==='from'&&!GP.pts.to){ pickTab('to'); toast('Pickup pinned. Now tap where you’re going.'); return; }
     $('mdlg').close(); pickerReset();
+    var empty=['from','to'].filter(function(k){ return selPt[k]&&!$(k).value.trim(); })[0];
+    if(empty){ $(empty).focus(); toast('Type the name of the place you pinned.'); }
   });
   $('mCancel').addEventListener('click',function(){ $('mdlg').close(); pickerReset(); });
 
@@ -3046,6 +3520,12 @@ function tdStart(){
   }
   function infoText(d,g){
     var mine=d.side==='p';
+    if(d.preview){
+      var far=d.driver&&d.pick?hav(d.driver,d.pick):null, trip=d.pick&&d.dest?hav(d.pick,d.dest):null;
+      if(d.pick&&d.dest) return (far!=null?'Pickup is about '+fmtKm(far)+' from you. ':'')+'The trip is about '+fmtKm(trip)+'.';
+      if(d.pick) return (far!=null?'Pickup is about '+fmtKm(far)+' from you. ':'')+'The destination wasn’t pinned on the map.';
+      return 'Only the destination is pinned. The pickup was typed.';
+    }
     if(d.stage==='accepted'){
       if(!g.pick) return mine?'Waiting for your driver’s location…':'Waiting for your location and the pickup point…';
       var m=d.rPick&&d.driver?plen(g.pick,g.ip)+hav(d.driver,{lat:g.pick[g.ip][0],lng:g.pick[g.ip][1]}):hav(d.driver,d.pick);
@@ -3138,11 +3618,24 @@ function tdStart(){
     box.addEventListener('click',function(){ if(st.mode==='free') toStreet(); });
     return {
       set:function(d){ st.d=d; render(); },
+      fix:function(){ if(st.map) setTimeout(function(){ st.map.invalidateSize(); },60); },
       mine:function(c){ if(!st.d) return; if(st.d.side==='d') st.d.driver=c; else st.d.pass=c; render(); }
     };
   }
 
-  var TMS={}, TRIED={};
+  var TMS={}, TRIED={}, RQ={id:null,me:null};
+  // the driver sees where a request starts and ends before sending a price (pins only: no route or place lookups, so no map credits)
+  function reqMap(r,panel){
+    var wrap=$('rMapWrap'), pan=$(panel), h=pan.querySelector('h2');
+    if(wrap.parentNode!==pan) pan.insertBefore(wrap,h?h.nextSibling:pan.firstChild);
+    var pick=r&&r.pickup_lat!=null?{lat:r.pickup_lat,lng:r.pickup_lng}:null, dest=r&&r.dest_lat!=null?{lat:r.dest_lat,lng:r.dest_lng}:null;
+    if(!pick&&!dest){ wrap.hidden=true; return; }
+    wrap.hidden=false;
+    var tm=TMS.r||(TMS.r=TripMap($('rMap'),$('rMapInfo')));
+    function draw(){ tm.set({side:'d',stage:'accepted',preview:true,driver:RQ.me,pass:null,pick:pick,dest:dest}); tm.fix(); }
+    draw();
+    if(RQ.id!==r.id){ RQ.id=r.id; myPos().then(function(c){ if(c&&RQ.id===r.id){ RQ.me=c; draw(); } }); }
+  }
   async function tripMapFor(side,r){
     var box=$(side==='p'?'pMap':'tMap'), info=$(side==='p'?'pMapInfo':'tMapInfo');
     var tm=TMS[side]||(TMS[side]=TripMap(box,info));
@@ -3181,7 +3674,7 @@ function tdStart(){
     $('mOk').textContent=w==='from'?'Confirm pickup':'Confirm destination';
     if(GP.street){
       $('mOk').disabled=!GP.pts[w];
-      $('mHint').textContent=GP.pts[w]?GP.names[w]||'Pinned on the map':(w==='from'?'Tap where you’ll be picked up.':'Tap where you’re going.');
+      $('mHint').textContent=GP.pts[w]?'Pinned. Tap somewhere else to move the pin.':(w==='from'?'Tap where you’ll be picked up.':'Tap where you’re going.');
       if(GP.pts[w]) GP.map.panTo([GP.pts[w].lat,GP.pts[w].lng]);
     } else { pin=null; $('ppin').style.display='none'; $('mOk').disabled=true; $('mHint').textContent='Tap the map to drop a pin.'; }
   }
@@ -3205,9 +3698,7 @@ function tdStart(){
       if(!GP.pts[pickFor]&&pickFor==='from'){ myPos().then(function(p){ if(p&&GP.map&&!GP.pts.from) GP.map.setView([p.lat,p.lng],17); }); }
       GP.map.on('click',async function(e){
         var w=pickFor; GP.pts[w]={lat:e.latlng.lat,lng:e.latlng.lng}; GP.names[w]=null; pickMark(w);
-        $('mHint').textContent='Pin dropped. Finding the place name…'; $('mOk').disabled=false;
-        var nm=await withTimeout(placeName(GP.pts[w]),5000); GP.names[w]=nm||'Pinned on the map';
-        if(pickFor===w) $('mHint').textContent=GP.names[w];
+        $('mHint').textContent='Pinned. You’ll type the name of this place after you confirm.'; $('mOk').disabled=false;
       });
       pickTab(pickFor);
     }catch(e){ toast(friendly(e),true); }
@@ -3374,6 +3865,9 @@ function tdStart(){
       c2.appendChild(mk('span','',prettyPhone(p.phone)+(p.plate?'. '+p.plate+(p.car?', '+p.car:''):'')+(p.fleet_name?'. Fleet: '+p.fleet_name:'')));
       c2.appendChild(mk('span',p.online?'ok':'',seen(p.last_seen)+(p.last_role&&!PE.online?', as '+p.last_role:'')));
       if(p.blocked) c2.appendChild(mk('span','bad','Blocked'+(p.blocked_reason?': '+p.blocked_reason:'')));
+      var op=mk('button','go ghost','Open profile'); op.type='button'; op.style.marginTop='8px';
+      op.onclick=function(){ act(op,function(){ return p.plate?openDrvAdmin(p.id):openPerson(p.id); }); };
+      c2.appendChild(op);
       if(!p.is_admin&&p.id!==me.id){
         if(p.blocked){
           var ub=mk('button','go ghost','Unblock'); ub.type='button'; ub.style.marginTop='8px';
@@ -3465,12 +3959,25 @@ function tdStart(){
   setMode(document.documentElement.classList.contains('dark')?'dark':'light');
 
   // ---------------- start up: come back to where you were ----------------
+  // Is the app service reachable? Phones on mobile data with no bundle still say they're "online".
+  function reach(ms){
+    return new Promise(function(res){
+      var done=false, t=setTimeout(function(){ if(!done){ done=true; res(false); } },ms);
+      fetch(SB_URL+'/auth/v1/health?t='+Date.now(),{mode:'no-cors',cache:'no-store'}).then(function(){ if(!done){ done=true; clearTimeout(t); res(true); } },function(){ if(!done){ done=true; clearTimeout(t); res(false); } });
+    });
+  }
+  function hadSession(){ try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(/^sb-.*-auth-token$/.test(k)) return true; } }catch(e){} return false; }
+  function signedBefore(){ return !!ls('td-signed')||hadSession(); }
+  function bootOffline(){ showOffline(false); hideSplash(250); }
+  window.addEventListener('online',function(){ if(!$('offline').hidden&&$('oBack').hidden) $('oNote').textContent='Your internet is back. Tap “Try again with data” to open the app.'; });
   (async function boot(){
-    if(!navigator.onLine&&ls('td-signed')){ showOffline(false); hideSplash(250); return; }
+    if(signedBefore()&&(!navigator.onLine||!(await reach(7000)))) return bootOffline();
+    var slow=setTimeout(function(){ if(signedBefore()) bootOffline(); },15000);
     try{
       var s=(await sb.auth.getSession()).data.session;
       if(s){
         await loadMe(s.user.id);
+        clearTimeout(slow); if(!$('offline').hidden) return;
         if(me.profile&&(s.user.is_anonymous||!s.user.phone)){
           // made before phone codes: confirm the number once to keep the account
           lname.value=me.profile.full_name; tel.value=me.profile.phone.replace('+263','0'); agree.checked=true; update();
@@ -3486,9 +3993,11 @@ function tdStart(){
         }
       }
     }catch(e){
-      if(isNetErr(e)&&ls('td-signed')){ showOffline(false); hideSplash(250); return; }
+      clearTimeout(slow); if(!$('offline').hidden) return;
+      if(isNetErr(e)&&signedBefore()) return bootOffline();
       toast(friendly(e),true);
     }
+    clearTimeout(slow); if(!$('offline').hidden) return;
     show('form'); hideSplash(250);
   })();
   sb.auth.onAuthStateChange(function(ev){ if(ev==='SIGNED_OUT'){ stopLive(); } });
