@@ -4097,7 +4097,7 @@ function tdStart(){
   $('updGo').addEventListener('click',function(){ if(UPD.url) openExt(UPD.url); $('dUpdate').close(); toast('When the download finishes, tap it to install. Your account stays the same.'); });
   $('updLater').addEventListener('click',function(){ try{ sessionStorage.setItem('td-upd-later','1'); }catch(e){} $('dUpdate').close(); });
   $('miShare').addEventListener('click',function(){
-    openExt('https://wa.me/?text='+encodeURIComponent('Get Tokyo Drive, rides around Mutoko. Download the app here: https://mutoko2026.github.io'));
+    openExt('https://wa.me/?text='+encodeURIComponent('Get Tokyo Drive, rides around Mutoko. Download the app here: https://tokyodrive.mutoko.workers.dev'));
   });
   // admin: publish the version installed on this phone
   async function showPub(){
