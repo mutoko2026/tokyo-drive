@@ -294,6 +294,7 @@ jobs:
               s.setDatabaseEnabled(true);
               s.setAllowFileAccess(false);
               s.setGeolocationEnabled(true);
+              s.setMediaPlaybackRequiresUserGesture(false);
               makeChannel(this);
               web.addJavascriptInterface(new Bridge(), "TDAndroid");
               try {
