@@ -999,7 +999,8 @@ setTimeout(function(){ hideSplash(0); }, 25000);
         <div id="dSms"></div>
         <div class="panel" id="d-wait" style="display:none">
           <h2>Looking for riders</h2>
-          <p>You’re online. Requests will show up here.</p>
+          <p>You’re online. Requests will show up here, and your phone gets a notification even when Tokyo Drive is closed.</p>
+          <div class="commbar" id="nOff" hidden>Notifications are off, so you’ll only see requests while the app is open.<br><button type="button" id="nOn">Turn on notifications</button></div>
           <button class="out" id="dOff" type="button">Go offline</button>
         </div>
         <div class="panel" id="d-req" style="display:none">
@@ -1870,6 +1871,7 @@ function tdStart(){
   // ---------------- app shell ----------------
   function goApp(r){
     if(typeof chatStop==='function') chatStop();
+    setTimeout(function(){ pushSetup(r); },1500);
     role=r; ls('td-role',r);
     $('home-passenger').style.display=r==='passenger'?'block':'none';
     $('home-driver').style.display=r==='driver'?'block':'none';
@@ -2201,9 +2203,29 @@ function tdStart(){
   });
   $('kDecline').addEventListener('click',function(){ var b=this; act(b,async function(){ D.skipped[D.offer.ride_id]=1; await q(sb.rpc('decline_offer',{p_offer:D.offer.id})); await dRefreshNow(); }); });
 
+  // ---------------- phone notifications (Android app only) ----------------
+  function droid(){ return window.TDAndroid||null; }
+  function savePush(t){
+    if(!t||!me.id) return;
+    var k=me.id+'|'+t; if(ls('td-push')===k) return;
+    sb.rpc('save_push_token',{p_token:t}).then(function(r){ if(!r.error) ls('td-push',k); },function(){});
+  }
+  window.tdOnPushToken=function(t){ savePush(t); };
+  function pushSetup(r){
+    var a=droid(); if(!a) return;
+    try{ if(r==='driver') a.askNotify(); savePush(a.pushToken()); }catch(e){}
+    notifyHint();
+  }
+  function notifyHint(){
+    var a=droid(), off=false; try{ off=!!a&&!a.canNotify(); }catch(e){}
+    $('nOff').hidden=!off;
+  }
+  $('nOn').addEventListener('click',function(){ var a=droid(); try{ a.askNotify(); }catch(e){} setTimeout(notifyHint,4000); });
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&role==='driver') notifyHint(); });
   async function setOnline(on){
     await q(sb.from('drivers').update({online:on}).eq('id',me.id));
     me.driver.online=on; await dRefreshNow();
+    if(on){ var a=droid(); try{ if(a){ a.askNotify(); savePush(a.pushToken()); } }catch(e){} setTimeout(notifyHint,3000); }
   }
   $('dOn').addEventListener('click',function(){ if(!vOK()) return openV(); var b=this; act(b,function(){ return setOnline(true); }); });
   $('dOff').addEventListener('click',function(){ var b=this; act(b,function(){ return setOnline(false); }); });
@@ -3347,7 +3369,9 @@ function tdStart(){
     var b=this;
     act(b,async function(){
       if(me.driver&&me.driver.online){ try{ await q(sb.from('drivers').update({online:false}).eq('id',me.id)); }catch(e){} }
-      stopLive(); ls('td-signed',null); await sb.auth.signOut();
+      stopLive(); ls('td-signed',null);
+      try{ var a=droid(), t=a&&a.pushToken(); if(t) await sb.rpc('forget_push_token',{p_token:t}); }catch(e){}
+      ls('td-push',null); await sb.auth.signOut();
       ['td-role','td-seen-ride','td-done-trip','td-v-prompted'].forEach(function(k){ ls(k,null); });
       me={id:null,profile:null,driver:null,fleet:null,idPath:null,idThumb:null,admin:false}; role='';
       $('dOut').close(); tel.value=''; lname.value=''; agree.checked=false; update(); show('form');
