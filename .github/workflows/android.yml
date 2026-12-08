@@ -374,7 +374,13 @@ jobs:
 
             @Override
             public void onBackPressed() {
-              if (web.canGoBack()) web.goBack(); else super.onBackPressed();
+              // let the app close its open window or go back a step; if there's nothing to close,
+              // put the app in the background instead of shutting it, so it opens where you left it
+              web.evaluateJavascript("(window.tdBack&&window.tdBack())?1:0", new ValueCallback<String>() {
+                public void onReceiveValue(String v) {
+                  if (!"1".equals(v)) moveTaskToBack(true);
+                }
+              });
             }
           }
           EOF
