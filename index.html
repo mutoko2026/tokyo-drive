@@ -524,6 +524,10 @@ dialog.legal h4{margin:14px 0 4px;font-size:15px}dialog.legal p,dialog.legal li{
 .gmk.pin::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--red);transform:translate(0,-60%) rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);box-sizing:border-box}
 .tmap .leaflet-control-attribution{font-size:9px}
 .pick.g{position:relative;height:300px}
+/* update 15: call buttons */
+.callrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--tint)}
+.callrow{flex-wrap:wrap}.callrow span{font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.callrow .go{width:auto;margin:0;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 /* update 14: video adverts */
 .ad.vid{position:relative;background:#000}
 .ad.vid video{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px;background:#000}
@@ -877,10 +881,10 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     <h2 id="setupTitle"></h2>
     <p class="sub" style="display:block">First time here. Tell us a bit about you.</p>
     <label class="f" for="sname">Full name</label>
-    <input class="txt" id="sname" type="text" autocomplete="name">
+    <input class="txt" id="sname" type="text" autocomplete="name" maxlength="60">
     <label class="f" id="sxl" for="sextra"></label>
     <p class="hint" id="shint"></p>
-    <input class="txt" id="sextra" type="text" autocomplete="off">
+    <input class="txt" id="sextra" type="text" autocomplete="off" maxlength="12">
     <div id="carRow">
       <label class="f" for="scar">Car</label>
       <input class="txt" id="scar" type="text" placeholder="Toyota Wish" maxlength="30" autocomplete="off">
@@ -919,11 +923,11 @@ setTimeout(function(){ hideSplash(0); }, 25000);
         <div id="myChat"></div>
         <div id="req">
           <label class="sl" for="from"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z" fill="currentColor"/></svg></span>Pickup</label>
-          <div class="pf"><svg class="lead" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7.6 2.9L13.5 21z" fill="currentColor"/></svg><input class="txt" id="from" type="text" placeholder="My current location" autocomplete="off"><button class="mapbtn" id="mFrom" type="button" aria-label="Choose pickup on the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg>Map</button></div>
+          <div class="pf"><svg class="lead" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7.6 2.9L13.5 21z" fill="currentColor"/></svg><input class="txt" id="from" type="text" placeholder="My current location" autocomplete="off" maxlength="80"><button class="mapbtn" id="mFrom" type="button" aria-label="Choose pickup on the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg>Map</button></div>
           <p class="pinnote" id="pinFrom" hidden></p>
           <ul class="sugg" id="sgFrom"></ul>
           <label class="sl" for="to"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21V3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6.5 4h12l-2.5 4 2.5 4h-12z" fill="currentColor"/><path d="M9.5 4v4h3V4zM12.5 8v4h3V8zM6.5 8v4h3V8z" fill="var(--chip)" opacity=".55"/></svg></span>Where to?</label>
-          <div class="pf"><svg class="lead" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z" fill="currentColor"/></svg><input class="txt" id="to" type="text" placeholder="Destination" autocomplete="off"><button class="mapbtn" id="mTo" type="button" aria-label="Choose destination on the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg>Map</button></div>
+          <div class="pf"><svg class="lead" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z" fill="currentColor"/></svg><input class="txt" id="to" type="text" placeholder="Destination" autocomplete="off" maxlength="80"><button class="mapbtn" id="mTo" type="button" aria-label="Choose destination on the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 8 4.6v13.2l-5 2zM9.6 4.6l4.8 2v13.2l-4.8-2zM16 6.6l5-2v13.2l-5 2z" fill="currentColor"/></svg>Map</button></div>
           <p class="pinnote" id="pinTo" hidden></p>
           <ul class="sugg" id="sgTo"></ul>
           <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M3 10h18M6.5 15h4" stroke="currentColor" stroke-width="2.1"/></svg></span>How will you pay?</div>
@@ -973,6 +977,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
           </div>
           <button class="out" id="pCancelTrip" type="button" hidden>Cancel ride</button>
         </div>
+        <div id="pChat"></div>
       </div>
       <div id="home-driver" style="display:none">
         <div id="vBanner" class="panel" style="display:none">
@@ -1029,7 +1034,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
             <label class="sl" for="cfare"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0z" fill="currentColor"/><circle cx="8" cy="8" r="1.7" fill="var(--chip)"/></svg></span>Your price (USD)</label>
             <div class="fare">
               <button type="button" id="cm" aria-label="Lower fare">−</button>
-              <input class="txt" id="cfare" type="text" inputmode="decimal">
+              <input class="txt" id="cfare" type="text" inputmode="decimal" maxlength="8">
               <button type="button" id="cp" aria-label="Raise fare">+</button>
             </div>
             <button class="go" id="dSend" type="button" style="margin-bottom:12px">Send price</button>
@@ -1042,7 +1047,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
           <p>You asked for <span class="num" id="sentFare"></span>. Waiting for the passenger to answer.</p>
           <button class="go ghost" id="sEdit" type="button">Change my price</button>
           <div class="cbox" id="sBox" hidden>
-            <div class="fare"><button type="button" id="sm" aria-label="Lower price">−</button><input class="txt" id="sfare" type="text" inputmode="decimal" aria-label="Your new price in US dollars"><button type="button" id="sp" aria-label="Raise price">+</button></div>
+            <div class="fare"><button type="button" id="sm" aria-label="Lower price">−</button><input class="txt" id="sfare" type="text" inputmode="decimal" aria-label="Your new price in US dollars" maxlength="8"><button type="button" id="sp" aria-label="Raise price">+</button></div>
             <button class="go" id="sSend" type="button">Send new price</button>
           </div>
           <button class="out" id="dWithdraw" type="button">Withdraw my price</button>
@@ -1058,7 +1063,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
           <button class="go ghost" id="kEdit" type="button" style="margin-top:10px">Send a new price</button>
           <div class="cbox" id="kBox" hidden>
             <p class="hint" style="margin:0 0 8px">Change your price and send it back to the passenger.</p>
-            <div class="fare"><button type="button" id="km" aria-label="Lower price">−</button><input class="txt" id="kfare" type="text" inputmode="decimal" aria-label="Your new price in US dollars"><button type="button" id="kp" aria-label="Raise price">+</button></div>
+            <div class="fare"><button type="button" id="km" aria-label="Lower price">−</button><input class="txt" id="kfare" type="text" inputmode="decimal" aria-label="Your new price in US dollars" maxlength="8"><button type="button" id="kp" aria-label="Raise price">+</button></div>
             <button class="go" id="kSend" type="button">Send new price</button>
           </div>
           <button class="out" id="kDecline" type="button">Decline</button>
@@ -1076,6 +1081,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
           <div class="tmap" id="tMap"></div><p class="mapinfo" id="tMapInfo"></p>
           <div class="card"><strong id="tFrom"></strong> to <strong id="tTo"></strong><br><span class="big" id="tFare"></span></div>
           <p id="tWho"></p>
+          <div class="callrow" id="tCallRow" hidden><span id="tPhone"></span><a class="go" id="tCall" href="#">Call passenger</a></div>
           <div class="paybox">
             <div class="claim" id="tClaim" hidden>
               <p id="tClaimText"></p>
@@ -1097,7 +1103,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
         <div class="card earn">
           <div class="pills" id="eRange"><button type="button" data-r="day" aria-pressed="true">Today</button><button type="button" data-r="week" aria-pressed="false">This week</button><button type="button" data-r="month" aria-pressed="false">This month</button><button type="button" data-r="year" aria-pressed="false">This year</button><button type="button" data-r="custom" aria-pressed="false">Custom</button></div>
           <div id="eCustom" hidden>
-            <div class="grow"><div><label class="f" for="eFrom">From</label><input class="txt" id="eFrom" type="datetime-local"></div><div><label class="f" for="eTo">To</label><input class="txt" id="eTo" type="datetime-local"></div></div>
+            <div class="grow"><div><label class="f" for="eFrom">From</label><input class="txt" id="eFrom" type="datetime-local" maxlength="80"></div><div><label class="f" for="eTo">To</label><input class="txt" id="eTo" type="datetime-local" maxlength="80"></div></div>
             <div class="err" id="eErr" role="alert"></div>
             <button class="go" id="eApply" type="button">Show earnings</button>
           </div>
@@ -1365,7 +1371,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <h3>People <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
   <div class="pills" id="peTabs"><button type="button" data-t="drivers" id="peTabD" aria-pressed="true">Drivers</button><button type="button" data-t="passengers" id="peTabP" aria-pressed="false">Passengers</button><button type="button" data-t="fleets" id="peTabF" aria-pressed="false">Fleet managers</button></div>
   <div class="tog" id="peMode"><button type="button" data-m="on" aria-pressed="true">Online now</button><button type="button" data-m="all" aria-pressed="false">Everyone</button></div>
-  <input class="txt" id="peSearch" type="search" placeholder="Search by name or phone" style="margin:10px 0">
+  <input class="txt" id="peSearch" type="search" placeholder="Search by name or phone" style="margin:10px 0" maxlength="60">
   <div id="peList"></div>
   <button class="go ghost" id="peRefresh" type="button">Refresh</button>
   <p class="hint">Online means the app was open in the last 2 minutes, in that role.</p>
@@ -1376,7 +1382,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <div class="card adform" id="cmForm">
     <p id="cmHow" style="margin:0 0 10px"></p>
     <label class="f" for="cmAmt">Amount you sent (USD)</label>
-    <input class="txt" id="cmAmt" type="text" inputmode="decimal">
+    <input class="txt" id="cmAmt" type="text" inputmode="decimal" maxlength="8">
     <label class="f" for="cmRef">EcoCash reference</label>
     <input class="txt" id="cmRef" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="e.g. MP261207.1432.A12345">
     <div class="err" id="cmErr" role="alert"></div>
@@ -1390,8 +1396,8 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <div class="card adform">
     <label class="row"><span><strong>Charge commission</strong></span><input type="checkbox" class="sw" id="caOn"></label>
     <p class="hint" id="caState" style="margin:0 0 10px"></p>
-    <label class="f" for="caPct">Percentage of each finished trip</label><input class="txt" id="caPct" type="text" inputmode="decimal" value="10">
-    <label class="f" for="caTo">EcoCash number drivers pay to</label><input class="txt" id="caTo" type="tel" placeholder="0786863280">
+    <label class="f" for="caPct">Percentage of each finished trip</label><input class="txt" id="caPct" type="text" inputmode="decimal" value="10" maxlength="5">
+    <label class="f" for="caTo">EcoCash number drivers pay to</label><input class="txt" id="caTo" type="tel" placeholder="0786863280" maxlength="13">
     <div class="err" id="caErr" role="alert"></div>
     <button class="go" id="caSave" type="button">Save</button>
     <p class="hint" style="margin:10px 0 0">While it’s off, drivers see nothing about commission. When you switch it on, only trips finished from that moment count, including shared rides (SMS trips are free). Every Sunday each driver gets a bill for the 7 days before. A driver who still hasn’t paid a bill 4 weeks after it came is paused: they can finish a trip in progress but can’t take new rides until they pay. A payment waiting for you to check keeps them going for up to 3 days.</p>
@@ -1413,11 +1419,11 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <h3>Map and SMS settings <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
   <p class="demo">Everyone sees a simple map first. The street map (Geoapify and OpenStreetMap) only loads when someone pinches or taps the map, which keeps you inside Geoapify’s free daily allowance.</p>
   <label class="f" for="mkKey">Geoapify API key</label>
-  <input class="txt" id="mkKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the key from your Geoapify project">
+  <input class="txt" id="mkKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the key from your Geoapify project" maxlength="100">
   <div class="err" id="mkErr" role="alert"></div>
   <p class="hint" id="mkNote"></p>
   <label class="f" for="mkSms">SMS number for offline requests</label>
-  <input class="txt" id="mkSms" type="tel" placeholder="+263786863280">
+  <input class="txt" id="mkSms" type="tel" placeholder="+263786863280" maxlength="13">
   <p class="hint">Passengers without data send their request here. Phones pick up a new number the next time they open the app with data.</p>
   <button class="go" id="mkSave" type="button">Save</button>
   <div class="sl">Credits used</div>
@@ -1459,7 +1465,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     <div class="pills" id="aGap"><button type="button" data-g="5" aria-pressed="true">5 ads</button><button type="button" data-g="6" aria-pressed="false">6 ads</button><button type="button" data-g="7" aria-pressed="false">7 ads</button><button type="button" data-g="10" aria-pressed="false">10 ads</button></div>
     <p class="hint" id="aGapHint">Shows again after 5 other slides.</p>
     <label class="f" for="aDays">Runs for (days)</label>
-    <input class="txt" id="aDays" type="text" inputmode="numeric" value="7">
+    <input class="txt" id="aDays" type="text" inputmode="numeric" value="7" maxlength="3">
     <label class="f">Package</label>
     <div class="tog" id="aTier"><button type="button" data-t="normal" aria-pressed="true">Normal</button><button type="button" data-t="premium" aria-pressed="false">Premium</button></div>
     <div id="aPremWrap" hidden>
@@ -1516,8 +1522,8 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     <label class="f" for="gTime">Pickup time</label>
     <input class="txt" id="gTime" type="datetime-local">
     <div class="grow">
-      <div><label class="f" for="gPrice">Price per head (USD)</label><input class="txt" id="gPrice" type="text" inputmode="decimal" value="2.00"></div>
-      <div><label class="f" for="gSeats">People in your group</label><input class="txt" id="gSeats" type="text" inputmode="numeric" value="1"></div>
+      <div><label class="f" for="gPrice">Price per head (USD)</label><input class="txt" id="gPrice" type="text" inputmode="decimal" value="2.00" maxlength="8"></div>
+      <div><label class="f" for="gSeats">People in your group</label><input class="txt" id="gSeats" type="text" inputmode="numeric" value="1" maxlength="2"></div>
     </div>
     <label class="row"><span>I have luggage</span><input type="checkbox" class="sw" id="gLug"></label>
     <div class="tog" id="gPay"><button type="button" data-pay="Cash" aria-pressed="true">Cash</button><button type="button" data-pay="EcoCash" aria-pressed="false">EcoCash</button></div>
@@ -1956,7 +1962,7 @@ function tdStart(){
 
   // ======================= PASSENGER =======================
   var pay=ls('td-pay')||'Cash', P={ride:null,key:'',panel:''};
-  function pshow(n){ P.panel=n; ['req','wait','offer','psent','ptrip'].forEach(function(k){ $(k).style.display=k===n?'block':'none'; }); }
+  function pshow(n){ P.panel=n; ['req','wait','offer','psent','ptrip'].forEach(function(k){ $(k).style.display=k===n?'block':'none'; }); if(n!=='ptrip'&&typeof CH!=='undefined'&&CH.box===$('pChat')) chatStop(); }
   function setPay(v){ pay=v; each('#payTog button',function(x){ x.setAttribute('aria-pressed',String(x.getAttribute('data-pay')===v)); }); }
   each('#payTog button',function(b){ b.addEventListener('click',function(){ setPay(b.getAttribute('data-pay')); }); });
   setPay(pay);
@@ -1989,11 +1995,11 @@ function tdStart(){
       }
       searchMap(false); renderOffers(r,offers); return;
     }
-    var d=r.driver_id?await q(sb.from('drivers').select('*, profiles(full_name)').eq('id',r.driver_id).maybeSingle()):null;
+    var d=r.driver_id?await q(sb.from('drivers').select('*, profiles(full_name,phone)').eq('id',r.driver_id).maybeSingle()):null;
     var k2='t:'+r.id+r.status+!!r.passenger_paid_at+!!r.payment_received_at+(d?d.rating_avg:'');
     tripMapFor('p',r).catch(function(e){ console.warn(e); });
     if(k2===P.key) return; P.key=k2;
-    searchMap(false); renderPTrip(r,d);
+    searchMap(false); renderPTrip(r,d); chatFor('pChat',r,'ride');
   }
 
   function driverView(d){
@@ -2060,6 +2066,8 @@ function tdStart(){
 
   function renderPTrip(r,d){
     var dd=driverView(d), slot=$('pdSlot'); slot.textContent=''; slot.appendChild(driverCard(dd));
+    var dph=(one((d||{}).profiles)||{}).phone;
+    if(dph&&r.status!=='completed'){ var cr=mk('div','callrow'); cr.appendChild(mk('span','',prettyPhone(dph))); var ca=mk('a','go','Call driver'); ca.href='tel:'+dph; cr.appendChild(ca); slot.appendChild(cr); }
     var to=r.destination, from=r.pickup==='My current location'?'your pickup point':r.pickup;
     if(r.status==='accepted'){ $('pStage').textContent='Your driver is coming'; $('pStageNote').textContent=dd.name+' accepted your ride and is on the way to '+from+'.'; }
     else if(r.status==='started'){ $('pStage').textContent='On your way'; $('pStageNote').textContent='Your trip to '+to+' has started.'; }
@@ -2153,11 +2161,11 @@ function tdStart(){
     todayStats().catch(function(){});
     commCheck().catch(function(e){ console.warn(e); });
     // 1) a trip in progress (or just finished and not yet closed)
-    var trips=await q(sb.from('rides').select('*, profiles(full_name,rating_avg)').eq('driver_id',me.id).in('status',['accepted','started','completed']).order('accepted_at',{ascending:false}).limit(1));
+    var trips=await q(sb.from('rides').select('*, profiles(full_name,rating_avg,phone)').eq('driver_id',me.id).in('status',['accepted','started','completed']).order('accepted_at',{ascending:false}).limit(1));
     var t=trips[0];
     if(t && ls('td-done-trip')!==t.id && (t.status!=='completed' || !t.payment_received_at || D.trip&&D.trip.id===t.id)){
       D.trip=t; var k='t:'+t.id+t.status+!!t.passenger_paid_at+!!t.payment_received_at;
-      tripMapFor('d',t).catch(function(e){ console.warn(e); }); $('dSms').hidden=true; chatFor('dChat',null);
+      tripMapFor('d',t).catch(function(e){ console.warn(e); }); $('dSms').hidden=true; chatFor('dChat',t,'ride');
       if(k!==D.key){ D.key=k; renderDTrip(t); } return;
     }
     if(D.trip&&D.trip.status!=='completed'){ await lostRide(D.trip.id); }
@@ -2215,6 +2223,8 @@ function tdStart(){
     var p=one(t.profiles)||{}, amt=money(t.fare)+' by '+t.pay_method, b=$('tBtn');
     $('tFrom').textContent=t.pickup; $('tTo').textContent=t.destination; $('tFare').textContent=money(t.fare);
     $('tWho').textContent='Passenger: '+(p.full_name||'')+', rating '+rating(p.rating_avg);
+    var ph=p.phone&&t.status!=='completed'?p.phone:''; $('tCallRow').hidden=!ph;
+    if(ph){ $('tPhone').textContent=prettyPhone(ph); $('tCall').href='tel:'+ph; }
     var paid=!!t.payment_received_at, fin=t.status==='completed';
     $('tStage').textContent=fin?(paid?'Trip finished':'Trip complete'):t.status==='started'?'On the trip':'Pick up your passenger';
     b.hidden=fin; b.textContent=t.status==='accepted'?'Start trip':'Complete trip';
@@ -3239,33 +3249,45 @@ function tdStart(){
     dshow('group'); mapState('pan');
   }
 
+  // every typing box gets a length limit, including ones the app builds later
+  function capInput(el){
+    if(!el||el.maxLength>0||!/^(INPUT|TEXTAREA)$/.test(el.tagName)) return;
+    if(el.tagName==='INPUT'&&!/^(text|tel|search|number|email|url|)$/.test(el.type||'')) return;
+    var m=el.inputMode;
+    el.maxLength=m==='decimal'||m==='numeric'?8:el.tagName==='TEXTAREA'?1000:120;
+  }
+  document.querySelectorAll('input,textarea').forEach(capInput);
+  new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType!==1) return; capInput(n); if(n.querySelectorAll) n.querySelectorAll('input,textarea').forEach(capInput); }); }); }).observe(document.body,{childList:true,subtree:true});
   // ---------------- shared ride chat ----------------
-  var CH={gid:null,box:null,last:0,t:null,list:null,busy:false};
-  function chatStop(){ clearInterval(CH.t); if(CH.box) CH.box.textContent=''; CH={gid:null,box:null,last:0,t:null,list:null,busy:false}; }
-  function chatFor(boxId,g){
-    var box=$(boxId);
-    if(!g||['open','taken','started'].indexOf(g.status)<0){ if(CH.box===box) chatStop(); else box.textContent=''; return; }
+  var CH={gid:null,box:null,last:0,t:null,list:null,busy:false,kind:'group'};
+  function chatStop(){ clearInterval(CH.t); if(CH.box) CH.box.textContent=''; CH={gid:null,box:null,last:0,t:null,list:null,busy:false,kind:'group'}; }
+  // kind 'group' = a shared ride (everyone in it), 'ride' = one passenger and their driver
+  function chatFor(boxId,g,kind){
+    var box=$(boxId); kind=kind||'group';
+    var live=kind==='ride'?['accepted','started']:['open','taken','started'];
+    if(!g||live.indexOf(g.status)<0){ if(CH.box===box) chatStop(); else box.textContent=''; return; }
     if(CH.gid===g.id&&CH.box===box) return;
-    chatStop(); CH.gid=g.id; CH.box=box;
+    chatStop(); CH.gid=g.id; CH.box=box; CH.kind=kind;
+    if(boxId==='dChat'){ var anc=$(kind==='ride'?'d-trip':'d-group'); if(box.previousElementSibling!==anc) anc.parentNode.insertBefore(box,anc.nextSibling); }
     var c=mk('div','panel chat');
-    c.appendChild(mk('h2','','Ride chat'));
-    c.appendChild(mk('p','hint','Only the people in this ride and their driver see these messages.'));
+    c.appendChild(mk('h2','',kind==='ride'?'Chat with your '+(role==='driver'?'passenger':'driver'):'Ride chat'));
+    c.appendChild(mk('p','hint',kind==='ride'?'Only you and your '+(role==='driver'?'passenger':'driver')+' see these messages.':'Only the people in this ride and their driver see these messages.'));
     CH.list=mk('div','chatlist'); CH.list.setAttribute('aria-live','polite'); c.appendChild(CH.list);
     var f=mk('div','chatform'), inp=mk('input','txt'), go=mk('button','go','Send');
     inp.type='text'; inp.maxLength=300; inp.placeholder='Write a message'; inp.setAttribute('aria-label','Message'); go.type='button';
     function send(){
       var t=inp.value.trim(), gid=CH.gid; if(!t||!gid) return;
-      act(go,async function(){ await q(sb.rpc('send_group_message',{p_group:gid,p_body:t})); inp.value=''; await chatPoll(); });
+      act(go,async function(){ await q(CH.kind==='ride'?sb.rpc('send_ride_message',{p_ride:gid,p_body:t}):sb.rpc('send_group_message',{p_group:gid,p_body:t})); inp.value=''; await chatPoll(); });
     }
     go.onclick=send; inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); send(); } });
     f.appendChild(inp); f.appendChild(go); c.appendChild(f); box.appendChild(c);
-    CH.list.appendChild(mk('p','demo','No messages yet. Say where you are or what you’re wearing.'));
+    CH.list.appendChild(mk('p','demo',kind==='ride'?'No messages yet.':'No messages yet. Say where you are or what you’re wearing.'));
     chatPoll(); CH.t=setInterval(chatPoll,4000);
   }
   async function chatPoll(){
     if(!CH.gid||CH.busy||document.visibilityState==='hidden') return; CH.busy=true; var gid=CH.gid;
     try{
-      var rows=await q(sb.from('group_messages').select('*').eq('group_id',gid).gt('id',CH.last).order('id').limit(100));
+      var rk=CH.kind==='ride', rows=await q(sb.from(rk?'ride_messages':'group_messages').select('*').eq(rk?'ride_id':'group_id',gid).gt('id',CH.last).order('id').limit(100));
       if(gid!==CH.gid) return;
       if(rows.length&&CH.last===0) CH.list.textContent='';
       rows.forEach(function(m){
