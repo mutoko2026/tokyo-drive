@@ -503,8 +503,21 @@ dialog.legal h4{margin:14px 0 4px;font-size:15px}dialog.legal p,dialog.legal li{
 .ebar i{display:block;height:10px;border-radius:6px;background:var(--acc);min-width:3px}.ebar b{font-weight:700;white-space:nowrap}
 .edrv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
 /* live map */
-.tmap{position:relative;height:190px;border-radius:16px;overflow:hidden;background:var(--tint);border:1px solid var(--line);margin:12px 0 4px;color:var(--ink);cursor:pointer}
-.tmap.g{height:270px;cursor:default}
+.tmap{position:relative;height:240px;border-radius:16px;overflow:hidden;background:var(--tint);border:1px solid var(--line);margin:12px 0 4px;color:var(--ink);cursor:pointer}
+.tmap.g{height:320px;cursor:default}
+.tmfs{position:absolute;z-index:1000;right:10px;top:10px;border:0;border-radius:999px;padding:8px 14px;background:var(--card);color:var(--ink);font:700 13px Poppins,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;gap:6px}
+.tmfs svg{width:16px;height:16px}
+.tmap.full{position:fixed;inset:0;z-index:2147483000;background:var(--mapbg,#0B1424);height:auto;margin:0;border-radius:0;border:0}
+body.mapfull{overflow:hidden}
+/* the pin map fills the screen */
+#mdlg{max-width:none;width:100%;height:100%;max-height:none;margin:0;border-radius:0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box}
+#mdlg[open]{display:flex;flex-direction:column}
+#mdlg .pick{flex:1;min-height:0;position:relative;margin-bottom:8px}
+#mdlg #psvg{width:100%;height:auto;display:block}
+#mdlg .pick.g{height:auto}
+#mdlg h3{font-size:18px;margin-bottom:8px}
+#mdlg .demo{margin:0 0 8px}
+#mdlg .go{padding:12px}
 .tmap>svg{display:block;width:100%;height:100%}
 .leaflet-container svg{max-width:none}.leaflet-attribution-flag{display:none!important}
 .mtabs{margin:0 0 10px}
@@ -524,6 +537,7 @@ dialog.legal h4{margin:14px 0 4px;font-size:15px}dialog.legal p,dialog.legal li{
 .gmk.pin::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--red);transform:translate(0,-60%) rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);box-sizing:border-box}
 .tmap .leaflet-control-attribution{font-size:9px}
 .pick.g{position:relative;height:300px}
+#mdlg .pick.g{height:auto}
 /* update 15: call buttons */
 .callrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--tint)}
 .callrow{flex-wrap:wrap}.callrow span{font-weight:800;letter-spacing:.02em;white-space:nowrap}
@@ -586,6 +600,7 @@ html.dark .msg.driver{background:#3B2A06;border-color:#B45309;color:#FDE68A}
 .carpics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
 .carpics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;cursor:pointer}
 .billrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.lnrow{align-items:center}.lnbtns{display:flex;gap:6px;flex-shrink:0}.lnbtns .go{width:auto;margin:0;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-size:14px}
 /* offline (SMS) mode */
 #offline{position:fixed;inset:0;z-index:900;overflow-y:auto;background:var(--bg,#F3F7F7);color:var(--ink)}
 html.dark #offline{background:#0B1424}
@@ -1140,6 +1155,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
       </div>
       <div class="card menu">
         <button type="button" class="mi" id="miPublish" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3.5h16V16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>App updates</strong><span>Admin: publish a new version</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" id="miLogins" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 7v4.5M12 13.8v.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span><strong id="miLoginsT">Unfinished sign-ins</strong><span id="miLoginsS">Numbers that got a code but didn’t sign in</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miLog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span><strong>Admin activity</strong><span>Who changed what, and when</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miComm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16.5" cy="16.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span><strong>Commission</strong><span id="miCommS">Admin: hidden until you switch it on</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miPeople" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor"/><path d="M2.5 20c.5-3.8 3.2-6 6.5-6s6 2.2 6.5 6zM15.8 13.4c3 .2 5.2 2.2 5.7 5.6h-4.3" fill="currentColor"/></svg><span><strong>People</strong><span>Admin: who’s online, block people</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1281,6 +1297,12 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <button class="go" id="owGo" type="button">Continue</button>
   <button class="go ghost" data-close type="button">Cancel</button>
 </dialog>
+<dialog id="dLogins" class="sheet">
+  <h3>Unfinished sign-ins <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <p class="hint" style="margin:0 0 8px">These numbers asked for a sign-in code in the last 2 weeks but haven’t signed in. Send them an SMS to help, then tap Done to hide them.</p>
+  <div id="lnList"></div>
+  <button class="go ghost" data-close type="button">Close</button>
+</dialog>
 <dialog id="dLog" class="sheet">
   <h3>Admin activity <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
   <p class="hint" style="margin:0 0 8px">Every important admin change. If you see something you didn’t do, use the emergency steps in your setup notes straight away.</p>
@@ -1364,7 +1386,8 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <input class="txt otpin" id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" aria-label="6-digit code">
   <div class="err" id="otpErr" role="alert"></div>
   <button class="go" id="otpGo" type="button">Confirm</button>
-  <button class="go ghost" id="otpResend" type="button" disabled>Send the code again in 60s</button>
+  <p class="hint" style="margin:10px 0 0">The SMS can take up to 2 minutes. If more than one arrives, use the newest one. You can leave the app to read it: this screen will still be here.</p>
+  <button class="go ghost" id="otpResend" type="button" disabled>Send the code again in 2:00</button>
   <p style="margin:10px 0 0"><button class="out" id="otpBack" type="button">Use a different number</button></p>
 </dialog>
 <dialog id="dPeople" class="sheet">
@@ -1799,16 +1822,33 @@ function tdStart(){
   function showRoles(){ show('done'); }
 
   // ---------------- phone codes (OTP) ----------------
-  var OTP={phone:null,type:null,name:null,timer:null,left:0};
-  function otpTick(){
-    clearInterval(OTP.timer); OTP.left=60; $('otpResend').disabled=true;
-    OTP.timer=setInterval(function(){ OTP.left--; $('otpResend').textContent=OTP.left>0?'Send the code again in '+OTP.left+'s':'Send the code again'; if(OTP.left<=0){ clearInterval(OTP.timer); $('otpResend').disabled=false; } },1000);
-    $('otpResend').textContent='Send the code again in 60s';
+  var OTP={phone:null,type:null,name:null,timer:null,left:0}, OTP_WAIT=120;
+  function otpLabel(){ var m=Math.floor(OTP.left/60), x=OTP.left%60; $('otpResend').textContent=OTP.left>0?'Send the code again in '+m+':'+(x<10?'0':'')+x:'Send the code again'; }
+  function otpTick(left){
+    clearInterval(OTP.timer); OTP.left=left==null?OTP_WAIT:Math.max(0,left);
+    $('otpResend').disabled=OTP.left>0; otpLabel();
+    if(OTP.left>0) OTP.timer=setInterval(function(){ OTP.left--; otpLabel(); if(OTP.left<=0){ clearInterval(OTP.timer); $('otpResend').disabled=false; } },1000);
+  }
+  // remember a code we're waiting for, so leaving the app to read the SMS doesn't lose it
+  function otpSave(){ ls('td-otp',JSON.stringify({p:OTP.phone,n:OTP.name,t:OTP.type,at:Date.now()})); }
+  function otpPending(){ try{ var o=JSON.parse(ls('td-otp')||'null'); if(o&&o.p&&Date.now()-o.at<10*60000) return o; }catch(e){} ls('td-otp',null); return null; }
+  function otpLeft(o){ return OTP_WAIT-Math.round((Date.now()-o.at)/1000); }
+  function otpResume(o){
+    OTP.phone=o.p; OTP.name=o.n; OTP.type=o.t;
+    if(o.n) lname.value=o.n; tel.value=o.p.replace('+263','0'); agree.checked=true; update();
+    otpOpen(); otpTick(otpLeft(o));
   }
   async function otpSend(){
     var r=OTP.type==='sms'?await sb.auth.signInWithOtp({phone:OTP.phone}):await sb.auth.updateUser({phone:OTP.phone});
-    if(r.error) throw r.error;
-    otpTick();
+    if(r.error){
+      // a code went out a moment ago: wait for that one instead of sending another
+      if(/less than 2 minutes|after \d+ seconds|security purposes/i.test(r.error.message||'')){
+        var o=otpPending(); if(!o||o.p!==OTP.phone){ otpSave(); o=otpPending(); }
+        otpTick(otpLeft(o)); toast('We sent you a code a moment ago. Wait for that SMS.'); return;
+      }
+      throw r.error;
+    }
+    otpSave(); otpTick();
   }
   function otpOpen(){
     $('otpTo').textContent=prettyPhone(OTP.phone); $('otpCode').value=''; $('otpErr').textContent='';
@@ -1833,15 +1873,15 @@ function tdStart(){
     try{
       var r=await sb.auth.verifyOtp({phone:OTP.phone,token:code,type:OTP.type});
       if(r.error) throw r.error;
-      clearInterval(OTP.timer); $('dOtp').close();
+      clearInterval(OTP.timer); ls('td-otp',null); $('dOtp').close();
       await afterVerified();
-    }catch(x){ $('otpErr').textContent=/invalid|expired/i.test(x.message||'')?'That code is wrong or has expired. Check the SMS or ask for a new code.':friendly(x); }
+    }catch(x){ $('otpErr').textContent=/invalid|expired/i.test(x.message||'')?'That code is wrong or has expired. If you got more than one SMS, use the newest one.':friendly(x); }
     finally{ $('otpGo').disabled=false; }
   }
   $('otpCode').addEventListener('input',function(){ this.value=this.value.replace(/\D/g,'').slice(0,6); if(this.value.length===6) otpVerify(); });
   $('otpGo').addEventListener('click',otpVerify);
   $('otpResend').addEventListener('click',function(){ var b=this; act(b,async function(){ await otpSend(); toast('New code sent.'); }); });
-  $('otpBack').addEventListener('click',function(){ clearInterval(OTP.timer); $('dOtp').close(); update(); });
+  $('otpBack').addEventListener('click',function(){ clearInterval(OTP.timer); ls('td-otp',null); $('dOtp').close(); update(); });
 
   form.addEventListener('submit',function(e){
     e.preventDefault();
@@ -1852,6 +1892,7 @@ function tdStart(){
     go.disabled=true; err.textContent='';
     (async function(){
       try{
+        var po=otpPending(); if(po&&po.p===phone&&otpLeft(po)>0){ po.n=name; otpResume(po); return; }
         var s=(await sb.auth.getSession()).data.session, u=s&&s.user;
         OTP.phone=phone; OTP.name=name;
         if(u&&u.phone&&'+'+String(u.phone).replace(/\D/g,'')===phone&&!u.is_anonymous){ OTP.name=name; await afterVerified(); return; }
@@ -2620,7 +2661,7 @@ function tdStart(){
       $('a3').textContent=s.cancelled_count||0; $('a3l').textContent='Cancelled';
     }
     $('miPay').hidden=r==='fleet manager'; $('miPrefs').hidden=r==='fleet manager'; $('vEdit').hidden=r!=='driver';
-    $('miAdmin').hidden=!me.admin; $('miAds').hidden=!me.admin; $('miMapKey').hidden=!me.admin; supportBadge().catch(function(){}); $('miPeople').hidden=!me.admin; $('miLog').hidden=!me.admin; $('miComm').hidden=!me.admin; $('miPublish').hidden=!me.admin; if(me.admin) creditsToday(true).then(function(u){ $('miMapKeyS').textContent='Credits left today: '+Math.max(0,Math.floor(DAILY-u)); }).catch(function(){});
+    $('miAdmin').hidden=!me.admin; $('miAds').hidden=!me.admin; $('miMapKey').hidden=!me.admin; supportBadge().catch(function(){}); $('miPeople').hidden=!me.admin; $('miLog').hidden=!me.admin; $('miLogins').hidden=!me.admin; $('miComm').hidden=!me.admin; $('miPublish').hidden=!me.admin; if(me.admin) creditsToday(true).then(function(u){ $('miMapKeyS').textContent='Credits left today: '+Math.max(0,Math.floor(DAILY-u)); }).catch(function(){});
     $('payPass').hidden=r!=='passenger'; $('payDrv').hidden=r!=='driver';
     $('prefPass').hidden=r!=='passenger'; $('prefDrv').hidden=r!=='driver';
     if(d){ $('accCash').checked=!!d.accepts_cash; $('accEco').checked=!!d.accepts_ecocash; }
@@ -3561,6 +3602,25 @@ function tdStart(){
     });
   });
 
+  // ---------------- admin: numbers that never finished signing in ----------------
+  var LOGIN_SMS='Hi, this is Tokyo Drive. We saw you tried to sign in but didn’t finish. Please try again: the code SMS can take up to 2 minutes, and if more than one arrives, use the newest one.';
+  async function loadLogins(){
+    var rows=await q(sb.rpc('admin_unfinished_logins')), box=$('lnList'); box.textContent='';
+    if(!rows.length) box.appendChild(mk('p','demo','Nobody is stuck right now.'));
+    rows.forEach(function(x){
+      var r=mk('div','billrow lnrow'), a=mk('div');
+      a.appendChild(mk('strong','',prettyPhone(x.phone))); if(x.name) a.appendChild(mk('span','hint',' · '+x.name));
+      a.appendChild(document.createElement('br'));
+      a.appendChild(mk('span','hint',x.tries+' code'+(x.tries===1?'':'s')+' · last '+new Date(x.last_at).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})));
+      var b=mk('div','lnbtns'), sm=mk('a','go','SMS'), dn=mk('button','go ghost','Done');
+      sm.href='sms:'+x.phone+'?body='+encodeURIComponent(LOGIN_SMS); dn.type='button';
+      dn.addEventListener('click',function(){ act(dn,async function(){ await q(sb.rpc('admin_login_handled',{p_phone:x.phone})); r.remove(); if(!box.querySelector('.lnrow')) box.appendChild(mk('p','demo','Nobody is stuck right now.')); }); });
+      b.appendChild(sm); b.appendChild(dn); r.appendChild(a); r.appendChild(b); box.appendChild(r);
+    });
+    return rows.length;
+  }
+  $('miLogins').addEventListener('click',function(){ $('dLogins').showModal(); act(null,loadLogins); });
+
   // ---------------- help and support messages ----------------
   var SP={user:null,t:null};
   function msgBubble(m,mine,who,role){
@@ -3853,7 +3913,18 @@ function tdStart(){
   function icon(Lx,cls,html,size){ return Lx.divIcon({className:'gmk '+cls,html:html||'',iconSize:[size,size],iconAnchor:cls==='dest'?[8,size]:[size/2,size/2]}); }
   function TripMap(box,info){
     var st={mode:'free',d:null,map:null,lines:{},marks:{},fitted:''};
-    function render(){ if(!st.d) return; var g=geom(st.d); info.textContent=infoText(st.d,g); if(st.mode==='street') drawStreet(g); else drawFree(g); }
+    function render(){ if(!st.d) return; var g=geom(st.d); info.textContent=infoText(st.d,g); if(st.mode==='street') drawStreet(g); else drawFree(g); fsBtn(); }
+    var FS_OPEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function fsBtn(){
+      var b=box.querySelector('.tmfs'); if(!b){ b=mk('button','tmfs'); b.type='button'; box.appendChild(b); b.addEventListener('click',function(e){ e.stopPropagation(); full(!box.classList.contains('full')); }); }
+      var on=box.classList.contains('full'); b.innerHTML=on?'Close':FS_OPEN+'Full screen'; b.setAttribute('aria-label',on?'Close the big map':'Show the map full screen');
+    }
+    function full(on){
+      box.classList.toggle('full',on); document.body.classList.toggle('mapfull',!!document.querySelector('.tmap.full'));
+      fsBtn(); if(st.map) setTimeout(function(){ st.map.invalidateSize(); },60);
+      if(on&&st.mode==='free') toStreet();
+    }
+    box._full=full;
     function drawFree(g){
       var d=st.d, pts=[], W=340, H=190;
       [g.pick&&d.stage==='accepted'?g.pick:null,g.dest].forEach(function(p){ if(p) p.forEach(function(x){ pts.push(x); }); });
@@ -3916,8 +3987,8 @@ function tdStart(){
         var Lx=await lLoad(); if(!Lx){ toast('The street map isn’t switched on yet.',true); return; }
         st.mode='street'; box.innerHTML=''; box.classList.add('g');
         var div=mk('div','tmg'); box.appendChild(div);
-        var back=mk('button','tmbtn','Simple view'); back.type='button'; box.appendChild(back);
-        back.addEventListener('click',function(e){ e.stopPropagation(); if(st.map){ st.map.remove(); } st.mode='free'; st.map=null; st.lines={}; st.marks={}; st.fitted=''; render(); });
+        var back=mk('button','tmbtn','Simple view'); back.type='button'; box.appendChild(back); fsBtn();
+        back.addEventListener('click',function(e){ e.stopPropagation(); if(st.map){ st.map.remove(); } st.mode='free'; st.map=null; st.lines={}; st.marks={}; st.fitted=''; if(box.classList.contains('full')) full(false); render(); });
         st.map=Lx.map(div,{zoomControl:true,attributionControl:true}).setView([MUTOKO.lat,MUTOKO.lng],15);
         tiles(Lx,st.map); render();
       }catch(e){ toast(friendly(e),true); }
@@ -4289,6 +4360,7 @@ function tdStart(){
           lname.value=me.profile.full_name; tel.value=me.profile.phone.replace('+263','0'); agree.checked=true; update();
           show('form'); hideSplash(250);
           err.textContent='Tap Continue to confirm your number with a code. You keep your account.';
+          var po=otpPending(); if(po&&po.t==='phone_change'&&po.p===me.profile.phone) otpResume(po);
           return;
         }
         if(me.profile){
@@ -4305,7 +4377,21 @@ function tdStart(){
     }
     clearTimeout(slow); if(!$('offline').hidden) return;
     show('form'); hideSplash(250);
+    var po=otpPending(); if(po&&po.t==='sms') otpResume(po);
   })();
+  // Android back button: close the top thing on screen instead of leaving the app
+  var DSTACK=[];
+  (function(){ var sm=HTMLDialogElement.prototype.showModal; HTMLDialogElement.prototype.showModal=function(){ sm.apply(this,arguments); var d=this; DSTACK=DSTACK.filter(function(x){ return x!==d; }); DSTACK.push(d); }; })();
+  $('mdlg').addEventListener('close',function(){ pickerReset(); });
+  window.tdBack=function(){
+    try{
+      var f=document.querySelector('.tmap.full'); if(f&&f._full){ f._full(false); return true; }
+      var open=DSTACK.filter(function(d){ return d.open; }); if(!open.length) open=[].slice.call(document.querySelectorAll('dialog[open]'));
+      if(open.length){ var d=open[open.length-1], ev=new Event('cancel',{cancelable:true}); d.dispatchEvent(ev); if(!ev.defaultPrevented) d.close(); return true; }
+      if(views.app.style.display==='block'&&$('tab-profile').style.display==='block'){ tab('home'); window.scrollTo(0,0); return true; }
+    }catch(e){}
+    return false;
+  };
   sb.auth.onAuthStateChange(function(ev){ if(ev==='SIGNED_OUT'){ stopLive(); } });
 }
 
