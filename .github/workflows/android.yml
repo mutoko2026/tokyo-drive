@@ -248,6 +248,12 @@ jobs:
           import androidx.core.content.FileProvider;
           import java.io.ByteArrayOutputStream;
           import java.io.File;
+          import java.io.FileOutputStream;
+          import java.io.InputStream;
+          import java.io.FileInputStream;
+          import android.database.Cursor;
+          import android.provider.OpenableColumns;
+          import android.webkit.WebResourceError;
           import android.os.Bundle;
           import android.webkit.ValueCallback;
           import android.webkit.WebChromeClient;
@@ -260,6 +266,46 @@ jobs:
 
           public class MainActivity extends Activity {
             private static final String HOST = "appassets.androidplatform.net";
+            // the app's screens come from the website, so most updates need no new APK;
+            // the copy inside the APK is used only when the phone can't reach the website
+            private static final String REMOTE = "tokyodrive.mutoko.workers.dev";
+            private static final String START = "https://" + REMOTE + "/app/";
+            private static final String LOCAL = "https://" + HOST + "/assets/index.html";
+            private volatile String pageHost = "";
+            private String pendingFile;      // a file picked while Android closed the app
+            private String pendingFileName;
+            private boolean onLocal(){ return HOST.equals(pageHost); }
+            private boolean onOurs(){ return HOST.equals(pageHost) || REMOTE.equals(pageHost); }
+
+            // file -> data: URL (for a file picked while Android had closed the app)
+            static String fileData(String path, String type) {
+              try {
+                File f = new File(path);
+                byte[] b = new byte[(int) f.length()];
+                FileInputStream in = new FileInputStream(f);
+                int off = 0, n;
+                while (off < b.length && (n = in.read(b, off, b.length - off)) > 0) off += n;
+                in.close();
+                return "data:" + (type == null ? "application/octet-stream" : type) + ";base64," + Base64.encodeToString(b, Base64.NO_WRAP);
+              } catch (Exception e) {
+                return "";
+              }
+            }
+            private void keepPicked(Uri u) {
+              try {
+                String name = "file";
+                Cursor c = getContentResolver().query(u, null, null, null, null);
+                if (c != null) { int i = c.getColumnIndex(OpenableColumns.DISPLAY_NAME); if (c.moveToFirst() && i >= 0) name = c.getString(i); c.close(); }
+                File dir = new File(getCacheDir(), "picked"); dir.mkdirs();
+                File f = new File(dir, "pick-" + System.currentTimeMillis());
+                InputStream in = getContentResolver().openInputStream(u);
+                FileOutputStream out = new FileOutputStream(f);
+                byte[] buf = new byte[65536]; int n;
+                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                in.close(); out.close();
+                pendingFile = f.getAbsolutePath(); pendingFileName = name;
+              } catch (Exception e) { pendingFile = null; }
+            }
             private static final int PICK = 1;
             private WebView web;
             private ValueCallback<Uri[]> pick;
@@ -342,6 +388,7 @@ jobs:
             public class Bridge {
               @JavascriptInterface
               public String pushToken() {
+                if (!onOurs()) return "";
                 return getSharedPreferences("td", Context.MODE_PRIVATE).getString("push", "");
               }
               @JavascriptInterface
@@ -349,7 +396,42 @@ jobs:
                 return Build.VERSION.SDK_INT < 33 || checkSelfPermission("android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED;
               }
               @JavascriptInterface
+              public int appBuild() {
+                try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; }
+              }
+              // one-time move of the sign-in and settings from the built-in copy to the website copy
+              @JavascriptInterface
+              public void handOver(String json) {
+                if (!onLocal()) return;
+                getSharedPreferences("td", Context.MODE_PRIVATE).edit().putString("handover", json).putBoolean("handed", true).apply();
+                runOnUiThread(new Runnable() { public void run() { web.loadUrl(START); } });
+              }
+              @JavascriptInterface
+              public String takeOver() {
+                if (!REMOTE.equals(pageHost)) return "";
+                String j = getSharedPreferences("td", Context.MODE_PRIVATE).getString("handover", "");
+                getSharedPreferences("td", Context.MODE_PRIVATE).edit().remove("handover").apply();
+                return j;
+              }
+              @JavascriptInterface
+              public void goRemote() {
+                if (!onLocal()) return;
+                runOnUiThread(new Runnable() { public void run() { web.loadUrl(START); } });
+              }
+              @JavascriptInterface
+              public String pendingFile() {
+                if (!onOurs() || pendingFile == null) return "";
+                String p = pendingFile, n = pendingFileName;
+                pendingFile = null;
+                String type = n != null && n.toLowerCase().endsWith(".apk") ? "application/vnd.android.package-archive" : "image/jpeg";
+                String d = type.startsWith("image/") ? photoData(p) : fileData(p, type);
+                try { new File(p).delete(); } catch (Exception e) { }
+                if (d.isEmpty()) return "";
+                try { JSONObject o = new JSONObject(); o.put("name", n); o.put("data", d); return o.toString(); } catch (Exception e) { return ""; }
+              }
+              @JavascriptInterface
               public String pendingPhoto() {
+                if (!onOurs()) return "";
                 String p = pendingPhoto;
                 pendingPhoto = null;
                 return p == null ? "" : photoData(p);
@@ -402,9 +484,22 @@ jobs:
                   return loader.shouldInterceptRequest(r.getUrl());
                 }
                 @Override
+                public void onPageStarted(WebView v, String url, Bitmap icon) {
+                  try { pageHost = Uri.parse(url).getHost(); } catch (Exception e) { pageHost = ""; }
+                }
+                // can't reach the website (no data, and nothing saved yet): use the copy inside the app
+                @Override
+                public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
+                  if (r.isForMainFrame() && REMOTE.equals(r.getUrl().getHost())) v.loadUrl(LOCAL);
+                }
+                @Override
+                public void onReceivedHttpError(WebView v, WebResourceRequest r, WebResourceResponse e) {
+                  if (r.isForMainFrame() && REMOTE.equals(r.getUrl().getHost()) && e.getStatusCode() >= 400) v.loadUrl(LOCAL);
+                }
+                @Override
                 public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                   Uri u = r.getUrl();
-                  if (HOST.equals(u.getHost())) return false;
+                  if (HOST.equals(u.getHost()) || REMOTE.equals(u.getHost())) return false;
                   try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { }
                   return true;
                 }
@@ -430,7 +525,10 @@ jobs:
                   }
                 }
               });
-              if (saved == null) web.loadUrl("https://" + HOST + "/assets/index.html");
+              // first start with this version: move the sign-in over from the built-in copy, then use the website
+              boolean handed = getSharedPreferences("td", Context.MODE_PRIVATE).getBoolean("handed", false);
+              if (!handed) web.loadUrl(LOCAL + "#handover");
+              else if (saved == null) web.loadUrl(START);
               else web.restoreState(saved);
             }
 
@@ -466,6 +564,9 @@ jobs:
               } else if (req == PICK && pick != null) {
                 pick.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
                 pick = null;
+              } else if (req == PICK && res == RESULT_OK && data != null && data.getData() != null) {
+                // Android closed the app while the file list was open: keep the file for the page to collect
+                keepPicked(data.getData());
               } else {
                 super.onActivityResult(req, res, data);
               }
