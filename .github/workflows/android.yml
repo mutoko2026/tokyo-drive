@@ -97,6 +97,7 @@ jobs:
             implementation 'androidx.core:core:1.13.1'
             implementation platform('com.google.firebase:firebase-bom:33.7.0')
             implementation 'com.google.firebase:firebase-messaging'
+            implementation 'com.google.android.gms:play-services-auth-api-phone:18.0.2'
           }
           // phone notifications switch on when the Firebase file is present
           if (file('google-services.json').exists()) { apply plugin: 'com.google.gms.google-services' }
@@ -263,6 +264,15 @@ jobs:
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
           import androidx.webkit.WebViewAssetLoader;
+          import android.content.BroadcastReceiver;
+          import android.content.IntentFilter;
+          import android.content.ComponentName;
+          import androidx.core.content.ContextCompat;
+          import com.google.android.gms.auth.api.phone.SmsRetriever;
+          import com.google.android.gms.common.api.CommonStatusCodes;
+          import com.google.android.gms.common.api.Status;
+          import java.util.regex.Matcher;
+          import java.util.regex.Pattern;
 
           public class MainActivity extends Activity {
             private static final String HOST = "appassets.androidplatform.net";
@@ -316,6 +326,46 @@ jobs:
             private static final int CAM = 4;
             private File camFile;          // where the camera saves the photo
             private String pendingPhoto;   // a photo taken while Android closed the app; the page collects it
+            private static final int SMS = 5;
+            private BroadcastReceiver smsReceiver;
+            private Intent smsAsk;          // Android's "Allow Tokyo Drive to read this message?" window, waiting for the app to be on screen
+            private long smsAskAt;
+            private boolean resumed;
+
+            // sign-in code: listen for the next SMS (5 minutes). Android shows the message and asks the
+            // person before the app may read it, so no SMS permission is needed.
+            private void listenSms() {
+              try {
+                if (smsReceiver == null) {
+                  smsReceiver = new BroadcastReceiver() {
+                    @Override
+                    public void onReceive(Context c, Intent i) {
+                      if (!SmsRetriever.SMS_RETRIEVED_ACTION.equals(i.getAction()) || i.getExtras() == null) return;
+                      Status st = (Status) i.getExtras().get(SmsRetriever.EXTRA_STATUS);
+                      if (st == null || st.getStatusCode() != CommonStatusCodes.SUCCESS) return;
+                      Intent ask = i.getExtras().getParcelable(SmsRetriever.EXTRA_CONSENT_INTENT);
+                      if (ask == null) return;
+                      // only open Google Play services' own window
+                      ComponentName cn = ask.resolveActivity(getPackageManager());
+                      if (cn == null || !"com.google.android.gms".equals(cn.getPackageName())) return;
+                      ask.setFlags(ask.getFlags() & ~(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION));
+                      smsAsk = ask; smsAskAt = System.currentTimeMillis();
+                      if (resumed) showSmsAsk();
+                    }
+                  };
+                  ContextCompat.registerReceiver(this, smsReceiver, new IntentFilter(SmsRetriever.SMS_RETRIEVED_ACTION),
+                      SmsRetriever.SEND_PERMISSION, null, ContextCompat.RECEIVER_EXPORTED);
+                }
+                SmsRetriever.getClient(this).startSmsUserConsent(null);
+              } catch (Exception e) { }
+            }
+            // show the window now, or when the person comes back to the app (within 5 minutes)
+            private void showSmsAsk() {
+              if (smsAsk == null) return;
+              Intent a = smsAsk; smsAsk = null;
+              if (System.currentTimeMillis() - smsAskAt > 300000L) return;
+              try { startActivityForResult(a, SMS); } catch (Exception e) { }
+            }
 
             // open the camera; the photo is saved to a private file this app can read
             private boolean openCamera() {
@@ -437,6 +487,11 @@ jobs:
                 return p == null ? "" : photoData(p);
               }
               @JavascriptInterface
+              public void listenForCode() {
+                if (!onOurs()) return;
+                runOnUiThread(new Runnable() { public void run() { listenSms(); } });
+              }
+              @JavascriptInterface
               public void askNotify() {
                 if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
                   runOnUiThread(new Runnable() { public void run() {
@@ -546,7 +601,13 @@ jobs:
 
             @Override
             protected void onActivityResult(int req, int res, Intent data) {
-              if (req == CAM) {
+              if (req == SMS) {
+                if (res == RESULT_OK && data != null) {
+                  String msg = data.getStringExtra(SmsRetriever.EXTRA_SMS_MESSAGE);
+                  Matcher m = Pattern.compile("(?<!\\d)(\\d{6})(?!\\d)").matcher(msg == null ? "" : msg);
+                  if (m.find() && web != null) web.evaluateJavascript("window.tdOnSmsCode&&window.tdOnSmsCode(" + JSONObject.quote(m.group(1)) + ")", null);
+                }
+              } else if (req == CAM) {
                 boolean ok = res == RESULT_OK && camFile != null && camFile.length() > 0;
                 if (pick != null) {
                   Uri[] r = null;
@@ -570,6 +631,25 @@ jobs:
               } else {
                 super.onActivityResult(req, res, data);
               }
+            }
+
+            @Override
+            protected void onResume() {
+              super.onResume();
+              resumed = true;
+              showSmsAsk();
+            }
+
+            @Override
+            protected void onPause() {
+              resumed = false;
+              super.onPause();
+            }
+
+            @Override
+            protected void onDestroy() {
+              try { if (smsReceiver != null) unregisterReceiver(smsReceiver); } catch (Exception e) { }
+              super.onDestroy();
             }
 
             @Override
