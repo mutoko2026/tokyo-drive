@@ -579,6 +579,22 @@ body.mapfull{overflow:hidden}
 .adsnd{position:absolute;left:10px;bottom:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2}
 .adsnd svg{width:20px;height:20px}
 .vidprev{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:14px;background:#000;margin:0 0 8px}
+/* messages button (floating), templates, contact actions */
+.msgfab{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:7;width:58px;height:58px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--acc);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.35);cursor:pointer;padding:0}
+.msgfab svg{width:28px;height:28px}
+#fabGroups:not([hidden]) ~ #fabMsg{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+.msgn{position:absolute;top:-5px;right:-5px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#F97316;color:#fff;font:800 13px Poppins,sans-serif;display:grid;place-items:center;border:2px solid var(--bg,#0B1424)}
+.msgfab.new{border-color:#F97316;animation:msgping 1.8s ease-out infinite}
+@keyframes msgping{0%{box-shadow:0 0 0 0 rgba(249,115,22,.55),0 10px 24px rgba(0,0,0,.35)}70%{box-shadow:0 0 0 16px rgba(249,115,22,0),0 10px 24px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 0 rgba(249,115,22,0),0 10px 24px rgba(0,0,0,.35)}}
+@media (prefers-reduced-motion:reduce){.msgfab.new{animation:none}}
+.mbadge.or{background:#F97316!important;color:#fff!important}
+.tpl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.tpl button{padding:7px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 12.5px Poppins,sans-serif;cursor:pointer}
+.pacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.pacts .go{margin:0;padding:12px 8px;font-size:15px;min-height:0;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.pacts .go:first-child{grid-column:1/-1}
+.adtools{display:grid;gap:8px;margin:0 0 12px}
+.adtools .go{margin:0}
 /* update 12: support messages */
 .hpthread{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;padding:6px 2px 10px}
 .hpthread .msg time{display:block}
@@ -1245,6 +1261,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     </g>
   </svg>
     <button class="fab" id="fabGroups" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor"/><path d="M2.5 20c.5-3.8 3.2-6 6.5-6s6 2.2 6.5 6zM15.8 13.4c3 .2 5.2 2.2 5.7 5.6h-4.3" fill="currentColor"/></svg><span>Shared rides</span><span class="fabn" id="fabN">0</span></button>
+    <button class="msgfab" id="fabMsg" type="button" hidden aria-label="Messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.6 3.8c-.5.4-1.2 0-1.2-.6V16.1A2.5 2.5 0 0 1 4 15.9z" fill="currentColor"/><circle cx="8.5" cy="9.6" r="1.25" fill="var(--card)"/><circle cx="12" cy="9.6" r="1.25" fill="var(--card)"/><circle cx="15.5" cy="9.6" r="1.25" fill="var(--card)"/></svg><span class="msgn" id="fabMsgN" hidden>0</span></button>
     <nav class="tabs" aria-label="Main">
       <button type="button" data-tab="home" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>Home</button>
       <button type="button" data-tab="profile" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg>Profile</button>
@@ -1321,7 +1338,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   </ul>
   <p style="margin:8px 0 6px"><b>Still need help?</b> Send Tokyo Drive a message. We reply here in the app.</p>
   <div class="hpthread" id="hpThread" hidden></div>
-  <label class="f" for="hpMsg">Your message</label>
+  <label class="f" for="hpMsg" id="hpLbl">Your message</label>
   <textarea class="txt hpmsg" id="hpMsg" maxlength="1000" rows="4" placeholder="Tell us what happened, for example the driver, the time and the place"></textarea>
   <div class="err" id="hpErr" role="alert"></div>
   <button class="go" id="hpSend" type="button">Send message</button>
@@ -1408,10 +1425,12 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     <button class="go ghost" id="spBack" type="button" style="width:auto;padding:0 16px;margin:0 0 10px">← All messages</button>
     <p class="hint" id="spWho" style="margin:0 0 8px"></p>
     <div class="hpthread" id="spThread"></div>
-    <label class="f" for="spMsg">Reply</label>
-    <textarea class="txt hpmsg" id="spMsg" maxlength="1000" rows="3" placeholder="Write your reply"></textarea>
+    <div class="sl" style="margin-top:12px">Ready messages</div>
+    <div class="tpl" id="spTpl"></div>
+    <label class="f" for="spMsg">Message</label>
+    <textarea class="txt hpmsg" id="spMsg" maxlength="1000" rows="3" placeholder="Write a message"></textarea>
     <div class="err" id="spErr" role="alert"></div>
-    <button class="go" id="spSend" type="button">Send reply</button>
+    <button class="go" id="spSend" type="button">Send</button>
   </div>
   <button class="go ghost" data-close type="button">Close</button>
 </dialog>
@@ -1442,8 +1461,22 @@ setTimeout(function(){ hideSplash(0); }, 25000);
 <dialog id="dAdmin" class="sheet">
   <h3>Manage drivers <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
   <div class="tog" id="adFilter"><button type="button" data-f="wait" aria-pressed="true">Waiting</button><button type="button" data-f="all" aria-pressed="false">All</button><button type="button" data-f="prem" aria-pressed="false">Premium</button></div>
+  <div class="adtools" id="adTools" hidden>
+    <button class="go ghost" id="adMsgAll" type="button">Message all drivers waiting</button>
+    <button class="go ghost" id="adSave" type="button">Save these drivers to my phone</button>
+  </div>
   <div id="adList"></div>
   <button class="go" data-close type="button">Close</button>
+</dialog>
+<dialog id="dBulk" class="sheet">
+  <h3>Message drivers <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <p class="hint" id="bkWho" style="margin:0 0 8px"></p>
+  <label class="f" for="bkMsg">Message</label>
+  <textarea class="txt hpmsg" id="bkMsg" maxlength="1000" rows="7"></textarea>
+  <p class="hint">{name} becomes each driver’s first name and {missing} the photos they still have to add. They get a phone notification and can reply in the app; replies come to Help and support messages.</p>
+  <div class="err" id="bkErr" role="alert"></div>
+  <button class="go" id="bkSend" type="button">Send to all</button>
+  <button class="go ghost" data-close type="button">Cancel</button>
 </dialog>
 <dialog id="dDrvAdmin" class="sheet">
   <h3><span>Driver details</span> <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
@@ -2981,7 +3014,11 @@ function tdStart(){
     var query=sb.from('drivers').select('*,profiles(full_name),driver_ids(photo_path)').order('created_at',{ascending:false});
     if(A.f==='wait') query=query.eq('verified',false);
     if(A.f==='prem') query=query.eq('premium',true);
-    var rows=await q(query); list.textContent='';
+    var rows=await q(query); list.textContent=''; A.rows=rows;
+    var need=rows.filter(function(d){ return !d.verified&&drvMissing(d).length; }); A.need=need;
+    $('adTools').hidden=!rows.length; $('adMsgAll').hidden=A.f!=='wait'||!need.length;
+    $('adMsgAll').textContent='Message the '+need.length+' driver'+(need.length===1?'':'s')+' with missing photos';
+    $('adSave').textContent=rows.length===1?'Save this driver to my phone':'Save these '+rows.length+' drivers to my phone';
     if(!rows.length) list.appendChild(mk('p','demo',A.f==='wait'?'No drivers waiting for verification.':A.f==='prem'?'No premium drivers yet.':'No drivers yet.'));
     rows.forEach(function(d){
       var p=one(d.profiles)||{}, c=mk('div','card adr'), top=mk('div','adtop'), pic=mk('div','dpic');
@@ -2990,6 +3027,7 @@ function tdStart(){
       info.appendChild(mk('span','dl',d.plate+'. '+d.rides_count+' ride'+(d.rides_count===1?'':'s')+', rating '+rating(d.rating_avg)+', '+d.cancelled_count+' cancelled'));
       info.appendChild(mk('span','vs '+(d.verified?'ok':'wait'),d.verified?'Verified':'Under verification'));
       if(d.premium){ info.appendChild(document.createTextNode(' ')); info.appendChild(mk('span','ptag','Premium')); }
+      if(!d.verified){ var miss=drvMissing(d); info.appendChild(mk('span',miss.length?'bad':'hint',miss.length?'Still to add: '+miss.join(', ').replace(/your /g,''):'All photos added. Ready for you to check.')); }
       top.appendChild(pic); top.appendChild(info); c.appendChild(top);
       var det=mk('button','go','See details'); det.type='button'; det.onclick=function(){ act(det,function(){ return openDrvAdmin(d.id); }); };
       c.appendChild(det); list.appendChild(c);
@@ -3024,6 +3062,39 @@ function tdStart(){
     await personExtra(body,id);
   }
   $('miAdmin').addEventListener('click',function(){ $('dAdmin').showModal(); act(null,loadAdmin); });
+  $('adSave').addEventListener('click',function(){
+    var b=this; act(b,async function(){
+      var pairs=(A.rows||[]).map(function(d){ return {id:d.id,prof:Object.assign({},one(d.profiles)||{}),d:d}; });
+      await addPhones(pairs);
+      saveContacts(pairs.map(function(x){ return {name:contactName(x.prof.full_name,'driver'),phone:x.prof.phone,note:'Driver, '+x.d.plate+(x.d.verified?'':', under verification')}; }));
+    });
+  });
+  // what a driver still has to add before they can be verified
+  function drvMissing(d){
+    var m=[]; if(!d.photo_url) m.push('your photo'); if(!(d.car_photo_urls||[]).length) m.push('your car photos'); if(!one(d.driver_ids)) m.push('your ID photo');
+    return m;
+  }
+  function andList(a){ return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
+  var BULK_TPL='Hi {name}, this is Russels from Tokyo Drive. Your driver profile is almost done. Open Profile → My photos and add {missing}, so we can verify you and passengers know who is picking them up. If anything is giving you trouble, reply here and I’ll help.';
+  $('adMsgAll').addEventListener('click',function(){
+    var n=(A.need||[]).length; if(!n) return;
+    $('bkWho').textContent='Goes to '+n+' driver'+(n===1?'':'s')+' who haven’t added all their photos, each in their own Help and support conversation.';
+    $('bkMsg').value=BULK_TPL; $('bkErr').textContent=''; $('bkSend').textContent='Send to all '+n; $('dBulk').showModal();
+  });
+  $('bkSend').addEventListener('click',function(){
+    var t=$('bkMsg').value.trim(), b=this, rows=(A.need||[]).slice(); $('bkErr').textContent='';
+    if(t.length<3){ $('bkErr').textContent='Write your message first.'; return; }
+    act(b,async function(){
+      var ok=0, bad=0;
+      for(var i=0;i<rows.length;i++){
+        b.textContent='Sending '+(i+1)+' of '+rows.length+'…';
+        try{ await q(sb.rpc('admin_support_reply',{p_user:rows[i].id,p_body:fillTpl(t,(one(rows[i].profiles)||{}).full_name).replace(/\{missing\}/g,andList(drvMissing(rows[i])))})); ok++; }catch(e){ bad++; }
+      }
+      b.textContent='Send to all '+rows.length; $('dBulk').close();
+      toast(bad?'Sent to '+ok+'. '+bad+' didn’t go through, try them from their profile.':'Sent to all '+ok+' drivers.',!!bad);
+      supportBadge().catch(function(){});
+    });
+  });
   each('#adFilter button',function(b){ b.addEventListener('click',function(){ A.f=b.getAttribute('data-f'); each('#adFilter button',function(x){ x.setAttribute('aria-pressed',String(x===b)); }); act(null,loadAdmin); }); });
 
   // ---------------- adverts and tips (admin) ----------------
@@ -3796,6 +3867,7 @@ function tdStart(){
   async function personExtra(body,id){
     var x=await q(sb.rpc('admin_person',{p_user:id})); if(!x) return;
     var d=x.driver, ad=x.as_driver, ap=x.as_passenger, pr=x.profile||{};
+    personActions(body,{user_id:id,name:pr.full_name,phone:pr.phone,role:d?'driver':(x.fleet?'fleet manager':'passenger'),note:d?'Driver, '+d.plate+', '+d.colour+' '+d.car:'Passenger'});
     if(d){
       body.appendChild(mk('div','sl','Car they posted'));
       body.appendChild(mk('p','',d.colour+' '+d.car+', number plate '+d.plate+(d.fleet?'. Fleet: '+d.fleet+' ('+d.fleet_code+')':'. Not in a fleet')+'.'));
@@ -4027,6 +4099,12 @@ function tdStart(){
     var calls=mk('div','btns');
     [[kind==='rides'?x.passenger_phone:null,'Call passenger'],[x.driver_phone,'Call driver']].forEach(function(c){ if(!c[0]) return; var a=mk('a','go ghost',c[1]); a.href='tel:'+c[0]; calls.appendChild(a); });
     if(calls.children.length) info.appendChild(calls);
+    var msgs=mk('div','btns');
+    [[kind==='rides'?x.passenger_id:null,x.passenger,x.passenger_phone,'passenger','Message passenger'],[x.driver_id,x.driver,x.driver_phone,'driver','Message driver']].forEach(function(c){
+      if(!c[0]) return; var b=mk('button','go',c[4]); b.type='button';
+      b.onclick=function(){ msgPerson({user_id:c[0],name:c[1],phone:c[2],role:c[3]}); }; msgs.appendChild(b);
+    });
+    if(msgs.children.length) info.appendChild(msgs);
   }
   $('dLiveOne').addEventListener('close',function(){ clearInterval(LV.oneTimer); });
   async function loadLiveChat(){
@@ -4202,7 +4280,13 @@ function tdStart(){
     box.textContent=''; box.hidden=!rows.length;
     rows.forEach(function(m){ box.appendChild(msgBubble(m,!m.from_admin,m.from_admin?'Tokyo Drive':'You',m.from_admin?'admin':'')); });
     box.scrollTop=box.scrollHeight;
-    if(rows.some(function(m){ return m.from_admin&&!m.read_at; })) sb.rpc('read_support_replies').then(function(){},function(){});
+    $('hpLbl').textContent=rows.length?'Reply to Tokyo Drive':'Your message';
+    $('hpMsg').placeholder=rows.length?'Write your reply':'Tell us what happened, for example the driver, the time and the place';
+    if(rows.some(function(m){ return m.from_admin&&!m.read_at; })) sb.rpc('read_support_replies').then(function(){ msgCheck(); },function(){});
+  }
+  function openMyHelp(){
+    $('hpErr').textContent=''; if(!$('dHelp').open) $('dHelp').showModal();
+    loadMyHelp().then(function(){ var t=$('hpThread'); if(!t.hidden) t.scrollIntoView({block:'start'}); }).catch(function(){});
   }
   $('miHelp').addEventListener('click',function(e){
     if(me.admin){ e.stopImmediatePropagation(); openSupport(); return; }
@@ -4211,16 +4295,85 @@ function tdStart(){
   $('hpSend').addEventListener('click',function(){
     var t=$('hpMsg').value.trim(), b=this; $('hpErr').textContent='';
     if(t.length<3){ $('hpErr').textContent='Write your message first.'; return; }
-    act(b,async function(){ await q(sb.rpc('send_support_message',{p_body:t})); $('hpMsg').value=''; toast('Message sent. We’ll reply here in the app.'); await loadMyHelp(); });
+    act(b,async function(){ await q(sb.rpc('send_support_message',{p_body:t})); $('hpMsg').value=''; toast('Message sent. We’ll reply here in the app.'); await loadMyHelp(); msgCheck(); });
   });
   // admin inbox
   async function supportBadge(){
-    if(!me.admin) return;
-    var n=await q(sb.rpc('admin_support_unread'));
+    if(!me.admin) return msgCheck();
+    var n=Number(await q(sb.rpc('admin_support_unread')))||0; msgFab(true,n);
     $('miHelpT').textContent='Help and support messages';
     $('miHelpS').textContent=n?n+' unread message'+(n===1?'':'s'):'Read and reply to messages';
     var old=$('miHelpT').querySelector('.mbadge'); if(old) old.remove();
-    if(n){ var bd=mk('span','mbadge',String(n)); $('miHelpT').appendChild(bd); }
+    if(n){ var bd=mk('span','mbadge or',String(n)); $('miHelpT').appendChild(bd); }
+  }
+  // ---------------- messages button (floating, orange count) ----------------
+  var MS={t:null,last:0};
+  function msgFab(show,n){
+    var f=$('fabMsg'), b=$('fabMsgN'); f.hidden=!show; b.hidden=!n; b.textContent=n>99?'99+':String(n);
+    f.classList.toggle('new',n>0);
+    f.setAttribute('aria-label',n?n+' new message'+(n===1?'':'s'):'Messages');
+    if(n>MS.last&&MS.started&&!me.admin) toast('New message from Tokyo Drive. Tap the orange button to read it.');
+    MS.last=n; MS.started=true;
+  }
+  async function msgCheck(){
+    if(!me.id||document.visibilityState==='hidden') return;
+    try{
+      if(me.admin){ await supportBadge(); return; }
+      var rows=await q(sb.from('support_messages').select('id,read_at,created_at').eq('user_id',me.id).eq('from_admin',true).order('id',{ascending:false}).limit(30));
+      var n=rows.filter(function(m){ return !m.read_at; }).length;
+      // keep the button for a week after Tokyo Drive writes, so people can come back and reply
+      var recent=rows.length&&Date.now()-Date.parse(rows[0].created_at)<7*864e5;
+      msgFab(n>0||recent,n);
+      var old=$('miHelpT').querySelector('.mbadge'); if(old) old.remove();
+      if(n) $('miHelpT').appendChild(mk('span','mbadge or',String(n)));
+    }catch(e){}
+  }
+  function msgStart(){ clearInterval(MS.t); MS.started=false; MS.last=0; msgCheck(); MS.t=setInterval(msgCheck,30000); }
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&me.id) msgCheck(); });
+  $('fabMsg').addEventListener('click',function(){ if(me.admin) openSupport(); else openMyHelp(); });
+
+  // ready-made messages for the admin (first name filled in)
+  var TPL=[
+    ['Finish verification','Hi {name}, this is Russels from Tokyo Drive. Your driver profile is almost done. Open Profile → My photos and add your photo, your car photos and your ID photo, so we can verify you and passengers know who is picking them up. If anything is giving you trouble, reply here and I’ll help.'],
+    ['Close a test ride','Hi {name}, this is Russels from Tokyo Drive. You still have an open trip in the app. If it was a test or it isn’t happening, please open it and tap Cancel trip so you can see new ride requests.'],
+    ['Too many cancellations','Hi {name}, this is Russels from Tokyo Drive. We noticed several of your ride requests were cancelled. Please only request a ride when you’re ready to travel: when requests keep getting cancelled, drivers become less likely to respond. If something in the app isn’t working for you, reply here and we’ll help.'],
+    ['Save our number','Hi {name}, please save the Tokyo Drive number, 078 686 3280, in your phone so you receive our WhatsApp updates. Thank you!']
+  ];
+  function firstName(n){ return String(n||'').trim().split(/\s+/)[0]||'there'; }
+  function fillTpl(t,name){ return t.replace(/\{name\}/g,firstName(name)); }
+  TPL.forEach(function(t){ var b=mk('button','',t[0]); b.type='button'; b.onclick=function(){ $('spMsg').value=fillTpl(t[1],SP.user&&SP.user.name); $('spMsg').focus(); }; $('spTpl').appendChild(b); });
+  // open a conversation with anyone (admin); starts one if there isn't one yet
+  function msgPerson(p){ openSupport(p); }
+
+  // ---------------- save people to the phone's contacts (admin) ----------------
+  function vEsc(v){ return String(v==null?'':v).replace(/\\/g,'\\\\').replace(/[,;]/g,'\\$&').replace(/\r?\n/g,' '); }
+  function vcard(c){ return ['BEGIN:VCARD','VERSION:3.0','FN:'+vEsc(c.name),'N:;'+vEsc(c.name)+';;;','TEL;TYPE=CELL:'+c.phone,'ORG:Tokyo Drive'].concat(c.note?['NOTE:'+vEsc(c.note)]:[]).concat(['END:VCARD']).join('\r\n'); }
+  function saveContacts(list){
+    list=list.filter(function(c){ return c&&c.phone; });
+    if(!list.length){ toast('No phone numbers to save.',true); return; }
+    var a=droid();
+    if(list.length===1&&a&&a.saveContact){ a.saveContact(list[0].name,list[0].phone); return; }
+    var text=list.map(vcard).join('\r\n')+'\r\n';
+    if(a&&a.saveContacts){ a.saveContacts(text); toast(list.length===1?'Choose Contacts to save them.':'Choose Contacts to save all '+list.length+'.'); return; }
+    if(a){ // older app: the dialer can add one number to contacts
+      if(list.length===1){ openExt('tel:'+list[0].phone); toast('Tap “Add to contacts” in the dialer.'); }
+      else toast('Install the newest Tokyo Drive app to save many contacts at once.',true);
+      return;
+    }
+    var url=URL.createObjectURL(new Blob([text],{type:'text/vcard'})), l=document.createElement('a');
+    l.href=url; l.download='tokyo-drive-contacts.vcf'; document.body.appendChild(l); l.click(); l.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },5000);
+    toast('Open the downloaded file to add '+(list.length===1?'the contact':'the '+list.length+' contacts')+'.');
+  }
+  function contactName(name,kind){ return (name||'Tokyo Drive user')+' TD '+(kind==='driver'?'Driver':kind==='fleet manager'?'Fleet':'Passenger'); }
+  // Message / Call / Save to phone, on every profile the admin opens
+  function personActions(body,p){
+    var row=mk('div','pacts');
+    var m=mk('button','go','Message'); m.type='button'; m.onclick=function(){ msgPerson(p); };
+    var c=mk('a','go ghost','Call'); if(p.phone) c.href='tel:'+p.phone; else c.setAttribute('aria-disabled','true');
+    var sv=mk('button','go ghost','Save to phone'); sv.type='button'; sv.disabled=!p.phone;
+    sv.onclick=function(){ saveContacts([{name:contactName(p.name,p.role),phone:p.phone,note:p.note}]); };
+    row.appendChild(m); row.appendChild(c); row.appendChild(sv); body.appendChild(row);
   }
   async function spLoadList(){
     var rows=await q(sb.rpc('admin_support_inbox')), list=$('spList'); list.textContent='';
@@ -4241,6 +4394,7 @@ function tdStart(){
     var rows=await q(sb.from('support_messages').select('*').eq('user_id',c.user_id).order('id').limit(200)), box=$('spThread'), atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<40;
     box.textContent='';
     rows.forEach(function(m){ box.appendChild(msgBubble(m,m.from_admin,m.from_admin?'You':(c.name||'Them'),m.from_admin?'admin':'')); });
+    if(!rows.length) box.appendChild(mk('p','demo','No messages yet. Write one below or pick a ready message.'));
     if(atEnd||!SP.seen){ box.scrollTop=box.scrollHeight; SP.seen=true; }
     if(rows.some(function(m){ return !m.from_admin&&!m.read_at; })){ await q(sb.rpc('admin_support_read',{p_user:c.user_id})); supportBadge().catch(function(){}); }
   }
@@ -4251,15 +4405,15 @@ function tdStart(){
     act(null,spLoadConv);
   }
   function spShowList(){ SP.user=null; $('spConv').hidden=true; $('spList').hidden=false; $('spTitle').textContent='Help and support messages'; act(null,spLoadList); }
-  function openSupport(){
-    if(!$('dSupport').open) $('dSupport').showModal(); spShowList();
+  function openSupport(p){
+    if(!$('dSupport').open) $('dSupport').showModal(); if(p&&p.user_id) spOpen(p); else spShowList();
     clearInterval(SP.t); SP.t=setInterval(function(){ if(!$('dSupport').open){ clearInterval(SP.t); return; } (SP.user?spLoadConv():spLoadList()).catch(function(){}); },6000);
   }
   $('spBack').addEventListener('click',spShowList);
   $('spSend').addEventListener('click',function(){
     var t=$('spMsg').value.trim(), b=this; $('spErr').textContent=''; if(!SP.user) return;
-    if(!t){ $('spErr').textContent='Write your reply first.'; return; }
-    act(b,async function(){ await q(sb.rpc('admin_support_reply',{p_user:SP.user.user_id,p_body:t})); $('spMsg').value=''; toast('Reply sent.'); SP.seen=false; await spLoadConv(); });
+    if(!t){ $('spErr').textContent='Write your message first.'; return; }
+    act(b,async function(){ await q(sb.rpc('admin_support_reply',{p_user:SP.user.user_id,p_body:t})); $('spMsg').value=''; toast('Message sent. They get a notification and can reply in the app.'); SP.seen=false; await spLoadConv(); });
   });
 
   // ---------------- log out ----------------
@@ -4789,10 +4943,10 @@ function tdStart(){
     if(!me.id||document.visibilityState==='hidden') return;
     try{ var b=await q(sb.rpc('heartbeat',{p_role:role||null})); if(b===true) showBlocked(); }catch(e){}
   }
-  function startBeat(){ clearInterval(HB.t); beat(); HB.t=setInterval(beat,60000); }
+  function startBeat(){ clearInterval(HB.t); beat(); HB.t=setInterval(beat,60000); msgStart(); }
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&me.id) beat(); });
   function showBlocked(){
-    stopLive(); clearInterval(HB.t); shareOff(); ls('td-signed',null);
+    stopLive(); clearInterval(HB.t); clearInterval(MS.t); $('fabMsg').hidden=true; shareOff(); ls('td-signed',null);
     $('blocked').hidden=false;
   }
 
@@ -4871,6 +5025,7 @@ function tdStart(){
     var ab=Math.max(UPD.apk||0,UPD.latest||0); $('pubApk').textContent=ab?'build '+ab:'nothing yet';
     $('pubLink').textContent=UPD.url||'Not published yet';
     $('pubCopy').hidden=!UPD.url; $('pubErr').textContent=''; $('pubNote').textContent='';
+    $('pubAsk').checked=ls('td-pub-ask')!=='0';
     // how many visit the website, tap Download, open the app and sign up
     try{
       var f=await q(sb.rpc('admin_site_stats',{p_days:7})), box=$('pubFunnel'); box.textContent='';
@@ -4888,6 +5043,8 @@ function tdStart(){
   }
   $('miPublish').addEventListener('click',function(){ $('dPublish').showModal(); act(null,showPub); });
   $('pubCopy').addEventListener('click',function(){ try{ navigator.clipboard.writeText(UPD.url); toast('Link copied.'); }catch(e){ toast('Hold the link to copy it.',true); } });
+  // remember the switch: Android sometimes reloads the app while the file list is open
+  $('pubAsk').addEventListener('change',function(){ ls('td-pub-ask',this.checked?'1':'0'); });
   $('pubPick').addEventListener('click',function(){
     $('pubErr').textContent='';
     if(!APP_BUILD){ $('pubErr').textContent='Open this from the installed app, not a preview.'; return; }
@@ -4904,7 +5061,7 @@ function tdStart(){
       var up=await sb.storage.from('downloads').upload('tokyo-drive.apk',f,{upsert:true,contentType:'application/vnd.android.package-archive',cacheControl:'60'});
       if(up.error) throw up.error;
       var url=sb.storage.from('downloads').getPublicUrl('tokyo-drive.apk').data.publicUrl;
-      var now=new Date().toISOString(), ask=$('pubAsk').checked, rows=[{key:'apk_build',value:String(APP_BUILD),updated_at:now},{key:'apk_url',value:url,updated_at:now}];
+      var now=new Date().toISOString(), ask=ls('td-pub-ask')!=='0', rows=[{key:'apk_build',value:String(APP_BUILD),updated_at:now},{key:'apk_url',value:url,updated_at:now}];
       // "Ask older phones to update" off: the download link gets the new app, but nobody is told to update
       if(ask) rows.push({key:'latest_build',value:String(APP_BUILD),updated_at:now});
       await q(sb.from('app_settings').upsert(rows));
