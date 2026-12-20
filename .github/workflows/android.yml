@@ -170,6 +170,7 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <paths>
             <cache-path name="camera" path="camera/" />
+            <cache-path name="contacts" path="contacts/" />
           </paths>
           EOF
 
@@ -245,6 +246,7 @@ jobs:
           import android.graphics.Matrix;
           import android.media.ExifInterface;
           import android.provider.MediaStore;
+          import android.provider.ContactsContract;
           import android.util.Base64;
           import androidx.core.content.FileProvider;
           import java.io.ByteArrayOutputStream;
@@ -485,6 +487,41 @@ jobs:
                 String p = pendingPhoto;
                 pendingPhoto = null;
                 return p == null ? "" : photoData(p);
+              }
+              // admin: save one person to the phone's contacts (the Contacts app opens, filled in)
+              @JavascriptInterface
+              public void saveContact(final String name, final String phone) {
+                if (!onOurs()) return;
+                runOnUiThread(new Runnable() { public void run() {
+                  try {
+                    Intent i = new Intent(ContactsContract.Intents.Insert.ACTION);
+                    i.setType(ContactsContract.RawContacts.CONTENT_TYPE);
+                    i.putExtra(ContactsContract.Intents.Insert.NAME, name);
+                    i.putExtra(ContactsContract.Intents.Insert.PHONE, phone);
+                    i.putExtra(ContactsContract.Intents.Insert.PHONE_TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_MOBILE);
+                    startActivity(i);
+                  } catch (Exception e) { }
+                } });
+              }
+              // admin: save many people at once (a .vcf file handed to the Contacts app)
+              @JavascriptInterface
+              public void saveContacts(final String vcf) {
+                if (!onOurs()) return;
+                try {
+                  File dir = new File(getCacheDir(), "contacts"); dir.mkdirs();
+                  File f = new File(dir, "tokyo-drive-contacts.vcf");
+                  FileOutputStream o = new FileOutputStream(f);
+                  o.write(vcf.getBytes("UTF-8")); o.close();
+                  final Uri u = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", f);
+                  runOnUiThread(new Runnable() { public void run() {
+                    try {
+                      Intent i = new Intent(Intent.ACTION_VIEW);
+                      i.setDataAndType(u, "text/x-vcard");
+                      i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                      startActivity(Intent.createChooser(i, "Save contacts with"));
+                    } catch (Exception e) { }
+                  } });
+                } catch (Exception e) { }
               }
               @JavascriptInterface
               public void listenForCode() {
