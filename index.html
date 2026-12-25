@@ -89,8 +89,13 @@ input::placeholder{color:var(--muted);opacity:.6}
 .role strong{display:block;font-weight:900;font-size:1.2rem}
 .role span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
 .role:hover,.role:focus-visible{border-color:var(--red);outline:none}
-.out{all:unset;color:var(--red);text-decoration:underline;cursor:pointer}
+.out{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:10px 0 0;padding:12px 16px;border:1.5px solid var(--red);border-radius:16px;color:var(--red);font-weight:600;text-align:center;line-height:1.3;cursor:pointer}
+.out:active{transform:scale(.98)}
+.out[hidden]{display:none!important}
 .out:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#cancel,#oCancel,#pCancelTrip,#tCancel,#iPhotoDel{color:var(--err);border-color:var(--err)}
+#cancel:focus-visible,#oCancel:focus-visible,#pCancelTrip:focus-visible,#tCancel:focus-visible{outline-color:var(--err)}
+.rfoot .out{display:inline;width:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;text-decoration:underline}
 body.inapp{align-items:flex-start}
 body.inapp main{padding-bottom:96px}
 body.inapp .mark,body.inapp h1,body.inapp .sub{display:none}
@@ -3268,7 +3273,8 @@ function tdStart(){
       el.appendChild(ia);
       var t2=mk('div'); t2.appendChild(mk('strong','',a.title)); if(a.body) t2.appendChild(mk('span','t',a.body)); el.appendChild(t2);
     }
-    el.appendChild(mk('span','tagad',a.tier==='premium'?'Premium ad':'Ad'));
+    // picture and video adverts fill the frame, so no label on top of them (the ring still marks premium)
+    if(!((a.kind==='video'&&a.video_url)||(a.kind==='picture'&&a.image_url))) el.appendChild(mk('span','tagad',a.tier==='premium'?'Premium ad':'Ad'));
     if(a.link){ el.onclick=function(){ sb.rpc('ad_event',{p_ad:a.id,p_kind:'tap'}).then(function(){},function(){}); window.open(adLink(a.link,a.msg),'_blank','noopener'); }; el.style.cursor='pointer'; }
     return el;
   }
