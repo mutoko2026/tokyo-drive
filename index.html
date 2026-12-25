@@ -602,32 +602,43 @@ body.mapfull{overflow:hidden}
 .adtools .go{margin:0}
 /* call a driver */
 .cdwrap{margin:0 0 12px}
-.cdbar{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;border-radius:16px;background:var(--red);color:#04241F;font-weight:700;font-size:16px;line-height:1.25;cursor:pointer}
+.cdbar{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px 10px 10px;border-radius:16px;background:var(--red);color:#04241F;font-weight:700;font-size:16px;line-height:1.25;cursor:pointer}
 .cdbar svg{width:22px;height:22px;flex:none}
+.cdbar .cdph{width:46px;height:46px;border-radius:50%;background:rgba(4,36,31,.13);display:grid;place-items:center;flex:none}
+.cdbar .cdph svg{width:34px;height:34px}
 .cdbar span{flex:1}
 .cdbar .cdchev{transition:transform .2s}
 .cdbar[aria-expanded="true"] .cdchev{transform:rotate(180deg)}
 .cdbar:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.cdlist{margin-top:8px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:4px 12px}
-.cdnote{font-size:13px;color:var(--muted);margin:10px 2px 4px}
-.cdrow{display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
-.cdrow:first-of-type{border-top:0}
-.cdav{position:relative;width:44px;height:44px;flex:none;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;color:var(--ink);font-size:15px}
+.cdlist{margin-top:10px}
+.cdnote{font-size:13px;color:var(--muted);margin:2px 4px 8px}
+.cdrow{display:flex;align-items:center;gap:8px;padding:10px 9px;margin-bottom:10px;border:1.5px solid var(--line);border-radius:18px;background:var(--card)}
+.cdav{position:relative;width:64px;height:64px;flex:none;border-radius:50%;border:2px solid var(--red);box-sizing:border-box;background:var(--line);display:grid;place-items:center;font-weight:700;color:var(--ink);font-size:18px}
 .cdav img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.cdv{position:absolute;right:-3px;bottom:-3px;width:19px;height:19px;border-radius:50%;background:var(--red);color:#04241F;display:grid;place-items:center;border:2px solid var(--card)}
-.cdv svg{width:11px;height:11px}
+.cdon{position:absolute;right:0;bottom:1px;width:16px;height:16px;border-radius:50%;background:#34C759;border:3px solid var(--card);box-sizing:border-box}
+.cdon.off{background:#7A8597}
 .cdinfo{flex:1;min-width:0}
-.cdinfo strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.25;overflow-wrap:anywhere}
-.cdinfo small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
-.cdon{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34C759;margin-right:5px;vertical-align:1px}
+.cdnm{display:flex;align-items:center;gap:4px;margin:0;min-width:0}
+.cdnm .t{font-weight:700;font-size:15.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cdv{flex:none;width:17px;height:17px;border-radius:50%;background:var(--red);color:#04241F;display:grid;place-items:center}
+.cdv svg{width:11px;height:11px}
+.cdln{display:flex;align-items:center;gap:6px;margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cdln svg{width:15px;height:15px;flex:none}
 .cdstar{color:#F5B400}
-.cdcar{all:unset;box-sizing:border-box;flex:none;width:54px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;text-align:center}
-.cdcar img,.cdcar i{display:block;width:54px;height:40px;border-radius:9px;object-fit:cover;background:var(--line)}
-.cdcar span{font-size:10.5px;line-height:1.15;color:var(--red);font-weight:600}
-.cdcar:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:9px}
-.cdcall{all:unset;box-sizing:border-box;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:64px;min-height:56px;padding:8px 4px;border-radius:12px;background:#1D9E75;color:#fff;font-weight:700;font-size:12px;line-height:1.1;text-align:center;cursor:pointer}
-.cdcall svg{width:20px;height:20px}
-.cdcall.big{flex-direction:row;gap:6px}
+.cdsep{flex:none;width:1.5px;align-self:stretch;background:var(--line);border-radius:1px}
+.cdrt{flex:none;width:80px;display:flex;flex-direction:column;gap:6px}
+.cdcall{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;border-radius:12px;background:#1D9E75;color:#fff;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.cdcall svg{width:17px;height:17px}
+.cdcall:focus-visible,.cdcar:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cdcar{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:3px 6px;border-radius:10px;border:1.5px solid var(--red);color:var(--red);font-size:11px;font-weight:700;line-height:1.15;cursor:pointer}
+.cdcar svg{width:16px;height:16px;flex:none}
+.cdcall.big{width:100%;height:auto;padding:14px;font-size:15px;margin-top:12px}
+#tab-drivers .dthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 6px}
+#tab-drivers h2{margin:0;font-size:22px}
+#tab-drivers h2 span{color:var(--red)}
+#cdRefresh{all:unset;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink);cursor:pointer}
+#cdRefresh svg{width:20px;height:20px}
+#cdRefresh:focus-visible{outline:3px solid var(--red)}
 .cdcall:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .cdcall.big{width:100%;justify-content:center;padding:14px;font-size:15px;margin-top:12px}
 #dCar .cvwrap{position:relative;margin-top:6px}
@@ -657,6 +668,21 @@ body.mapfull{overflow:hidden}
 .clcard .row{border-top:0;padding:4px 0}
 .clcard .row b{display:block;font-size:15px}
 .clcard .row small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.35}
+/* compact passenger home (25 Dec): Find a driver visible on the first screen */
+body.inapp #home-passenger .map{height:96px;margin:10px 0 0}
+body.inapp #home-passenger .sl{margin:9px 0 5px;font-size:15px}
+body.inapp #home-passenger .chip{width:26px;height:26px}
+body.inapp #home-passenger .txt{padding-top:11px;padding-bottom:11px}
+body.inapp #home-passenger #find{margin-top:12px}
+body.inapp .tabs button{padding:6px 0 7px!important;font-size:12.5px!important;gap:1px!important}
+.tabs button svg{width:22px!important;height:22px!important}
+body.inapp main{padding-bottom:72px}
+.fab{bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}
+#fabGroups{padding:0 12px;height:50px;min-width:50px;justify-content:center}
+#fabGroups .fablab{display:none}
+#fabGroups.show .fablab{display:inline}
+.msgfab{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+#fabGroups:not([hidden]) ~ #fabMsg{bottom:calc(130px + env(safe-area-inset-bottom,0px))}
 /* cancel reasons */
 .rsn{display:grid;gap:8px;margin:6px 0 10px}
 .rsn button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;line-height:1.3}
@@ -1078,7 +1104,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     <div id="tab-home">
       <div id="home-passenger">
         <div class="cdwrap">
-          <button type="button" class="cdbar" id="cdBar" aria-expanded="false" aria-controls="cdList"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a12 12 0 0 0 6.8 6.8l1.4-2L21 15l-.5 2.4a2.5 2.5 0 0 1-2.6 2C10.4 19 5 13.6 4.6 6.1a2.5 2.5 0 0 1 2-2.6z" fill="currentColor"/></svg><span>Press here to select and call a driver</span><svg class="cdchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="cdbar" id="cdBar" aria-expanded="false" aria-controls="cdList"><span class="cdph"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7.4 7.2 10 6.6l1.8 4.6-2.2 1.6a13 13 0 0 0 7.6 7.6l1.6-2.2 4.6 1.8-.6 2.6a2.8 2.8 0 0 1-2.9 2.2C11.6 24.4 5.6 18.4 5.2 10.1a2.8 2.8 0 0 1 2.2-2.9z" fill="currentColor"/><path d="M18.5 9.2a5 5 0 0 1 4.3 4.3M19 4.8a9.4 9.4 0 0 1 8.2 8.2" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><span>Press here to select and call a driver</span><svg class="cdchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="cdlist" id="cdList" hidden></div>
         </div>
         <div class="map" aria-hidden="true">
@@ -1273,6 +1299,10 @@ setTimeout(function(){ hideSplash(0); }, 25000);
       <aside class="tipbox" id="tipBox" hidden aria-live="polite"><span class="tipico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div style="flex:1;min-width:0"><strong>Tip <span id="tipN"></span></strong><p id="tipText"></p></div></aside>
     </div>
 
+    <div id="tab-drivers" style="display:none">
+      <div class="dthead"><h2>Available <span>Drivers</span></h2><button type="button" id="cdRefresh" aria-label="Refresh the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8a8 8 0 1 0 1 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M20 3v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="cdlist" id="cdTabList"></div>
+    </div>
     <div id="tab-profile" style="display:none">
       <div class="phead">
         <div class="pav"><img id="pavImg" alt="" hidden><svg viewBox="0 0 24 24" aria-hidden="true" id="pavIco"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg>
@@ -1355,10 +1385,11 @@ setTimeout(function(){ hideSplash(0); }, 25000);
       <rect x="1" y="18" width="7" height="2.4" rx="1.2" fill="#FF2442"/><rect x="84" y="18" width="6" height="2" rx="1" fill="#E6FFFB" opacity=".9"/>
     </g>
   </svg>
-    <button class="fab" id="fabGroups" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor"/><path d="M2.5 20c.5-3.8 3.2-6 6.5-6s6 2.2 6.5 6zM15.8 13.4c3 .2 5.2 2.2 5.7 5.6h-4.3" fill="currentColor"/></svg><span>Shared rides</span><span class="fabn" id="fabN">0</span></button>
+    <button class="fab" id="fabGroups" type="button" aria-label="Shared rides" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor"/><path d="M2.5 20c.5-3.8 3.2-6 6.5-6s6 2.2 6.5 6zM15.8 13.4c3 .2 5.2 2.2 5.7 5.6h-4.3" fill="currentColor"/></svg><span class="fablab">Shared rides</span><span class="fabn" id="fabN">0</span></button>
     <button class="msgfab" id="fabMsg" type="button" hidden aria-label="Messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.6 3.8c-.5.4-1.2 0-1.2-.6V16.1A2.5 2.5 0 0 1 4 15.9z" fill="currentColor"/><circle cx="8.5" cy="9.6" r="1.25" fill="var(--card)"/><circle cx="12" cy="9.6" r="1.25" fill="var(--card)"/><circle cx="15.5" cy="9.6" r="1.25" fill="var(--card)"/></svg><span class="msgn" id="fabMsgN" hidden>0</span></button>
     <nav class="tabs" aria-label="Main">
       <button type="button" data-tab="home" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>Home</button>
+      <button type="button" data-tab="drivers" aria-current="false" id="tabDrivers" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor"/><path d="M2.5 20c.5-3.8 3.2-6 6.5-6s6 2.2 6.5 6zM15.8 13.4c3 .2 5.2 2.2 5.7 5.6h-4.3" fill="currentColor"/></svg>Drivers</button>
       <button type="button" data-tab="profile" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z" fill="currentColor"/></svg>Profile</button>
     </nav>
   </section>
@@ -2078,8 +2109,10 @@ function tdStart(){
   function tab(t){
     $('tab-home').style.display=t==='home'?'block':'none';
     $('tab-profile').style.display=t==='profile'?'block':'none';
+    $('tab-drivers').style.display=t==='drivers'?'block':'none';
     each('.tabs button',function(b){ b.setAttribute('aria-current',String(b.getAttribute('data-tab')===t)); });
     if(t==='profile') renderProfile();
+    if(t==='drivers'){ window.scrollTo(0,0); cdLoad(); }
     $('fabGroups').hidden=t!=='home'||role==='fleet manager';
   }
   each('.tabs button',function(b){ b.addEventListener('click',function(){ tab(b.getAttribute('data-tab')); }); });
@@ -2315,6 +2348,7 @@ function tdStart(){
       b.style.display=k===r?'none':'block';
       b.querySelector('span').textContent=k==='passenger'?'Book a ride around Mutoko':canEnter(k)?'Go to your '+k+' account':'First time: you’ll set up your '+k+' account';
     });
+    $('tabDrivers').hidden=r!=='passenger';
     tab('home'); show('app'); startBeat(); checkUpdate().catch(function(){}); setTimeout(takePendingPhoto,600); setTimeout(afterEnter,1200);
     if(r==='passenger') startPassenger();
     else if(r==='driver') startDriver();
@@ -2512,47 +2546,62 @@ function tdStart(){
   function cdCached(){ try{ var c=JSON.parse(ls('td-calllist')||'null'); if(c&&Array.isArray(c.list)&&(me.id?c.uid===me.id:ls('td-signed')==='1')) return c.list; }catch(e){} return null; }
   function initials(n){ return String(n||'?').trim().split(/\s+/).slice(0,2).map(function(w){ return w.charAt(0).toUpperCase(); }).join(''); }
   function cdCarText(d){ return [d.colour,d.car].filter(Boolean).join(' '); }
+  var CARI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.6-4.3A2 2 0 0 1 8.5 5.4h7a2 2 0 0 1 1.9 1.3L19 11a2 2 0 0 1 1.5 1.9V17a1 1 0 0 1-1 1h-1v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18H8.5v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18h-1a1 1 0 0 1-1-1v-4.1A2 2 0 0 1 5 11zm2.2 0h9.6l-1.1-3.2a.6.6 0 0 0-.6-.4H8.9a.6.6 0 0 0-.6.4z" fill="currentColor"/></svg>';
+  var STARI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg>';
+  var PICI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>';
   function cdRow(d){
     var row=mk('div','cdrow'), av=mk('div','cdav');
     if(d.photo_url){ var im=document.createElement('img'); im.alt=''; im.loading='lazy'; im.src=d.photo_url; im.onerror=function(){ im.remove(); av.insertBefore(document.createTextNode(initials(d.name)),av.firstChild); }; av.appendChild(im); }
     else av.appendChild(document.createTextNode(initials(d.name)));
-    var vb=mk('span','cdv'); vb.innerHTML=CK; vb.title='Verified driver'; av.appendChild(vb);
-    var info=mk('div','cdinfo'); info.appendChild(mk('strong','',d.name||'Driver'));
-    var sm=mk('small');
-    if(d.online){ sm.appendChild(mk('span','cdon')); sm.appendChild(document.createTextNode('Online now · ')); }
-    if(d.rating!=null&&d.rating_count>0){ sm.appendChild(mk('span','cdstar','★ ')); sm.appendChild(document.createTextNode(Number(d.rating).toFixed(1)+' · ')); }
-    else sm.appendChild(document.createTextNode('No rating yet · '));
-    sm.appendChild(document.createTextNode(cdCarText(d)||'Car'));
-    info.appendChild(sm);
-    row.appendChild(av); row.appendChild(info);
-    var pics=(d.car_photos||[]).filter(Boolean);
-    if(pics.length){
-      var cb=mk('button','cdcar'); cb.type='button'; cb.setAttribute('aria-label','See car pictures of '+(d.name||'this driver'));
-      var ci=document.createElement('img'); ci.alt=''; ci.loading='lazy'; ci.onerror=function(){ ci.style.visibility='hidden'; }; ci.src=pics[0]; cb.appendChild(ci);
-      cb.appendChild(mk('span','','See car pictures')); cb.onclick=function(){ cdOpenCar(d); }; row.appendChild(cb);
-    }
+    var dot=mk('span','cdon'+(d.online?'':' off')); dot.title=d.online?'Online now':'Offline'; av.appendChild(dot);
+    av.setAttribute('role','img'); av.setAttribute('aria-label',(d.name||'Driver')+(d.online?', online now':', offline'));
+    var info=mk('div','cdinfo'), nm=mk('p','cdnm'), t=mk('span','t',d.name||'Driver'); nm.appendChild(t);
+    var vb=mk('span','cdv'); vb.innerHTML=CK; vb.title='Verified driver'; vb.setAttribute('role','img'); vb.setAttribute('aria-label','Verified'); nm.appendChild(vb);
+    info.appendChild(nm);
+    var r1=mk('p','cdln');
+    if(d.rating!=null&&d.rating_count>0){ var st=mk('span','cdstar'); st.innerHTML=STARI; st.style.display='flex'; r1.appendChild(st); r1.appendChild(document.createTextNode(Number(d.rating).toFixed(1))); }
+    else r1.appendChild(document.createTextNode('No rating yet'));
+    var r2=mk('p','cdln'); var ic=mk('span'); ic.innerHTML=CARI; ic.style.display='flex'; r2.appendChild(ic); r2.appendChild(document.createTextNode(cdCarText(d)||'Car'));
+    info.appendChild(r1); info.appendChild(r2);
+    row.appendChild(av); row.appendChild(info); row.appendChild(mk('span','cdsep'));
+    var rt=mk('div','cdrt');
     var call=mk('button','cdcall'); call.type='button'; call.innerHTML=PH+'Call now'; call.setAttribute('aria-label','Call '+(d.name||'driver')+' now');
-    call.onclick=function(){ cdCall(d); }; row.appendChild(call);
+    call.onclick=function(){ cdCall(d); }; rt.appendChild(call);
+    var pics=(d.car_photos||[]).filter(Boolean);
+    if(pics.length){ var cb=mk('button','cdcar'); cb.type='button'; cb.innerHTML=PICI+'<span>See car pictures</span>'; cb.setAttribute('aria-label','See car pictures of '+(d.name||'this driver')); cb.onclick=function(){ cdOpenCar(d); }; rt.appendChild(cb); }
+    row.appendChild(rt);
     return row;
+  }
+  // names stay on one line: shrink the text a little if it doesn't fit
+  function cdFit(box){
+    each('#'+box.id+' .cdnm .t',function(t){ t.style.fontSize=''; var f=15.5; while(t.scrollWidth>t.clientWidth+1&&f>12){ f-=0.5; t.style.fontSize=f+'px'; } });
   }
   function cdRender(box,list,note){
     box.textContent='';
     if(note) box.appendChild(mk('p','cdnote',note));
-    if(!list||!list.length){ box.appendChild(mk('p','cdnote','No drivers to call right now. Try "Find a driver" below.')); return; }
+    if(!list||!list.length){ box.appendChild(mk('p','cdnote','No drivers to call right now. Try "Find a driver" on Home.')); return; }
     list.forEach(function(d){ box.appendChild(cdRow(d)); });
+    requestAnimationFrame(function(){ cdFit(box); }); setTimeout(function(){ cdFit(box); },400);
   }
+  function cdBoxes(){ var b=[]; if(CD.open) b.push($('cdList')); if($('tab-drivers').style.display==='block') b.push($('cdTabList')); return b; }
   async function cdLoad(){
-    var box=$('cdList');
-    if(!CD.list){ var c=cdCached(); if(c){ CD.list=c; cdRender(box,c,'Verified drivers · online now first'); } else { box.textContent=''; box.appendChild(mk('p','cdnote','Loading drivers…')); } }
+    var boxes=cdBoxes(); if(!boxes.length) return;
+    if(!CD.list){ var c=cdCached(); if(c){ CD.list=c; boxes.forEach(function(x){ cdRender(x,c,'Verified drivers · online now first'); }); } else boxes.forEach(function(x){ x.textContent=''; x.appendChild(mk('p','cdnote','Loading drivers…')); }); }
+    else boxes.forEach(function(x){ cdRender(x,CD.list,'Verified drivers · online now first'); });
     try{
       var r=await q(sb.rpc('call_list')); CD.list=r||[];
       ls('td-calllist',JSON.stringify({uid:me.id,at:Date.now(),list:CD.list}));
-      cdRender(box,CD.list,'Verified drivers · online now first');
+      cdBoxes().forEach(function(x){ cdRender(x,CD.list,'Verified drivers · online now first'); });
     }catch(e){
-      if(CD.list) cdRender(box,CD.list,isNetErr(e)?'No internet: showing the list saved on this phone. Calling still works.':'Verified drivers');
-      else { box.textContent=''; box.appendChild(mk('p','cdnote',isNetErr(e)?'No internet and no saved list yet. Open this once with data.':'Couldn’t load the drivers. '+friendly(e))); }
+      cdBoxes().forEach(function(x){
+        if(CD.list) cdRender(x,CD.list,isNetErr(e)?'No internet: showing the list saved on this phone. Calling still works.':'Verified drivers');
+        else { x.textContent=''; x.appendChild(mk('p','cdnote',isNetErr(e)?'No internet and no saved list yet. Open this once with data.':'Couldn’t load the drivers. '+friendly(e))); }
+      });
     }
   }
+  $('cdRefresh').addEventListener('click',function(){ cdLoad(); });
+  window.addEventListener('resize',function(){ cdBoxes().forEach(cdFit); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ cdBoxes().forEach(cdFit); });
   $('cdBar').addEventListener('click',function(){
     CD.open=!CD.open; this.setAttribute('aria-expanded',String(CD.open)); $('cdList').hidden=!CD.open;
     if(CD.open) cdLoad();
@@ -3815,7 +3864,11 @@ function tdStart(){
     wrap.appendChild(jb); wrap.appendChild(f); return wrap;
   }
   function localInput(d){ var p=function(n){ return (n<10?'0':'')+n; }; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes()); }
+  var FABG={t:null};
   $('fabGroups').addEventListener('click',function(){
+    var f=this;
+    if(!f.classList.contains('show')){ f.classList.add('show'); clearTimeout(FABG.t); FABG.t=setTimeout(function(){ f.classList.remove('show'); },4000); return; }
+    clearTimeout(FABG.t); f.classList.remove('show');
     $('gNew').hidden=true; $('gErr').textContent=''; $('gCode').value=''; $('gCodeErr').textContent=''; $('gCodeHit').textContent=''; renderGroups(); $('dGroups').showModal();
     act(null,async function(){ await loadGroups(); renderGroups(); });
   });
@@ -5521,7 +5574,7 @@ function tdStart(){
       if(!$('offline').hidden&&!$('oBack').hidden){ $('oBack').click(); return true; }
       var open=DSTACK.filter(function(d){ return d.open; }); if(!open.length) open=[].slice.call(document.querySelectorAll('dialog[open]'));
       if(open.length){ var d=open[open.length-1], ev=new Event('cancel',{cancelable:true}); d.dispatchEvent(ev); if(!ev.defaultPrevented) d.close(); return true; }
-      if(views.app.style.display==='block'&&$('tab-profile').style.display==='block'){ tab('home'); window.scrollTo(0,0); return true; }
+      if(views.app.style.display==='block'&&($('tab-profile').style.display==='block'||$('tab-drivers').style.display==='block')){ tab('home'); window.scrollTo(0,0); return true; }
     }catch(e){}
     return false;
   };
