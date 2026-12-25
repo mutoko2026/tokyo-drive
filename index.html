@@ -873,7 +873,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <div class="ofbody">
     <div id="ofCall" hidden>
       <h2>Call a driver</h2>
-      <p class="demo">Calling works without data. Tap Call now to phone a verified driver.</p>
+      <p class="demo">Drivers you’ve called before can be called without data. A new driver needs data the first time.</p>
       <div class="cdlist" id="ofCallList"></div>
       <p class="demo" style="margin-top:18px">Or send your request by SMS:</p>
     </div>
@@ -1322,6 +1322,7 @@ setTimeout(function(){ hideSplash(0); }, 25000);
         <button type="button" class="mi" id="miPublish" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3.5h16V16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>App updates</strong><span>Admin: publish a new version</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miBcast" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10z" fill="currentColor"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span><strong>Message everyone</strong><span>Send news to all drivers or passengers</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miLive" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.6-4.3A2 2 0 0 1 8.5 5.4h7a2 2 0 0 1 1.9 1.3L19 11a2 2 0 0 1 1.5 1.9V17h-17v-4.1A2 2 0 0 1 5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="16.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="20" cy="4" r="2.4" fill="#ef4444"/></svg><span><strong>Rides happening now</strong><span id="miLiveS">Requests, trips, shared rides and their chats</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mi" id="miCalls" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a12 12 0 0 0 6.8 6.8l1.4-2L21 15l-.5 2.4a2.5 2.5 0 0 1-2.6 2C10.4 19 5 13.6 4.6 6.1a2.5 2.5 0 0 1 2-2.6z" fill="currentColor"/></svg><span><strong>Calls to drivers</strong><span>Who uses “Call a driver”, last 7 days</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miLogins" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 7v4.5M12 13.8v.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span><strong id="miLoginsT">Unfinished sign-ins</strong><span id="miLoginsS">Numbers that got a code but didn’t sign in</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miLog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span><strong>Admin activity</strong><span>Who changed what, and when</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="mi" id="miComm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16.5" cy="16.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span><strong>Commission</strong><span id="miCommS">Admin: hidden until you switch it on</span></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1521,6 +1522,18 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <h3 id="cvName" style="margin:10px 0 2px"></h3>
   <p class="demo" id="cvCarTxt" style="margin:0"></p>
   <button type="button" class="cdcall big" id="cvCall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a12 12 0 0 0 6.8 6.8l1.4-2L21 15l-.5 2.4a2.5 2.5 0 0 1-2.6 2C10.4 19 5 13.6 4.6 6.1a2.5 2.5 0 0 1 2-2.6z" fill="currentColor"/></svg>Call now</button>
+</dialog>
+<dialog id="dCallLim" class="sheet">
+  <h3>Today’s limit reached</h3>
+  <p style="margin:0 0 10px">You can call up to <strong>3 new drivers a day</strong>. You can still call drivers you’ve called before, or use <strong>Find a driver</strong> and drivers will send you their prices.</p>
+  <button class="go" id="limFind" type="button">Use Find a driver</button>
+  <button class="go ghost" data-close type="button">OK</button>
+</dialog>
+<dialog id="dCallStats" class="sheet">
+  <h3>Calls to drivers <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
+  <p class="hint" style="margin:0 0 8px">Passengers who used “Call a driver” in the last 7 days, most drivers called first. Someone calling many different drivers every day may be collecting numbers.</p>
+  <div id="csList"></div>
+  <button class="go ghost" data-close type="button">Close</button>
 </dialog>
 <dialog id="dCallQ" class="sheet">
   <h3 id="cqTitle">How did it go?</h3>
@@ -2629,14 +2642,35 @@ function tdStart(){
     for(var i=0;i<qd.length;i++){ try{ await q(sb.rpc('log_call',{p_driver:qd[i].d,p_at:new Date(qd[i].at).toISOString()})); }catch(e){ if(isNetErr(e)) left.push(qd[i]); } }
     ls('td-cdq',left.length?JSON.stringify(left):null);
   }
-  function cdCall(d){
-    if(!d||!d.phone) return;
-    var a=droid();
-    if(a&&!ls('td-cd-notify')){ ls('td-cd-notify','1'); try{ a.askNotify(); savePush(a.pushToken()); }catch(e){} }
-    var item={d:d.id,at:Date.now()};
-    sb.rpc('log_call',{p_driver:d.id}).then(function(r){ if(r.error){ var qd=cdQueue(); qd.push(item); ls('td-cdq',JSON.stringify(qd.slice(-20))); } },function(){ var qd=cdQueue(); qd.push(item); ls('td-cdq',JSON.stringify(qd.slice(-20))); });
-    openExt('tel:'+d.phone);
+  // a driver's number comes from the server when Call now is tapped (3 new drivers a day);
+  // drivers already called keep their number on the phone, so calling them again works without data
+  function cdSavePhone(id,phone){
+    if(CD.list) CD.list.forEach(function(x){ if(x.id===id) x.phone=phone; });
+    try{ var c=JSON.parse(ls('td-calllist')||'null'); if(c&&Array.isArray(c.list)){ c.list.forEach(function(x){ if(x.id===id) x.phone=phone; }); ls('td-calllist',JSON.stringify(c)); } }catch(e){}
   }
+  function cdNotifyOnce(){ var a=droid(); if(a&&!ls('td-cd-notify')){ ls('td-cd-notify','1'); try{ a.askNotify(); savePush(a.pushToken()); }catch(e){} } }
+  function cdCall(d){
+    if(!d) return;
+    cdNotifyOnce();
+    if(d.phone){
+      var item={d:d.id,at:Date.now()};
+      sb.rpc('log_call',{p_driver:d.id}).then(function(r){ if(r.error){ var qd=cdQueue(); qd.push(item); ls('td-cdq',JSON.stringify(qd.slice(-20))); } },function(){ var qd=cdQueue(); qd.push(item); ls('td-cdq',JSON.stringify(qd.slice(-20))); });
+      openExt('tel:'+d.phone); return;
+    }
+    if(CD.calling) return; CD.calling=true;
+    sb.rpc('call_number',{p_driver:d.id}).then(function(r){
+      CD.calling=false;
+      if(r.error){
+        var m=String(r.error.message||'');
+        if(/DAILY_LIMIT/.test(m)) return cdLimit();
+        if(isNetErr(r.error)) return toast('You need data to call a driver for the first time. Use the SMS request instead.',true);
+        return toast(friendly(r.error),true);
+      }
+      var x=r.data||{}; if(!x.phone) return toast('Couldn’t get this driver’s number. Try again.',true);
+      d.phone=x.phone; cdSavePhone(d.id,x.phone); openExt('tel:'+x.phone);
+    },function(e){ CD.calling=false; toast(isNetErr(e)?'You need data to call a driver for the first time. Use the SMS request instead.':friendly(e),true); });
+  }
+  function cdLimit(){ $('dCallLim').showModal(); }
   // offline page: the saved list works without data
   function cdOffline(){ var c=cdCached(); $('ofCall').hidden=!(c&&c.length); if(c&&c.length) cdRender($('ofCallList'),c); }
 
@@ -3324,7 +3358,7 @@ function tdStart(){
       $('a3').textContent=s.cancelled_count||0; $('a3l').textContent='Cancelled';
     }
     $('miPay').hidden=r==='fleet manager'; $('miPrefs').hidden=r==='fleet manager'; $('vEdit').hidden=r!=='driver';
-    $('miAdmin').hidden=!me.admin; $('miAds').hidden=!me.admin; $('miMapKey').hidden=!me.admin; supportBadge().catch(function(){}); $('miPeople').hidden=!me.admin; $('miLog').hidden=!me.admin; $('miLogins').hidden=!me.admin; $('miLive').hidden=!me.admin; $('miBcast').hidden=!me.admin; $('miComm').hidden=!me.admin; $('miPublish').hidden=!me.admin; if(me.admin) creditsToday(true).then(function(u){ $('miMapKeyS').textContent='Credits left today: '+Math.max(0,Math.floor(DAILY-u)); }).catch(function(){});
+    $('miAdmin').hidden=!me.admin; $('miAds').hidden=!me.admin; $('miMapKey').hidden=!me.admin; supportBadge().catch(function(){}); $('miPeople').hidden=!me.admin; $('miLog').hidden=!me.admin; $('miLogins').hidden=!me.admin; $('miCalls').hidden=!me.admin; $('miLive').hidden=!me.admin; $('miBcast').hidden=!me.admin; $('miComm').hidden=!me.admin; $('miPublish').hidden=!me.admin; if(me.admin) creditsToday(true).then(function(u){ $('miMapKeyS').textContent='Credits left today: '+Math.max(0,Math.floor(DAILY-u)); }).catch(function(){});
     $('payPass').hidden=r!=='passenger'; $('payDrv').hidden=r!=='driver';
     $('prefPass').hidden=r!=='passenger'; $('prefDrv').hidden=r!=='driver';
     if(d){ $('accCash').checked=!!d.accepts_cash; $('accEco').checked=!!d.accepts_ecocash; }
@@ -4666,6 +4700,20 @@ function tdStart(){
     return rows.length;
   }
   $('miLogins').addEventListener('click',function(){ $('dLogins').showModal(); act(null,loadLogins); });
+  // ---------------- admin: who calls drivers from the list ----------------
+  async function loadCallStats(){
+    var rows=await q(sb.rpc('admin_call_stats')), box=$('csList'); box.textContent='';
+    if(!rows.length) box.appendChild(mk('p','demo','Nobody has used “Call a driver” in the last 7 days.'));
+    rows.forEach(function(x){
+      var r=mk('div','billrow lnrow'), a=mk('div');
+      a.appendChild(mk('strong','',x.name||prettyPhone(x.phone))); a.appendChild(document.createElement('br'));
+      a.appendChild(mk('span','hint',x.calls+' call'+(x.calls==1?'':'s')+' to '+x.drivers+' driver'+(x.drivers==1?'':'s')+' · last '+new Date(x.last_at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})));
+      var b=mk('div','lnbtns'), op=mk('button','go ghost','Open'); op.type='button'; op.onclick=function(){ openPerson(x.user_id); };
+      b.appendChild(op); r.appendChild(a); r.appendChild(b); box.appendChild(r);
+    });
+  }
+  $('miCalls').addEventListener('click',function(){ $('dCallStats').showModal(); act(null,loadCallStats); });
+  $('limFind').addEventListener('click',function(){ $('dCallLim').close(); each('dialog[open]',function(d){ d.close(); }); tab('home'); CD.open=false; $('cdBar').setAttribute('aria-expanded','false'); $('cdList').hidden=true; setTimeout(function(){ $('find').scrollIntoView({block:'center'}); },100); });
 
   // ---------------- help and support messages ----------------
   var SP={user:null,t:null};
