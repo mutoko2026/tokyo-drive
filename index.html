@@ -600,6 +600,63 @@ body.mapfull{overflow:hidden}
 .pacts .go:first-child{grid-column:1/-1}
 .adtools{display:grid;gap:8px;margin:0 0 12px}
 .adtools .go{margin:0}
+/* call a driver */
+.cdwrap{margin:0 0 12px}
+.cdbar{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;border-radius:16px;background:var(--red);color:#04241F;font-weight:700;font-size:16px;line-height:1.25;cursor:pointer}
+.cdbar svg{width:22px;height:22px;flex:none}
+.cdbar span{flex:1}
+.cdbar .cdchev{transition:transform .2s}
+.cdbar[aria-expanded="true"] .cdchev{transform:rotate(180deg)}
+.cdbar:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cdlist{margin-top:8px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:4px 12px}
+.cdnote{font-size:13px;color:var(--muted);margin:10px 2px 4px}
+.cdrow{display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.cdrow:first-of-type{border-top:0}
+.cdav{position:relative;width:44px;height:44px;flex:none;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;color:var(--ink);font-size:15px}
+.cdav img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.cdv{position:absolute;right:-3px;bottom:-3px;width:19px;height:19px;border-radius:50%;background:var(--red);color:#04241F;display:grid;place-items:center;border:2px solid var(--card)}
+.cdv svg{width:11px;height:11px}
+.cdinfo{flex:1;min-width:0}
+.cdinfo strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.25;overflow-wrap:anywhere}
+.cdinfo small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.cdon{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34C759;margin-right:5px;vertical-align:1px}
+.cdstar{color:#F5B400}
+.cdcar{all:unset;box-sizing:border-box;flex:none;width:54px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;text-align:center}
+.cdcar img,.cdcar i{display:block;width:54px;height:40px;border-radius:9px;object-fit:cover;background:var(--line)}
+.cdcar span{font-size:10.5px;line-height:1.15;color:var(--red);font-weight:600}
+.cdcar:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:9px}
+.cdcall{all:unset;box-sizing:border-box;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:64px;min-height:56px;padding:8px 4px;border-radius:12px;background:#1D9E75;color:#fff;font-weight:700;font-size:12px;line-height:1.1;text-align:center;cursor:pointer}
+.cdcall svg{width:20px;height:20px}
+.cdcall.big{flex-direction:row;gap:6px}
+.cdcall:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cdcall.big{width:100%;justify-content:center;padding:14px;font-size:15px;margin-top:12px}
+#dCar .cvwrap{position:relative;margin-top:6px}
+#dCar .cvpic{display:block;width:100%;height:260px;object-fit:cover;border-radius:14px;background:var(--line)}
+.cvbtn{all:unset;position:absolute;width:42px;height:42px;border-radius:50%;background:rgba(11,20,36,.82);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cvbtn svg{width:22px;height:22px;display:block}
+.cvbtn:focus-visible{outline:3px solid var(--red)}
+.cvprev{left:8px;top:calc(50% - 21px)}.cvnext{right:8px;top:calc(50% - 21px)}.cvx{right:8px;top:8px}
+.cvdots{display:flex;justify-content:center;gap:6px;margin:10px 0 4px}
+.cvdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.cvdots i.on{background:var(--red)}
+.cqopt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:13px 12px;margin-top:8px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;line-height:1.3}
+.cqopt[aria-pressed="true"]{border-color:var(--red)}
+.cqopt .rb{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box}
+.cqopt[aria-pressed="true"] .rb{border-color:var(--red);background:var(--red);box-shadow:inset 0 0 0 3px var(--card)}
+.cqopt .lab{flex:1}
+.cqopt:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.stp{display:flex;align-items:center;gap:6px;flex:none}
+.stp button{all:unset;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--red);color:var(--red);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.stp button svg{width:16px;height:16px}
+.stp button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.stp b{min-width:54px;text-align:center;font-size:16px}
+.cqtick{all:unset;display:flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;background:#1D9E75;color:#fff;margin:16px auto 4px;cursor:pointer}
+.cqtick svg{width:30px;height:30px}
+.cqtick:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.clcard{border:1.5px solid var(--red)!important}
+.clcard .row{border-top:0;padding:4px 0}
+.clcard .row b{display:block;font-size:15px}
+.clcard .row small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.35}
 /* cancel reasons */
 .rsn{display:grid;gap:8px;margin:6px 0 10px}
 .rsn button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;line-height:1.3}
@@ -788,6 +845,12 @@ setTimeout(function(){ hideSplash(0); }, 25000);
 <div id="offline" hidden>
   <div class="ofhead"><strong>Tokyo <b>Drive</b></strong><span class="ofpill">No internet</span></div>
   <div class="ofbody">
+    <div id="ofCall" hidden>
+      <h2>Call a driver</h2>
+      <p class="demo">Calling works without data. Tap Call now to phone a verified driver.</p>
+      <div class="cdlist" id="ofCallList"></div>
+      <p class="demo" style="margin-top:18px">Or send your request by SMS:</p>
+    </div>
     <h2>Request a ride by SMS</h2>
     <p class="demo">No data? Your request goes as a normal SMS. A driver will call you on this phone.</p>
     <label class="f" for="oFrom">Pickup point</label>
@@ -1014,6 +1077,10 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <section id="app" style="display:none">
     <div id="tab-home">
       <div id="home-passenger">
+        <div class="cdwrap">
+          <button type="button" class="cdbar" id="cdBar" aria-expanded="false" aria-controls="cdList"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a12 12 0 0 0 6.8 6.8l1.4-2L21 15l-.5 2.4a2.5 2.5 0 0 1-2.6 2C10.4 19 5 13.6 4.6 6.1a2.5 2.5 0 0 1 2-2.6z" fill="currentColor"/></svg><span>Press here to select and call a driver</span><svg class="cdchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="cdlist" id="cdList" hidden></div>
+        </div>
         <div class="map" aria-hidden="true">
           <svg id="pmap" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice">
             <g id="pworld">
@@ -1212,6 +1279,9 @@ setTimeout(function(){ hideSplash(0); }, 25000);
           <button type="button" class="pedit" id="pEdit" aria-label="Edit personal information"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></button></div>
         <div class="pinfo"><strong id="pname"></strong><span id="pphone"></span><span class="pbadge" id="pbadge"></span></div>
       </div>
+      <div class="card clcard" id="clCard" hidden>
+        <label class="row" for="clOn"><span><b>Show me in “Call a driver”</b><small id="clHint">Passengers can see your number and call you. Turn this off when you’re busy.</small></span><input type="checkbox" class="sw" id="clOn"></label>
+      </div>
       <div class="sl"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V8M19 20V4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>My activity</div>
       <div class="card act">
         <div><svg viewBox="0 0 24 24" aria-hidden="true" id="a1i"><path d="M5 11l1.6-4.3A2 2 0 0 1 8.5 5.4h7a2 2 0 0 1 1.9 1.3L19 11a2 2 0 0 1 1.5 1.9V17a1 1 0 0 1-1 1h-1v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18H8.5v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18h-1a1 1 0 0 1-1-1v-4.1A2 2 0 0 1 5 11zm2.2 0h9.6l-1.1-3.2a.6.6 0 0 0-.6-.4H8.9a.6.6 0 0 0-.6.4zM7 15.6a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zm10 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z" fill="currentColor"/></svg><strong id="a1">0</strong><span id="a1l">Total rides</span></div>
@@ -1407,6 +1477,46 @@ setTimeout(function(){ hideSplash(0); }, 25000);
   <div class="wnhead"><strong>This is the last update you need to download.</strong> From now on, improvements reach you automatically when you open the app.</div>
   <ul class="whatsnew" id="wnList"></ul>
   <button class="go" data-close type="button">Got it</button>
+</dialog>
+<dialog id="dCar" class="sheet">
+  <div class="cvwrap">
+    <img class="cvpic" id="cvPic" alt="">
+    <button type="button" class="cvbtn cvx" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <button type="button" class="cvbtn cvprev" id="cvPrev" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="cvbtn cvnext" id="cvNext" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="cvdots" id="cvDots" aria-hidden="true"></div>
+  <p class="demo" id="cvCount" style="text-align:center;margin:0"></p>
+  <h3 id="cvName" style="margin:10px 0 2px"></h3>
+  <p class="demo" id="cvCarTxt" style="margin:0"></p>
+  <button type="button" class="cdcall big" id="cvCall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a12 12 0 0 0 6.8 6.8l1.4-2L21 15l-.5 2.4a2.5 2.5 0 0 1-2.6 2C10.4 19 5 13.6 4.6 6.1a2.5 2.5 0 0 1 2-2.6z" fill="currentColor"/></svg>Call now</button>
+</dialog>
+<dialog id="dCallQ" class="sheet">
+  <h3 id="cqTitle">How did it go?</h3>
+  <p class="hint" id="cqSub" style="margin:0 0 4px"></p>
+  <div class="cqopt" role="button" tabindex="0" aria-pressed="false" data-o="agreed"><span class="rb"></span><span class="lab">We agreed, I took the ride</span>
+    <span class="stp"><button type="button" id="cqMinus" aria-label="Lower the price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><b id="cqPrice">$3.00</b><button type="button" id="cqPlus" aria-label="Raise the price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button></span></div>
+  <button type="button" class="cqopt" aria-pressed="false" data-o="no"><span class="rb"></span><span class="lab">We didn’t agree</span></button>
+  <button type="button" class="cqopt" aria-pressed="false" data-o="na"><span class="rb"></span><span class="lab">They didn’t answer</span></button>
+  <button type="button" class="cqopt" aria-pressed="false" data-o="later"><span class="rb"></span><span class="lab">Ask me later</span></button>
+  <button type="button" class="cqtick" id="cqGo" aria-label="Done" aria-describedby="cqErr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="err" id="cqErr" role="alert" style="text-align:center"></div>
+</dialog>
+<dialog id="dCallR" class="sheet">
+  <h3 id="crTitle">Rate your driver</h3>
+  <p class="hint" style="margin:0 0 4px">Your ride from the phone call is saved. How was it?</p>
+  <div id="crBox"></div>
+  <button class="go ghost" id="crSkip" type="button">Not now</button>
+</dialog>
+<dialog id="dCallC" class="sheet">
+  <h3 id="ccTitle">Did you take this passenger?</h3>
+  <p class="hint" id="ccSub" style="margin:0 0 10px"></p>
+  <div class="row" style="border-top:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px"><span>Price</span>
+    <span class="stp"><button type="button" id="ccMinus" aria-label="Lower the price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><b id="ccPrice">$3.00</b><button type="button" id="ccPlus" aria-label="Raise the price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button></span></div>
+  <p class="hint" style="margin:6px 2px 0">Change it if the price was different.</p>
+  <div class="err" id="ccErr" role="alert"></div>
+  <button class="go" id="ccYes" type="button">Yes, confirm</button>
+  <button class="out" id="ccNo" type="button" style="color:var(--err);border-color:var(--err)">No ride</button>
 </dialog>
 <dialog id="dCancel" class="sheet">
   <h3 id="cxTitle">Why are you cancelling? <button type="button" class="x2" data-close aria-label="Close">×</button></h3>
@@ -2393,6 +2503,171 @@ function tdStart(){
   });
   $('pCancelTrip').addEventListener('click',function(){ askCancel(true); });
   ['cancel','oCancel'].forEach(function(id){ $(id).addEventListener('click',function(){ askCancel(false); }); });
+  // ======================= CALL A DRIVER =======================
+  // Passengers see verified drivers and phone them. About 45 minutes later the app (or a notification) asks how it went;
+  // if they agreed, the driver confirms the ride and price and it is saved as a completed trip.
+  var CD={list:null,open:false,car:null,ci:0,qa:null,price:3,c:null,cprice:3,busy:false};
+  var PH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a12 12 0 0 0 6.8 6.8l1.4-2L21 15l-.5 2.4a2.5 2.5 0 0 1-2.6 2C10.4 19 5 13.6 4.6 6.1a2.5 2.5 0 0 1 2-2.6z" fill="currentColor"/></svg>';
+  var CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function cdCached(){ try{ var c=JSON.parse(ls('td-calllist')||'null'); if(c&&Array.isArray(c.list)&&(me.id?c.uid===me.id:ls('td-signed')==='1')) return c.list; }catch(e){} return null; }
+  function initials(n){ return String(n||'?').trim().split(/\s+/).slice(0,2).map(function(w){ return w.charAt(0).toUpperCase(); }).join(''); }
+  function cdCarText(d){ return [d.colour,d.car].filter(Boolean).join(' '); }
+  function cdRow(d){
+    var row=mk('div','cdrow'), av=mk('div','cdav');
+    if(d.photo_url){ var im=document.createElement('img'); im.alt=''; im.loading='lazy'; im.src=d.photo_url; im.onerror=function(){ im.remove(); av.insertBefore(document.createTextNode(initials(d.name)),av.firstChild); }; av.appendChild(im); }
+    else av.appendChild(document.createTextNode(initials(d.name)));
+    var vb=mk('span','cdv'); vb.innerHTML=CK; vb.title='Verified driver'; av.appendChild(vb);
+    var info=mk('div','cdinfo'); info.appendChild(mk('strong','',d.name||'Driver'));
+    var sm=mk('small');
+    if(d.online){ sm.appendChild(mk('span','cdon')); sm.appendChild(document.createTextNode('Online now · ')); }
+    if(d.rating!=null&&d.rating_count>0){ sm.appendChild(mk('span','cdstar','★ ')); sm.appendChild(document.createTextNode(Number(d.rating).toFixed(1)+' · ')); }
+    else sm.appendChild(document.createTextNode('No rating yet · '));
+    sm.appendChild(document.createTextNode(cdCarText(d)||'Car'));
+    info.appendChild(sm);
+    row.appendChild(av); row.appendChild(info);
+    var pics=(d.car_photos||[]).filter(Boolean);
+    if(pics.length){
+      var cb=mk('button','cdcar'); cb.type='button'; cb.setAttribute('aria-label','See car pictures of '+(d.name||'this driver'));
+      var ci=document.createElement('img'); ci.alt=''; ci.loading='lazy'; ci.onerror=function(){ ci.style.visibility='hidden'; }; ci.src=pics[0]; cb.appendChild(ci);
+      cb.appendChild(mk('span','','See car pictures')); cb.onclick=function(){ cdOpenCar(d); }; row.appendChild(cb);
+    }
+    var call=mk('button','cdcall'); call.type='button'; call.innerHTML=PH+'Call now'; call.setAttribute('aria-label','Call '+(d.name||'driver')+' now');
+    call.onclick=function(){ cdCall(d); }; row.appendChild(call);
+    return row;
+  }
+  function cdRender(box,list,note){
+    box.textContent='';
+    if(note) box.appendChild(mk('p','cdnote',note));
+    if(!list||!list.length){ box.appendChild(mk('p','cdnote','No drivers to call right now. Try "Find a driver" below.')); return; }
+    list.forEach(function(d){ box.appendChild(cdRow(d)); });
+  }
+  async function cdLoad(){
+    var box=$('cdList');
+    if(!CD.list){ var c=cdCached(); if(c){ CD.list=c; cdRender(box,c,'Verified drivers · online now first'); } else { box.textContent=''; box.appendChild(mk('p','cdnote','Loading drivers…')); } }
+    try{
+      var r=await q(sb.rpc('call_list')); CD.list=r||[];
+      ls('td-calllist',JSON.stringify({uid:me.id,at:Date.now(),list:CD.list}));
+      cdRender(box,CD.list,'Verified drivers · online now first');
+    }catch(e){
+      if(CD.list) cdRender(box,CD.list,isNetErr(e)?'No internet: showing the list saved on this phone. Calling still works.':'Verified drivers');
+      else { box.textContent=''; box.appendChild(mk('p','cdnote',isNetErr(e)?'No internet and no saved list yet. Open this once with data.':'Couldn’t load the drivers. '+friendly(e))); }
+    }
+  }
+  $('cdBar').addEventListener('click',function(){
+    CD.open=!CD.open; this.setAttribute('aria-expanded',String(CD.open)); $('cdList').hidden=!CD.open;
+    if(CD.open) cdLoad();
+  });
+  // car pictures, with arrows only when there are more to see
+  function cdOpenCar(d){ CD.car=d; CD.ci=0; cdShowCar(); if(!$('dCar').open) $('dCar').showModal(); }
+  function cdShowCar(){
+    var d=CD.car, pics=(d.car_photos||[]).filter(Boolean), n=pics.length, i=CD.ci;
+    $('cvPic').src=pics[i]||''; $('cvPic').alt='Car picture '+(i+1)+' of '+n+', '+(d.name||'');
+    $('cvPrev').hidden=i<=0; $('cvNext').hidden=i>=n-1;
+    var dots=$('cvDots'); dots.textContent=''; if(n>1) for(var k=0;k<n;k++) dots.appendChild(mk('i',k===i?'on':''));
+    $('cvCount').textContent=n>1?'Picture '+(i+1)+' of '+n:'';
+    $('cvName').textContent=(d.name||'Driver')+' · Verified';
+    $('cvCarTxt').textContent=[cdCarText(d),d.plate,(d.rating!=null&&d.rating_count>0)?'★ '+Number(d.rating).toFixed(1):'No rating yet'].filter(Boolean).join(' · ');
+  }
+  $('cvPrev').addEventListener('click',function(){ if(CD.ci>0){ CD.ci--; cdShowCar(); } });
+  $('cvNext').addEventListener('click',function(){ var n=(CD.car.car_photos||[]).filter(Boolean).length; if(CD.ci<n-1){ CD.ci++; cdShowCar(); } });
+  (function(){ var x0=null; $('cvPic').addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+    $('cvPic').addEventListener('touchend',function(e){ if(x0==null) return; var dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40) (dx<0?$('cvNext'):$('cvPrev')).hidden||(dx<0?$('cvNext'):$('cvPrev')).click(); }); })();
+  $('cvCall').addEventListener('click',function(){ if(CD.car) cdCall(CD.car); });
+  // the call: remember it (sent later if there's no data), ask for notifications once, open the phone app
+  function cdQueue(){ try{ return JSON.parse(ls('td-cdq')||'[]'); }catch(e){ return []; } }
+  async function cdFlush(){
+    var qd=cdQueue(); if(!qd.length||!me.id) return; var left=[];
+    for(var i=0;i<qd.length;i++){ try{ await q(sb.rpc('log_call',{p_driver:qd[i].d,p_at:new Date(qd[i].at).toISOString()})); }catch(e){ if(isNetErr(e)) left.push(qd[i]); } }
+    ls('td-cdq',left.length?JSON.stringify(left):null);
+  }
+  function cdCall(d){
+    if(!d||!d.phone) return;
+    var a=droid();
+    if(a&&!ls('td-cd-notify')){ ls('td-cd-notify','1'); try{ a.askNotify(); savePush(a.pushToken()); }catch(e){} }
+    var item={d:d.id,at:Date.now()};
+    sb.rpc('log_call',{p_driver:d.id}).then(function(r){ if(r.error){ var qd=cdQueue(); qd.push(item); ls('td-cdq',JSON.stringify(qd.slice(-20))); } },function(){ var qd=cdQueue(); qd.push(item); ls('td-cdq',JSON.stringify(qd.slice(-20))); });
+    openExt('tel:'+d.phone);
+  }
+  // offline page: the saved list works without data
+  function cdOffline(){ var c=cdCached(); $('ofCall').hidden=!(c&&c.length); if(c&&c.length) cdRender($('ofCallList'),c); }
+
+  // ---------- after the call: "How did it go?" ----------
+  function money2(v){ return '$'+Number(v).toFixed(2); }
+  function stepPrice(v,dir){ return Math.min(500,Math.max(0.5,Math.round((v+dir*0.5)*2)/2)); }
+  function cqPick(o){ CD.qa=o; each('#dCallQ .cqopt',function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-o')===o)); }); $('cqErr').textContent=''; }
+  each('#dCallQ .cqopt',function(b){
+    b.addEventListener('click',function(){ cqPick(b.getAttribute('data-o')); });
+    b.addEventListener('keydown',function(e){ if(e.target===b&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); cqPick(b.getAttribute('data-o')); } });
+  });
+  ['cqMinus','cqPlus'].forEach(function(id,k){ $(id).addEventListener('click',function(e){ e.stopPropagation(); CD.price=stepPrice(CD.price,k?1:-1); $('cqPrice').textContent=money2(CD.price); cqPick('agreed'); }); });
+  function cqOpen(x){
+    CD.q=x; CD.qa=null; CD.price=3; $('cqPrice').textContent=money2(3); cqPick(null);
+    var f=firstName(x.driver); $('cqTitle').textContent='How did it go with '+f+'?';
+    var m=Math.max(1,Math.round((Date.now()-Date.parse(x.called_at))/60000));
+    $('cqSub').textContent='You called '+f+' '+(m<90?'about '+m+' minutes ago':'earlier')+'. Choose one, then tap the tick.';
+    $('dCallQ').showModal();
+  }
+  $('cqGo').addEventListener('click',function(){
+    var b=this; if(!CD.qa){ $('cqErr').textContent='Choose one of the options first.'; return; }
+    var x=CD.q, a=CD.qa, pr=CD.price;
+    act(b,async function(){
+      await q(sb.rpc('answer_call',{p_call:x.id,p_answer:a,p_price:a==='agreed'?pr:null}));
+      CD.q=null; $('dCallQ').close();
+      toast(a==='agreed'?'Saved. '+firstName(x.driver)+' will be asked to confirm, then you can rate them.':a==='later'?'We’ll ask you again in 30 minutes.':'Thanks for telling us.');
+    });
+  });
+  // closing without answering = ask me later
+  $('dCallQ').addEventListener('close',function(){ var x=CD.q; CD.q=null; if(x) sb.rpc('answer_call',{p_call:x.id,p_answer:'later'}).then(function(){},function(){}); });
+  function crOpen(x){
+    CD.r=x; $('crTitle').textContent='Rate '+firstName(x.driver); var box=$('crBox'); box.textContent='';
+    box.appendChild(rateBox('',async function(v,cm){ await q(sb.rpc('rate_ride',{p_ride:x.ride_id,p_stars:v,p_comment:cm||null})); sb.rpc('call_rated',{p_call:x.id}).then(function(){},function(){}); setTimeout(function(){ if($('dCallR').open) $('dCallR').close(); },1200); }));
+    $('dCallR').showModal();
+  }
+  $('crSkip').addEventListener('click',function(){ var x=CD.r; if(x) sb.rpc('call_rated',{p_call:x.id}).then(function(){},function(){}); $('dCallR').close(); });
+  // ---------- driver: confirm the ride and the price ----------
+  ['ccMinus','ccPlus'].forEach(function(id,k){ $(id).addEventListener('click',function(){ CD.cprice=stepPrice(CD.cprice,k?1:-1); $('ccPrice').textContent=money2(CD.cprice); }); });
+  function ccOpen(x){
+    CD.c=x; CD.cprice=Number(x.price)||3; $('ccPrice').textContent=money2(CD.cprice); $('ccErr').textContent='';
+    $('ccTitle').textContent='Did you take '+firstName(x.passenger)+'?';
+    var t=new Date(x.called_at), hm=t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    $('ccSub').textContent=(x.passenger||'A passenger')+' says you agreed on a ride after they called you'+(Date.now()-t<864e5?' at '+hm:'')+'.';
+    $('dCallC').showModal();
+  }
+  ['ccYes','ccNo'].forEach(function(id){ $(id).addEventListener('click',function(){
+    var yes=id==='ccYes', b=this, x=CD.c; if(!x) return;
+    act(b,async function(){
+      await q(sb.rpc('driver_confirm_call',{p_call:x.id,p_yes:yes,p_price:yes?CD.cprice:null}));
+      CD.c=null; $('dCallC').close();
+      toast(yes?'Confirmed. The trip is saved in your earnings.':'Thanks. We’ve told Tokyo Drive.');
+    });
+  }); });
+  // check for questions: when the app opens, comes back to the screen, and every 5 minutes
+  async function callCheck(){
+    if(!me.id||document.visibilityState==='hidden'||CD.busy) return;
+    if(document.querySelector('dialog[open]')) return;
+    CD.busy=true;
+    try{
+      await cdFlush();
+      var x=await q(sb.rpc('my_call_question'));
+      if(x&&x.kind==='ask'){ cqOpen(x); return; }
+      if(x&&x.kind==='rate'){ crOpen(x); return; }
+      if(me.driver){ var c=await q(sb.rpc('my_call_confirm')); if(c&&c.id) ccOpen(c); }
+    }catch(e){}
+    finally{ CD.busy=false; }
+  }
+  var CDT=null;
+  function callStart(){ clearInterval(CDT); setTimeout(callCheck,2500); CDT=setInterval(callCheck,5*60000); }
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&me.id) setTimeout(callCheck,800); });
+  // driver: show me / hide me in the list
+  $('clOn').addEventListener('change',function(){
+    var on=this.checked, el=this;
+    sb.rpc('set_call_list',{p_on:on}).then(function(r){
+      if(r.error){ el.checked=!on; toast(friendly(r.error),true); return; }
+      if(me.driver) me.driver.in_call_list=on;
+      toast(on?'You’re in the “Call a driver” list.':'You’re hidden from the “Call a driver” list.');
+    },function(e){ el.checked=!on; toast(friendly(e),true); });
+  });
+
 
   $('find').addEventListener('click',function(){
     if(selPt.from&&!$('from').value.trim()){ $('rerr').textContent='Type the name of the pickup point you pinned.'; $('from').focus(); return; }
@@ -2976,6 +3251,8 @@ function tdStart(){
     var r=role, d=me.driver, pr=me.profile;
     $('pname').textContent=pr.full_name; $('pphone').textContent=prettyPhone(pr.phone);
     var b=$('pbadge'); b.className='pbadge';
+    $('clCard').hidden=!(r==='driver'&&d);
+    if(d){ $('clOn').checked=d.in_call_list!==false; $('clHint').textContent=d.verified?'Passengers can see your number and call you. Turn this off when you’re busy.':'You’ll appear in the list once Tokyo Drive verifies you. Passengers can then see your number and call you.'; }
     if(r==='driver'&&d){
       if(!vOK()){ b.textContent='Add your photos to drive'; b.classList.add('warn'); }
       else if(d.premium){ b.textContent='Premium driver, '+d.plate; b.classList.add('prem'); }
@@ -4931,6 +5208,7 @@ function tdStart(){
     $('oErr').textContent='';
     if(!$('oName').value) $('oName').value=ls('td-name')||'';
     $('oBack').hidden=!canGoBack; $('offline').hidden=false; window.scrollTo(0,0);
+    try{ cdOffline(); }catch(e){}
   }
   each('[data-offline]',function(b){ b.addEventListener('click',function(){ showOffline(true); if(!droid()) try{ history.pushState({tdSms:1},''); }catch(e){} }); });
   // web version: the phone's back button closes the SMS page too
@@ -5016,10 +5294,10 @@ function tdStart(){
     if(!me.id||document.visibilityState==='hidden') return;
     try{ var b=await q(sb.rpc('heartbeat',{p_role:role||null})); if(b===true) showBlocked(); }catch(e){}
   }
-  function startBeat(){ clearInterval(HB.t); beat(); HB.t=setInterval(beat,60000); msgStart(); }
+  function startBeat(){ clearInterval(HB.t); beat(); HB.t=setInterval(beat,60000); msgStart(); callStart(); }
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&me.id) beat(); });
   function showBlocked(){
-    stopLive(); clearInterval(HB.t); clearInterval(MS.t); $('fabMsg').hidden=true; shareOff(); ls('td-signed',null);
+    stopLive(); clearInterval(HB.t); clearInterval(MS.t); clearInterval(CDT); $('fabMsg').hidden=true; CD.list=null; shareOff(); ls('td-signed',null);
     $('blocked').hidden=false;
   }
 
