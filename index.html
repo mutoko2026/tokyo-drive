@@ -627,10 +627,10 @@ body.mapfull{overflow:hidden}
 .cdstar{color:#F5B400}
 .cdsep{flex:none;width:1.5px;align-self:stretch;background:var(--line);border-radius:1px}
 .cdrt{flex:none;width:80px;display:flex;flex-direction:column;gap:6px}
-.cdcall{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;border-radius:12px;background:#1D9E75;color:#fff;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
-.cdcall svg{width:17px;height:17px}
+.cdcall{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 5px;height:40px;overflow:hidden;border-radius:12px;background:#1D9E75;color:#fff;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.cdcall svg{width:16px;height:16px;flex:none}
 .cdcall:focus-visible,.cdcar:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.cdcar{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:3px 6px;border-radius:10px;border:1.5px solid var(--red);color:var(--red);font-size:11px;font-weight:700;line-height:1.15;cursor:pointer}
+.cdcar{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;min-height:36px;padding:3px 6px;border-radius:10px;border:1.5px solid var(--red);color:var(--red);font-size:11px;font-weight:700;line-height:1.15;cursor:pointer}
 .cdcar svg{width:16px;height:16px;flex:none}
 .cdcall.big{width:100%;height:auto;padding:14px;font-size:15px;margin-top:12px}
 #tab-drivers .dthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 6px}
@@ -871,12 +871,6 @@ setTimeout(function(){ hideSplash(0); }, 25000);
 <div id="offline" hidden>
   <div class="ofhead"><strong>Tokyo <b>Drive</b></strong><span class="ofpill">No internet</span></div>
   <div class="ofbody">
-    <div id="ofCall" hidden>
-      <h2>Call a driver</h2>
-      <p class="demo">Drivers you’ve called before can be called without data. A new driver needs data the first time.</p>
-      <div class="cdlist" id="ofCallList"></div>
-      <p class="demo" style="margin-top:18px">Or send your request by SMS:</p>
-    </div>
     <h2>Request a ride by SMS</h2>
     <p class="demo">No data? Your request goes as a normal SMS. A driver will call you on this phone.</p>
     <label class="f" for="oFrom">Pickup point</label>
@@ -893,6 +887,10 @@ setTimeout(function(){ hideSplash(0); }, 25000);
     <div class="smswarn" role="note"><strong>Do not edit anything on this text for drivers to see it. Send it as it is.</strong> Your SMS app opens with the message ready. Just tap Send.</div>
     <button class="go" id="oSend" type="button">Call for drivers by SMS</button>
     <p class="hint" id="oNote">Normal SMS rates apply. The SMS is sent to Tokyo Drive.</p>
+    <div id="ofCall" class="cdwrap" style="margin-top:18px" hidden>
+      <button type="button" class="cdbar" id="ofBar" aria-expanded="false" aria-controls="ofCallList"><span class="cdph"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7.4 7.2 10 6.6l1.8 4.6-2.2 1.6a13 13 0 0 0 7.6 7.6l1.6-2.2 4.6 1.8-.6 2.6a2.8 2.8 0 0 1-2.9 2.2C11.6 24.4 5.6 18.4 5.2 10.1a2.8 2.8 0 0 1 2.2-2.9z" fill="currentColor"/><path d="M18.5 9.2a5 5 0 0 1 4.3 4.3M19 4.8a9.4 9.4 0 0 1 8.2 8.2" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><span>Press here to select and call a driver</span><svg class="cdchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="cdlist" id="ofCallList" hidden></div>
+    </div>
     <button class="go ghost" id="oRetry" type="button">Try again with data</button>
     <p style="margin:10px 0 0"><button class="out" id="oBack" type="button" hidden>Back to the app</button></p>
   </div>
@@ -2578,7 +2576,7 @@ function tdStart(){
     info.appendChild(r1); info.appendChild(r2);
     row.appendChild(av); row.appendChild(info); row.appendChild(mk('span','cdsep'));
     var rt=mk('div','cdrt');
-    var call=mk('button','cdcall'); call.type='button'; call.innerHTML=PH+'Call now'; call.setAttribute('aria-label','Call '+(d.name||'driver')+' now');
+    var call=mk('button','cdcall'); call.type='button'; call.innerHTML=PH+'<span>Call now</span>'; call.setAttribute('aria-label','Call '+(d.name||'driver')+' now');
     call.onclick=function(){ cdCall(d); }; rt.appendChild(call);
     var pics=(d.car_photos||[]).filter(Boolean);
     if(pics.length){ var cb=mk('button','cdcar'); cb.type='button'; cb.innerHTML=PICI+'<span>See car pictures</span>'; cb.setAttribute('aria-label','See car pictures of '+(d.name||'this driver')); cb.onclick=function(){ cdOpenCar(d); }; rt.appendChild(cb); }
@@ -2588,6 +2586,7 @@ function tdStart(){
   // names stay on one line: shrink the text a little if it doesn't fit
   function cdFit(box){
     each('#'+box.id+' .cdnm .t',function(t){ t.style.fontSize=''; var f=15.5; while(t.scrollWidth>t.clientWidth+1&&f>12){ f-=0.5; t.style.fontSize=f+'px'; } });
+    each('#'+box.id+' .cdcall, #'+box.id+' .cdcar',function(b){ b.style.fontSize=''; var f=b.classList.contains('cdcar')?11:13.5; while(b.scrollWidth>b.clientWidth+1&&f>9.5){ f-=0.5; b.style.fontSize=f+'px'; } });
   }
   function cdRender(box,list,note){
     box.textContent='';
@@ -2672,7 +2671,14 @@ function tdStart(){
   }
   function cdLimit(){ $('dCallLim').showModal(); }
   // offline page: the saved list works without data
-  function cdOffline(){ var c=cdCached(); $('ofCall').hidden=!(c&&c.length); if(c&&c.length) cdRender($('ofCallList'),c); }
+  function cdOffline(){
+    var c=cdCached(); $('ofCall').hidden=!(c&&c.length);
+    if(c&&c.length) cdRender($('ofCallList'),c,'Drivers you’ve called before can be called without data. A new driver needs data the first time.');
+  }
+  $('ofBar').addEventListener('click',function(){
+    var open=this.getAttribute('aria-expanded')!=='true'; this.setAttribute('aria-expanded',String(open)); $('ofCallList').hidden=!open;
+    if(open){ cdFit($('ofCallList')); setTimeout(function(){ cdFit($('ofCallList')); },300); }
+  });
 
   // ---------- after the call: "How did it go?" ----------
   function money2(v){ return '$'+Number(v).toFixed(2); }
